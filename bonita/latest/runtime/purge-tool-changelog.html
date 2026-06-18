@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purge Tool change log | Bonita</title>    <link rel="prev" href="purge-tool.html">
+    <link rel="next" href="../security/sanitizer-security.html">
+    <meta name="description" content="This is the changelog of the Purge Tool.">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/stylesheets/vendor/libs.css">
+<link rel="stylesheet" href="../../../_/stylesheets/site.css">
+<link id="highlight-style-lnk" rel="stylesheet" href="../../../_/stylesheets/vendor/highlight-light.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciinema-player.css"><link rel="icon" href="../../../_/img/favicon.svg" type="image/x-icon">  </head>
+  <body class="article">
+<script src="../../../_/js/header-site.js"></script>
+<header class="header">
+  <nav class="navbar navbar-nonProduction ">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <a class="bonita-logo" href="../../.."></a>
+      </div>
+
+      <div class="navbar-item-nonProduction">
+        <p>
+            Bonita
+        </p>
+      </div>
+    </div>
+
+    <div id="topbar-nav" class="navbar-menu">
+    </div>
+
+    <div class="navbar-end" id="search-container">
+
+      <div class="theme-switch-wrapper">
+        <button class="theme-switch-container" id="theme-switcher" aria-label="Theme switcher" aria-pressed="false" role="switch">
+          <span class="theme-selector theme-selector-system" title="Switch to dark mode"></span>
+          <span class="theme-selector theme-selector-dark" title="Switch to light mode"></span>
+          <span class="theme-selector theme-selector-light" title="Switch to system preferences"></span>
+        </button>
+      </div>
+
+      <button class="navbar-burger" data-target="topbar-nav-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav id="topbar-nav-mobile" class="navbar-menu-mobile">
+  </nav>
+</header>
+<script src="../../../_/js/vendor/asciinema-player.js"></script>
+<div class="body">
+<div class="nav-container" data-component="bonita" data-version="2022.2">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Bonita</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes.html">What&#8217;s new in Bonita 2022.2</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/what-is-bonita-index.html">What is Bonita?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/bonita-purpose.html">Bonita&#8217;s purpose</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/project-structure.html">Bonita Project structure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-bpm-overview.html">Bonita Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-studio.html">Bonita Studio</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/using-bonita-studio.html">Using Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/managing-extension-studio.html">Managing Extensions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/ui-designer-overview.html">Bonita UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="engine-architecture-overview.html">Bonita Runtime</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#3.6@bcd::index.adoc">Bonita Continuous Delivery</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bonita-studio-download-installation.html">Studio installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started/getting-started-index.html">Getting Started Tutorial</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/draw-bpmn-diagram.html">Draw a BPMN diagram</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-business-data-model.html">Define a Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-business-variables.html">Declare business variables</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-contracts.html">Declare contracts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-web-user-interfaces.html">Create forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-who-can-do-what.html">Define who can do what</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/configure-email-connector.html">Configure an email connector</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/design-application-page.html">Design an application page</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-application.html">Create an application</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../best-practices/project-best-practices-index.html">Project best practices</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/project-documentation-generation.html">Teamwork</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/design-methodology.html">Project phases</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-dev-environment/setup-dev-environment-index.html">Development environment setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/bonita-bpm-studio-preferences.html">Bonita Studio configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/configure-maven.html">How to configure Maven</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/workspaces-and-repositories.html">Workspaces and projects</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/shared-project.html">Set up Bonita Studio with GitHub</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/migrate-a-svn-repository-to-github.html">How to migrate an SVN repository into a Git repository</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Processes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/diagrams-index.html">Process Diagrams</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/pools-and-lanes.html">Pools and lanes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-tasks.html">Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/iteration.html">Iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/gateways.html">Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/expressions-and-scripts.html">Expressions and scripts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/groovy-in-bonita.html">Groovy usage</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/events.html">Events</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/transitions.html">Transitions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/called-processes.html">Called processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/event-subprocesses.html">Event subprocesses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/text-annotations.html">Text annotations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/operations.html">Operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/refactoring.html">Refactoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/optimize-user-tasklist.html">Case-specific task names</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/actors-index.html">Actors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actors.html">Actors of processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filtering.html">Actor filters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filter-archetype.html">Create an actor filter</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/connectors-index.html">Connectors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connectivity-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype.html">Connector creation concepts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype-tutorial.html">Connector creation example</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-migration.html">Migrate an old connector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita official connectors</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/cmis.html">CMIS</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/database-connectors-index.html">Database</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/list-of-database-connectors.html">List of database connectors</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/database-connector-configuration.html">Database connector configuration</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/graphical-query-builder.html">Graphical query builder</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html">Initialize a variable from a database without coding</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/insert-data-in-a-docx-odt-template.html">Document templating</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/google-calendar.html">Google Calendar</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/ldap.html">LDAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/messaging.html">Messaging</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/generate-pdf-from-an-office-document.html">Document converter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/rest-connector.html">REST</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/sharepointexample.html">Connecting to Sharepoint with REST</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/salesforce.html">Salesforce</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/sap-jco-3.html">SAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/script.html">Script</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/twitter.html">Twitter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/uipath.html">UiPath</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Web service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-connector-overview.html">Connector web service</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-tutorial.html">Web service tutorial</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-configuration-index.html">Process configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/environments.html">Environments</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/configuring-a-process.html">Configure a process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/managing-dependencies.html">Manage process dependencies</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../process/project-deploy-in-dev-suite.html">Deployment in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-testing-index.html">Process testing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Business data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-and-deploy-the-bdm.html">Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/bo-multiple-refs-tutorial.html">Multiple references in Business Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/data-management.html">Data in the UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Process data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/specify-data-in-a-process-definition.html">Process variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/parameters.html">Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/contracts-and-contexts.html">Contracts and contexts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-a-search-index.html">Search keys</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../data/documents-index.html">Documents</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/documents.html">Document in processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/list-of-documents.html">List of documents</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pages-and-forms/pages-and-forms.html">Pages and forms</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/create-or-modify-a-page.html">Create or modify UI elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms.html">Forms overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms-development.html">Forms development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages.html">Pages overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages-development.html">Pages development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/variables.html">Variables in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widgets.html">Widgets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widget-properties.html">Widget properties</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/repeat-a-container-for-a-collection-of-data.html">Repeatable container</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/custom-widgets.html">Create a custom widget</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/fragments.html">Fragments</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/assets.html">Assets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How-tos</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/manage-control-in-forms.html">How to control and validate forms in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/uid-case-overview-tutorial.html">How to customize the case overview page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/datetimes-management-tutorial.html">How to manage dates and times in BDM and User Interfaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/rta-mail-template.html">How to use the rich text area widget in a mail template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/customize-display-process-monitoring.html">How to customize the display of process execution monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/custom-applications-index.html">Applications</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/application-creation.html">Application descriptor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/layout-development.html">Layout</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/bonita-layout.html">Bonita Layout</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-layouts.html">Customize layouts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/uid-vertical-tabs-container-tutorial.html">How to create a vertical tabs container for all devices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/appearance.html">Appearance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/themes.html">Theme</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-living-application-theme.html">Theme customization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/navigation.html">Navigation between applications</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Translation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-applications.html">Multi-language applications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-pages.html">Multi-language pages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/languages.html">Languages</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Adaptive Case Management example</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/use-bonita-acm.html">Enable Adaptive Case Management with Bonita</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../software-extensibility/software-extensibility.html">Extensions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/bonita-repository-access.html">Bonita Artifact Repository Access</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/extensions-sdk.html">Extension SDKs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/custom-library-development.html">Custom library development</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integration/event-handlers.html">Event handler</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../api/api-index.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">REST API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/api-glossary.html">API glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extensions.html">REST API extensions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extension-archetype.html">Create a REST API extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/bdm-in-rest-api.html">How to manage BDM in REST API extensions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Java API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/engine-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/create-your-first-project-with-the-engine-apis-and-maven.html">Create your first project with the Java APIs and Maven</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/configure-client-of-bonita-bpm-engine.html">Configure connection to Bonita Engine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="https://javadoc.bonitasoft.com/api/7.15/index.html">Javadoc</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Examples</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-a-process.html">Managing a process</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handle-a-failed-activity.html">Handling a failed activity</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-an-organization.html">Managing an organization</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-users.html">Managing users</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handling-documents.html">Handling documents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/create-administration-tools.html">Creating administration tools</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-the-platform.html">Managing the platform</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/using-list-and-search-methods.html">List and search methods</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/queriable-logging.html">Queriable logger</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Identity Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authorization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/organization-overview.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/approaches-to-managing-organizations-and-actor-mapping.html">Approaches to managing organizations and actor mapping</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/organization-management-in-bonita-bpm-studio.html">Organization management in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/custom-user-information-in-bonita-bpm-studio.html">Custom User Information in Bonita Studio</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/profiles-overview.html">Profiles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/profile-creation.html">Profile editor</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/special-users.html">Special users</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/rest-api-authorization.html">REST API authorization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/api-permissions-overview.html">API permissions overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/custom-authorization-rule-mapping.html">Authorization rules</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/bdm-access-control.html">BDM access control</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authentication</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/user-authentication-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/active-directory-or-ldap-authentication.html">Active Directory or LDAP authentication</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ldap-synchronizer.html">LDAP synchronizer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">SSO</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/single-sign-on-with-cas.html">CAS</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../identity/log-in-with-cas.html">Log in with CAS</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-saml.html">SAML</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-oidc.html">OIDC</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-kerberos.html">Kerberos</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/enforce-password-policy.html">Enforce password policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ssl.html">SSL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/tenant-admin-credentials.html">Tenant administrator credentials</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/guest-user.html">Guest user access</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../build-a-process-for-deployment.html">Deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-index.html">Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="engine-deep-dive-index.html">Bonita Engine deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="engine-architecture-overview.html">Architecture overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Works</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="work-execution.html">Work execution</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="work-locking.html">Work locking</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="execution-sequence-states-and-transactions.html">BPM execution details</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-flownode-is-executed.html">Flow nodes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-process-is-completed.html">Processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-call-activity-is-executed.html">Call activities</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="connectors-execution.html">Connectors</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="timers-execution.html">Timers</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-an-event-is-executed.html">Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="how-a-bdm-is-deployed.html">BDM technical handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="fault-tolerance.html">Fault tolerance mechanisms</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bonita-applications-deep-dive.html">Applications deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bonita-applications-interface-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cache-configuration-and-policy.html">Cache configuration and policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="log-in-and-log-out.html">Log in and log out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="application-directory.html">Application Directory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="super-administrator-application-index.html">Bonita Super Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="super-administrator-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="pause-and-resume-bpm-services.html">Put Runtime in maintenance mode</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bdm-management-in-bonita-applications.html">BDM</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="organization-index.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="import-export-an-organization.html">Install/export an organization</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-groups-list.html">Manage groups</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-roles-list.html">Manage roles</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Users</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="admin-application-users-list.html">Manage users</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="custom-user-information-in-bonita-applications.html">Custom User Information</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User profiles</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="profiles-applications-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="admin-application-profiles-list.html">Profiles</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="admin-application-resources-list.html">Resources</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="applications.html">Applications</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="administrator-application-index.html">Bonita Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="admin-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="process-management-index.html">Process Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="process-manager-application.html">Create a process manager application</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="import-and-export-a-process.html">Import and export a process</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cases.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="user-application-index.html">Bonita User Application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-application-case-list.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="reporting-app.html">Bonita Reporting App</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-installation-index.html">Installation</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hardware-and-software-requirements.html">Hardware and software requirements</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tomcat-bundle.html">Bonita bundle</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="docker-index.html">Docker image</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-docker-installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="healthcheck-mechanism.html">Healthcheck mechanism</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita in a cluster</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="overview-of-bonita-bpm-in-a-cluster.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="install-a-bonita-bpm-cluster.html">Install a Bonita cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Specific installations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="custom-deployment.html">In a custom Tomcat</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="convert-wildfly-into-tomcat.html">Convert a WildFly bundle into a Tomcat</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="reverse-proxy-configuration.html">Behind a reverse-proxy</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-as-windows-service.html">As a service</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="embed-engine.html">Embed engine - Lab</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-on-kubernetes.html">On Kubernetes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-configuration-index.html">Configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bonita-platform-setup.html">Setup tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="database-configuration.html">Database configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="first-steps-after-setup.html">First steps after setup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="licenses.html">Licenses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="set-log-and-archive-levels.html">Recording levels</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="configurable-archive.html">Archives</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="administration-index.html">Administration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cluster-administration.html">Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="live-update.html">Live update</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="back-up-bonita-bpm-platform.html">Runtime backups</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-optimization-index.html">Optimization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="runtime-monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="work-execution-audit.html">Work execution audit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="performance-troubleshooting.html">Performance troubleshooting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="performance-tuning.html">Performance tuning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="use-gzip-compression.html">Tomcat gzip compression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="maintenance-operation.html">Bonita Runtime maintenance operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="purge-tool.html">Purging unnecessary archive data</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="4">
+    <a class="nav-link" href="purge-tool-changelog.html">Purge tool changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Security</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/sanitizer-security.html">Input Validation (Requests Sanitizer)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/csrf-security.html">CSRF security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/enable-cors-in-tomcat-bundle.html">Enable CORS in Tomcat bundle</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/bonita-version-update-index.html">Bonita update and upgrade</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/product-versioning.html">Bonita versions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/update-studio.html">Update Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/update-overview.html">Update Bonita Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-migration-tool.html">Bonita Migration Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-update-tool.html">Bonita Update Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-tools-changelog.html">Update tools changelog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/migrate-a-form-from-6-x.html">Migrate a form from 6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/upgrade-from-community-to-a-subscription-edition.html">Upgrade from Community to Enterprise</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/mtmr-tool.html">Multi-tenant to Multi-runtime tool</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Contributing to Bonita</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/vulnerability-reporting-policy.html">Report a vulnerability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/building-community-edition-from-source.html">Build Bonita Community edition from the source</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Bonita</span>
+    <span class="version">2022.2</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Bonita</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2022.2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar toolbar-wrap">
+  <div class="toolbar" role="navigation">
+  <button class="nav-toggle"></button>  <a href="../index.html" class="home-link"></a>
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Bonita</a></li>
+    <li><a href="runtime-index.html">Runtime</a></li>
+    <li><a href="runtime-optimization-index.html">Optimization</a></li>
+    <li><a href="purge-tool.html">Purging unnecessary archive data</a></li>
+    <li><a href="purge-tool-changelog.html">Purge tool changelog</a></li>
+  </ul>
+</nav>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Purge Tool change log</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the changelog of the Purge Tool.</p>
+</div>
+<div class="paragraph">
+<p>The Purge Tool is used to remove data from Bonita archive tables. It is useful for big production environments.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_1_0_december_4_2024"><a class="anchor" href="#_2_1_0_december_4_2024"></a>2.1.0 - December 4, 2024</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Breaking changes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Rename <code>-t, --timeout-interval</code> option to <code>-i, --batch-interval</code> without changing its behavior:<br>
+Time interval in milliseconds to wait between each batch query execution. Default value is 0 ms.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>New features:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Support purge of document content.</p>
+</li>
+<li>
+<p>Add a new command <code>delete-orphan-document-content</code>.</p>
+</li>
+<li>
+<p>Add a new option <code>--preserve-document-content</code> for the <code>delete</code> command:<br>
+Skip deletion of document content.<br>
+When set to true, document content will be preserved in the database. Default is false.<br>
+This is a fallback option to preserve the behaviour before 2.1.0 version.</p>
+</li>
+<li>
+<p>Add a new option <code>--delete-interval</code> for the <code>delete</code> command:<br>
+Time interval in milliseconds to wait between each table deletion operation.<br>
+A waiting interval can be set to avoid requests to be locked by the database engine (e.g. when computing indexes after their creation).<br>
+Default value is 5000 ms.</p>
+</li>
+<li>
+<p>Purge the new <code>arch_bpm_failure</code> table introduced in Bonita 2025.1.</p>
+</li>
+<li>
+<p>Optimize requests for all vendors.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Others:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>deps: update Springboot version to <code>3.4.0</code></p>
+</li>
+<li>
+<p>deps: update Oracle driver to <code>21.16.0.0</code></p>
+</li>
+<li>
+<p>deps: update Exposed JDBC to <code>0.56.0</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_0_0_october_24_2024"><a class="anchor" href="#_2_0_0_october_24_2024"></a>2.0.0 - October 24, 2024</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Breaking changes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Java 17+ is now required to run the tool.</p>
+</li>
+<li>
+<p>Properties in the <code>application.properties</code> file have been renamed. Please update your configuration file accordingly.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>New features:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Improve the CLI user experience.</p>
+</li>
+<li>
+<p>Add a new <code>list</code> command to list the archived process instances that can be deleted.</p>
+</li>
+<li>
+<p>Add a new <code>delete</code> command to delete archived process instances with more options for better flexibility.</p>
+</li>
+<li>
+<p>The <code>delete</code> command now supports 2 deletion modes: <code>batch-delete</code> and <code>copy-truncate</code>.</p>
+</li>
+<li>
+<p>Delete operation is now executed in batch for a better control of the deletion process.</p>
+</li>
+<li>
+<p>Add a new option to the <code>delete</code> command to set the batch size.</p>
+</li>
+<li>
+<p>Add a new option to the <code>delete</code> command to set a timeout interval between each batch.</p>
+</li>
+<li>
+<p>Add a new option to the <code>delete</code> command to use a period (e.g.: 1d, 2w, 3m, 4y) instead of an exact date timestamp to filter instances.</p>
+</li>
+<li>
+<p>Process definition id is now optional in the <code>delete</code> command.</p>
+</li>
+<li>
+<p>Add a new <code>delete-fileinput-content</code> command to delete archived contract file input content (Not supported for SQL Server).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The CLI can be run from <code>bin/</code> or root folder.</p>
+</li>
+<li>
+<p>Fix the date format display</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Others:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>deps: update Springboot version to <code>3.3.4</code></p>
+</li>
+<li>
+<p>deps: update MySQL connector to <code>8.4.0</code></p>
+</li>
+<li>
+<p>deps: update PostgreSQL driver to <code>42.7.4</code></p>
+</li>
+<li>
+<p>deps: update Oracle driver to <code>21.15.0.0</code></p>
+</li>
+<li>
+<p>deps: update MS SQL Server driver to <code>9.4.1.jre11</code></p>
+</li>
+<li>
+<p>deps: update Exposed JDBC to <code>0.55.0</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_9_june_11_2024"><a class="anchor" href="#_1_0_9_june_11_2024"></a>1.0.9 - June 11, 2024</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>robustness: prevent the tool from being launched from bin folder.
+Tool must be run from <strong>root folder</strong> by launching <code>bin/bonita-purge-tool</code>. If not, the tool will exit with a specific error message.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_8_june_5_2024"><a class="anchor" href="#_1_0_8_june_5_2024"></a>1.0.8 - June 5, 2024</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now the tool <strong>MUST</strong> be run from the <strong>root folder</strong> by calling:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">bin/bonita-purge-tool[.sh/.bat]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It cannot be run from the <strong>bin/</strong> folder anymore.</p>
+</div>
+<div class="paragraph">
+<p>Fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>fix(config): config file not taken into account</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Others:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>deps: update PostgreSQL driver</p>
+</li>
+<li>
+<p>build: update build and GH Actions</p>
+</li>
+<li>
+<p>build: update push to GDrive action</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_7_dec_11_2023"><a class="anchor" href="#_1_0_7_dec_11_2023"></a>1.0.7 - Dec 11, 2023</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>deps: update Springboot version</p>
+</li>
+<li>
+<p>deps: update MySQL connector</p>
+</li>
+<li>
+<p>build: use standard GH runners to build &amp; release</p>
+</li>
+<li>
+<p>deps: update snakeyaml</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_6_oct_10_2023"><a class="anchor" href="#_1_0_6_oct_10_2023"></a>1.0.6 - Oct 10, 2023</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Use the latest version of Springboot 2.7.x</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_5_sep_16_2022"><a class="anchor" href="#_1_0_5_sep_16_2022"></a>1.0.5 - Sep 16, 2022</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Use Springboot 2.6.x</p>
+</li>
+<li>
+<p>Update JDBC drivers to latests</p>
+</li>
+<li>
+<p>Fix github actions workflow (internal)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_4_mar_23_2022"><a class="anchor" href="#_1_0_4_mar_23_2022"></a>1.0.4 - Mar 23, 2022</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>fixes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fix: add methods to drop index if created at tool startup, this way allowing to re-run a previously stopped run without being blocked</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Others :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Run tests with MS SQL Server version <strong>2019</strong></p>
+</li>
+<li>
+<p>Doc: remove mentions of "Portal". Use "Bonita Applications" instead.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_3_feb_25_2021"><a class="anchor" href="#_1_0_3_feb_25_2021"></a>1.0.3 - Feb 25, 2021</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>fixes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fix: usage print when no parameter is passed.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_2_jul_21_2020"><a class="anchor" href="#_1_0_2_jul_21_2020"></a>1.0.2 - Jul 21, 2020</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>fixes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>fix(arch_contract_data_backup): fix deletion of arch_contract_data_backup (#35) @educhastenier</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_1_jul_3_2020"><a class="anchor" href="#_1_0_1_jul_3_2020"></a>1.0.1 - Jul 3, 2020</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>fixes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>DataInstance and ContractData are not orphan, but deleted anyway</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_0_mar_20_2020"><a class="anchor" href="#_1_0_0_mar_20_2020"></a>1.0.0 - Mar 20, 2020</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the first production-ready version of Bonita Purge Tool.
+Tested on:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>PostgreSQL
+MySQL
+Oracle database
+MS SQL Server</pre>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <a class="pagination-nav prev" href="purge-tool.html">
+    <div class="pagination-nav__sublabel">Previous</div>
+    <div class="pagination-nav__label">Purging unnecessary archive data</div>
+  </a>
+  <a class="pagination-nav next" href="../security/sanitizer-security.html">
+     <div class="pagination-nav__sublabel">Next</div>
+     <div class="pagination-nav__label">Input Validation (Requests Sanitizer)</div>
+  </a>
+</nav>
+</article>
+<aside class="toc sidebar toc-with-message-block" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer>
+  <div class="footer-body">
+    <div class="footer-content">
+      <p>
+        Thanks to these technologies we built this great documentation site:
+      </p>
+      <p class="logos">
+        <a class="logo" href="https://antora.org" title="Site generation by Antora" target="_blank" rel="noopener"><img
+          src="../../../_/img/antora-logo.png"
+          alt="Antora logo" height="30"></a>
+        <a class="logo" href="https://asciidoctor.org" title="Text processing by Asciidoctor" target="_blank" rel="noopener"><img
+          src="../../../_/img/asciidoctor-logo.svg"
+          alt="Asciidoctor logo" height="30"></a>
+        <a class="logo" href="https://www.algolia.com/" title="Search by Algolia DocSearch" target="_blank" rel="noopener"><img
+          src="../../../_/img/algolia-logo.svg"
+          alt="Algolia logo" width="30"></a>
+        <a class="logo" href="https://netlify.com" title="Site hosting by Netlify" target="_blank" rel="noopener"><img
+          src="../../../_/img/netlify.svg"
+          alt="Netlify logo" height="30"></a>
+        <a class="logo" href="https://surge.sh" title="Web publishing preview by Surge" target="_blank" rel="noopener"><img
+          src="../../../_/img/surge-logo.svg"
+          alt="Surge logo" height="30"></a>
+      </p>
+    </div>
+    <div class="footer-content">
+      <p>
+        Bonitasoft fully supports digital operations and IT modernization with Bonita, an open-source and extensible
+        platform for automation and optimization of business processes.
+        The Bonita platform accelerates development and production with clear separation between capabilities for visual
+        programming and for coding.
+        Bonita integrates with existing information systems, orchestrates heterogeneous systems, and provides deep
+        visibility into processes across the organization.
+      </p>
+    </div>
+    <div class="social-links">
+      <ul>
+        <!-- Twitter image -->
+        <li class="social-icon">
+          <a href="https://x.com/bonitasoft" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-lrsllp r-vlxjld r-16y2uox r-8kz0gk">
+              <g>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </g>
+            </svg>
+          </a>
+        </li>
+        <!-- Facebook image -->
+        <li class="social-icon">
+          <a href="https://www.facebook.com/bonitasoftbpm" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Linkedin image -->
+        <li class="social-icon">
+          <a href="https://www.linkedin.com/company/bonitasoft/" target="_blank">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Github image -->
+        <li class="social-icon">
+          <a href="https://github.com/bonitasoft" target="_blank">
+            <svg enable-background="new 0 0 32 32" height="32px" id="Layer_1" version="1.0" viewBox="0 0 32 32"
+              width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <path clip-rule="evenodd"
+                d="M16.003,0C7.17,0,0.008,7.162,0.008,15.997  c0,7.067,4.582,13.063,10.94,15.179c0.8,0.146,1.052-0.328,1.052-0.752c0-0.38,0.008-1.442,0-2.777  c-4.449,0.967-5.371-2.107-5.371-2.107c-0.727-1.848-1.775-2.34-1.775-2.34c-1.452-0.992,0.109-0.973,0.109-0.973  c1.605,0.113,2.451,1.649,2.451,1.649c1.427,2.443,3.743,1.737,4.654,1.329c0.146-1.034,0.56-1.739,1.017-2.139  c-3.552-0.404-7.286-1.776-7.286-7.906c0-1.747,0.623-3.174,1.646-4.292C7.28,10.464,6.73,8.837,7.602,6.634  c0,0,1.343-0.43,4.398,1.641c1.276-0.355,2.645-0.532,4.005-0.538c1.359,0.006,2.727,0.183,4.005,0.538  c3.055-2.07,4.396-1.641,4.396-1.641c0.872,2.203,0.323,3.83,0.159,4.234c1.023,1.118,1.644,2.545,1.644,4.292  c0,6.146-3.74,7.498-7.304,7.893C19.479,23.548,20,24.508,20,26c0,2,0,3.902,0,4.428c0,0.428,0.258,0.901,1.07,0.746  C27.422,29.055,32,23.062,32,15.997C32,7.162,24.838,0,16.003,0z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Youtube image -->
+        <li class="social-icon">
+          <a href="https://www.youtube.com/user/BonitaSoft" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="social-links">
+      <ul class="border-right">
+        <li><a href="https://community.bonitasoft.com/">Community</a></li>
+        <li><a href="https://www.bonitasoft.com">Bonitasoft</a></li>
+        <li><a href="https://www.bonitasoft.com/events">Events</a></li>
+        <li><a href="https://www.bonitasoft.com/bonitasoft-website-legal-terms-use">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="footer-footer">
+      <p>
+        &copy; Bonitasoft, S.A. All rights reserved.
+        <span>
+          <a href="https://www.bonitasoft.com/privacy">Privacy,</a>
+          <a href="https://www.bonitasoft.com/legal-notices">Legal notices</a>
+        </span>
+      </p>
+      <a class="footer-bonita-logo" href="https://www.bonitasoft.com"></a>
+    </div>
+  </div>
+</footer>
+<script>window.uiRootPath = '../../../_'</script>
+<script src="../../../_/js/vendor/highlight.min.js"></script>
+<script src="../../../_/js/vendor/libs.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/tabs.js" data-sync-storage-key="preferred-tab"></script>
+
+
+
+<script>
+  let asciinemaPlayers = document.querySelectorAll('asciinema-player');
+  asciinemaPlayers.forEach(htmlPlayer => {
+  let options = {fit: false};
+  htmlPlayer.getAttributeNames().forEach(key => options[key] = htmlPlayer.getAttribute(key));
+  AsciinemaPlayer.create(htmlPlayer.getAttribute('src'), htmlPlayer, options);
+});
+
+</script>
+    </body>
+</html>

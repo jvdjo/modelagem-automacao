@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example: Create a connector, publish it on GitHub packages and install it as an extension | Bonita</title>    <link rel="prev" href="connector-archetype.html">
+    <link rel="next" href="connector-migration.html">
+    <meta name="description" content="Create a custom connector using the provided maven archetype, deploy a connector on GitHub packages, install an extension in Bonita Studio">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/stylesheets/vendor/libs.css">
+<link rel="stylesheet" href="../../../_/stylesheets/site.css">
+<link id="highlight-style-lnk" rel="stylesheet" href="../../../_/stylesheets/vendor/highlight-light.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciinema-player.css"><link rel="icon" href="../../../_/img/favicon.svg" type="image/x-icon">  </head>
+  <body class="article">
+<script src="../../../_/js/header-site.js"></script>
+<header class="header">
+  <nav class="navbar navbar-nonProduction ">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <a class="bonita-logo" href="../../.."></a>
+      </div>
+
+      <div class="navbar-item-nonProduction">
+        <p>
+            Bonita
+        </p>
+      </div>
+    </div>
+
+    <div id="topbar-nav" class="navbar-menu">
+    </div>
+
+    <div class="navbar-end" id="search-container">
+
+      <div class="theme-switch-wrapper">
+        <button class="theme-switch-container" id="theme-switcher" aria-label="Theme switcher" aria-pressed="false" role="switch">
+          <span class="theme-selector theme-selector-system" title="Switch to dark mode"></span>
+          <span class="theme-selector theme-selector-dark" title="Switch to light mode"></span>
+          <span class="theme-selector theme-selector-light" title="Switch to system preferences"></span>
+        </button>
+      </div>
+
+      <button class="navbar-burger" data-target="topbar-nav-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav id="topbar-nav-mobile" class="navbar-menu-mobile">
+  </nav>
+</header>
+<script src="../../../_/js/vendor/asciinema-player.js"></script>
+<div class="body">
+<div class="nav-container" data-component="bonita" data-version="2022.2">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Bonita</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes.html">What&#8217;s new in Bonita 2022.2</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/what-is-bonita-index.html">What is Bonita?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/bonita-purpose.html">Bonita&#8217;s purpose</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/project-structure.html">Bonita Project structure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-bpm-overview.html">Bonita Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-studio.html">Bonita Studio</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/using-bonita-studio.html">Using Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/managing-extension-studio.html">Managing Extensions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/ui-designer-overview.html">Bonita UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Bonita Runtime</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#3.6@bcd::index.adoc">Bonita Continuous Delivery</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bonita-studio-download-installation.html">Studio installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started/getting-started-index.html">Getting Started Tutorial</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/draw-bpmn-diagram.html">Draw a BPMN diagram</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-business-data-model.html">Define a Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-business-variables.html">Declare business variables</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-contracts.html">Declare contracts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-web-user-interfaces.html">Create forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-who-can-do-what.html">Define who can do what</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/configure-email-connector.html">Configure an email connector</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/design-application-page.html">Design an application page</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-application.html">Create an application</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../best-practices/project-best-practices-index.html">Project best practices</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/project-documentation-generation.html">Teamwork</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/design-methodology.html">Project phases</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-dev-environment/setup-dev-environment-index.html">Development environment setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/bonita-bpm-studio-preferences.html">Bonita Studio configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/configure-maven.html">How to configure Maven</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/workspaces-and-repositories.html">Workspaces and projects</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/shared-project.html">Set up Bonita Studio with GitHub</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/migrate-a-svn-repository-to-github.html">How to migrate an SVN repository into a Git repository</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Processes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="diagrams-index.html">Process Diagrams</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="diagram-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="pools-and-lanes.html">Pools and lanes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="diagram-tasks.html">Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="iteration.html">Iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="gateways.html">Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expressions-and-scripts.html">Expressions and scripts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="groovy-in-bonita.html">Groovy usage</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="events.html">Events</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="transitions.html">Transitions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="called-processes.html">Called processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="event-subprocesses.html">Event subprocesses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="text-annotations.html">Text annotations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operations.html">Operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="refactoring.html">Refactoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="optimize-user-tasklist.html">Case-specific task names</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="actors-index.html">Actors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="actors.html">Actors of processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="actor-filtering.html">Actor filters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="actor-filter-archetype.html">Create an actor filter</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="connectors-index.html">Connectors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="connectivity-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="connector-archetype.html">Connector creation concepts</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="connector-archetype-tutorial.html">Connector creation example</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="connector-migration.html">Migrate an old connector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita official connectors</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="cmis.html">CMIS</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="database-connectors-index.html">Database</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="list-of-database-connectors.html">List of database connectors</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="database-connector-configuration.html">Database connector configuration</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="graphical-query-builder.html">Graphical query builder</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="initialize-a-variable-from-a-database-without-scripting-or-java-code.html">Initialize a variable from a database without coding</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="insert-data-in-a-docx-odt-template.html">Document templating</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="google-calendar.html">Google Calendar</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="ldap.html">LDAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="messaging.html">Messaging</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="generate-pdf-from-an-office-document.html">Document converter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="rest-connector.html">REST</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="sharepointexample.html">Connecting to Sharepoint with REST</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="salesforce.html">Salesforce</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="sap-jco-3.html">SAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="script.html">Script</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="twitter.html">Twitter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="uipath.html">UiPath</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Web service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="web-service-connector-overview.html">Connector web service</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="web-service-tutorial.html">Web service tutorial</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="process-configuration-index.html">Process configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="environments.html">Environments</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="configuring-a-process.html">Configure a process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="managing-dependencies.html">Manage process dependencies</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="project-deploy-in-dev-suite.html">Deployment in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="process-testing-index.html">Process testing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Business data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-and-deploy-the-bdm.html">Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/bo-multiple-refs-tutorial.html">Multiple references in Business Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/data-management.html">Data in the UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Process data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/specify-data-in-a-process-definition.html">Process variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/parameters.html">Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/contracts-and-contexts.html">Contracts and contexts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-a-search-index.html">Search keys</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../data/documents-index.html">Documents</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/documents.html">Document in processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/list-of-documents.html">List of documents</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pages-and-forms/pages-and-forms.html">Pages and forms</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/create-or-modify-a-page.html">Create or modify UI elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms.html">Forms overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms-development.html">Forms development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages.html">Pages overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages-development.html">Pages development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/variables.html">Variables in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widgets.html">Widgets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widget-properties.html">Widget properties</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/repeat-a-container-for-a-collection-of-data.html">Repeatable container</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/custom-widgets.html">Create a custom widget</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/fragments.html">Fragments</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/assets.html">Assets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How-tos</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/manage-control-in-forms.html">How to control and validate forms in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/uid-case-overview-tutorial.html">How to customize the case overview page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/datetimes-management-tutorial.html">How to manage dates and times in BDM and User Interfaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/rta-mail-template.html">How to use the rich text area widget in a mail template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/customize-display-process-monitoring.html">How to customize the display of process execution monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/custom-applications-index.html">Applications</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/application-creation.html">Application descriptor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/layout-development.html">Layout</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/bonita-layout.html">Bonita Layout</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-layouts.html">Customize layouts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/uid-vertical-tabs-container-tutorial.html">How to create a vertical tabs container for all devices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/appearance.html">Appearance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/themes.html">Theme</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-living-application-theme.html">Theme customization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/navigation.html">Navigation between applications</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Translation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-applications.html">Multi-language applications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-pages.html">Multi-language pages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/languages.html">Languages</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Adaptive Case Management example</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/use-bonita-acm.html">Enable Adaptive Case Management with Bonita</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../software-extensibility/software-extensibility.html">Extensions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/bonita-repository-access.html">Bonita Artifact Repository Access</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/extensions-sdk.html">Extension SDKs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/custom-library-development.html">Custom library development</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integration/event-handlers.html">Event handler</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../api/api-index.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">REST API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/api-glossary.html">API glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extensions.html">REST API extensions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extension-archetype.html">Create a REST API extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/bdm-in-rest-api.html">How to manage BDM in REST API extensions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Java API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/engine-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/create-your-first-project-with-the-engine-apis-and-maven.html">Create your first project with the Java APIs and Maven</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/configure-client-of-bonita-bpm-engine.html">Configure connection to Bonita Engine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="https://javadoc.bonitasoft.com/api/7.15/index.html">Javadoc</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Examples</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-a-process.html">Managing a process</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handle-a-failed-activity.html">Handling a failed activity</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-an-organization.html">Managing an organization</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-users.html">Managing users</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handling-documents.html">Handling documents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/create-administration-tools.html">Creating administration tools</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-the-platform.html">Managing the platform</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/using-list-and-search-methods.html">List and search methods</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/queriable-logging.html">Queriable logger</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Identity Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authorization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/organization-overview.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/approaches-to-managing-organizations-and-actor-mapping.html">Approaches to managing organizations and actor mapping</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/organization-management-in-bonita-bpm-studio.html">Organization management in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/custom-user-information-in-bonita-bpm-studio.html">Custom User Information in Bonita Studio</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/profiles-overview.html">Profiles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/profile-creation.html">Profile editor</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/special-users.html">Special users</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/rest-api-authorization.html">REST API authorization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/api-permissions-overview.html">API permissions overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/custom-authorization-rule-mapping.html">Authorization rules</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/bdm-access-control.html">BDM access control</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authentication</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/user-authentication-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/active-directory-or-ldap-authentication.html">Active Directory or LDAP authentication</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ldap-synchronizer.html">LDAP synchronizer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">SSO</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/single-sign-on-with-cas.html">CAS</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../identity/log-in-with-cas.html">Log in with CAS</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-saml.html">SAML</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-oidc.html">OIDC</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-kerberos.html">Kerberos</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/enforce-password-policy.html">Enforce password policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ssl.html">SSL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/tenant-admin-credentials.html">Tenant administrator credentials</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/guest-user.html">Guest user access</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../build-a-process-for-deployment.html">Deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-index.html">Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/engine-deep-dive-index.html">Bonita Engine deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Architecture overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Works</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-execution.html">Work execution</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-locking.html">Work locking</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/execution-sequence-states-and-transactions.html">BPM execution details</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-flownode-is-executed.html">Flow nodes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-process-is-completed.html">Processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-call-activity-is-executed.html">Call activities</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/connectors-execution.html">Connectors</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/timers-execution.html">Timers</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-an-event-is-executed.html">Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/how-a-bdm-is-deployed.html">BDM technical handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/fault-tolerance.html">Fault tolerance mechanisms</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/bonita-applications-deep-dive.html">Applications deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-applications-interface-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cache-configuration-and-policy.html">Cache configuration and policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/log-in-and-log-out.html">Log in and log out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/application-directory.html">Application Directory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/super-administrator-application-index.html">Bonita Super Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/super-administrator-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/pause-and-resume-bpm-services.html">Put Runtime in maintenance mode</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bdm-management-in-bonita-applications.html">BDM</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/organization-index.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-export-an-organization.html">Install/export an organization</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-groups-list.html">Manage groups</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-roles-list.html">Manage roles</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Users</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-users-list.html">Manage users</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/custom-user-information-in-bonita-applications.html">Custom User Information</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User profiles</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/profiles-applications-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-profiles-list.html">Profiles</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-resources-list.html">Resources</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/applications.html">Applications</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administrator-application-index.html">Bonita Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/process-management-index.html">Process Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/process-manager-application.html">Create a process manager application</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-and-export-a-process.html">Import and export a process</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/cases.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/user-application-index.html">Bonita User Application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-case-list.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/reporting-app.html">Bonita Reporting App</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-installation-index.html">Installation</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/hardware-and-software-requirements.html">Hardware and software requirements</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/tomcat-bundle.html">Bonita bundle</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/docker-index.html">Docker image</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-docker-installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/healthcheck-mechanism.html">Healthcheck mechanism</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita in a cluster</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/overview-of-bonita-bpm-in-a-cluster.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/install-a-bonita-bpm-cluster.html">Install a Bonita cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Specific installations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/custom-deployment.html">In a custom Tomcat</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/convert-wildfly-into-tomcat.html">Convert a WildFly bundle into a Tomcat</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/reverse-proxy-configuration.html">Behind a reverse-proxy</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-as-windows-service.html">As a service</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/embed-engine.html">Embed engine - Lab</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-on-kubernetes.html">On Kubernetes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-configuration-index.html">Configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-platform-setup.html">Setup tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/database-configuration.html">Database configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/first-steps-after-setup.html">First steps after setup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/licenses.html">Licenses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/set-log-and-archive-levels.html">Recording levels</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/configurable-archive.html">Archives</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administration-index.html">Administration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cluster-administration.html">Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/live-update.html">Live update</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/back-up-bonita-bpm-platform.html">Runtime backups</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-optimization-index.html">Optimization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/runtime-monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/work-execution-audit.html">Work execution audit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-troubleshooting.html">Performance troubleshooting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-tuning.html">Performance tuning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/use-gzip-compression.html">Tomcat gzip compression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/maintenance-operation.html">Bonita Runtime maintenance operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/purge-tool.html">Purging unnecessary archive data</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/purge-tool-changelog.html">Purge tool changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Security</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/sanitizer-security.html">Input Validation (Requests Sanitizer)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/csrf-security.html">CSRF security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/enable-cors-in-tomcat-bundle.html">Enable CORS in Tomcat bundle</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/bonita-version-update-index.html">Bonita update and upgrade</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/product-versioning.html">Bonita versions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/update-studio.html">Update Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/update-overview.html">Update Bonita Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-migration-tool.html">Bonita Migration Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-update-tool.html">Bonita Update Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-tools-changelog.html">Update tools changelog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/migrate-a-form-from-6-x.html">Migrate a form from 6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/upgrade-from-community-to-a-subscription-edition.html">Upgrade from Community to Enterprise</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/mtmr-tool.html">Multi-tenant to Multi-runtime tool</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Contributing to Bonita</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/vulnerability-reporting-policy.html">Report a vulnerability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/building-community-edition-from-source.html">Build Bonita Community edition from the source</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Bonita</span>
+    <span class="version">2022.2</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Bonita</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2022.2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar toolbar-wrap">
+  <div class="toolbar" role="navigation">
+  <button class="nav-toggle"></button>  <a href="../index.html" class="home-link"></a>
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Bonita</a></li>
+    <li>Processes</li>
+    <li><a href="connectors-index.html">Connectors</a></li>
+    <li><a href="connector-archetype-tutorial.html">Connector creation example</a></li>
+  </ul>
+</nav>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Example: Create a connector, publish it on GitHub packages and install it as an extension</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>In this example, we are going to create a connector to communicate with the <a href="https://swapi.py4e.com/">Star Wars API</a>. It will take in input a Star Wars character name, and will return details on this character.<br>
+We will then see how to deploy this connector on GitHub packages in order to install it as an extension in Bonita Studio from anywhere.</p>
+</div>
+<div class="paragraph">
+<p>This connector will be implemented using:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://groovy-lang.org/" target="_blank" rel="noopener">Groovy</a>: <em>A programming language based on the JVM</em></p>
+</li>
+<li>
+<p><a href="https://spockframework.org/" target="_blank" rel="noopener">Spock</a>: <em>A test framework for Groovy applications</em></p>
+</li>
+<li>
+<p><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">Retrofit</a>: <em>A library which allows to create typed HTTP clients</em></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>While we recommend you to follow the step-by-step instructions, a Git repository containing the final solution is available on the Bonitasoft-Community GitHub: <a href="https://github.com/Bonitasoft-Community/bonita-connector-starwars">bonita-connector-starwars</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_generate_project_and_retrieve_dependencies"><a class="anchor" href="#_1_generate_project_and_retrieve_dependencies"></a>1 - Generate project and retrieve dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The first step is to generate  the maven project using the archetype:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">mvn archetype:generate \
+    -DarchetypeGroupId=org.bonitasoft.archetypes \
+    -DarchetypeArtifactId=bonita-connector-archetype</code></pre>
+</div>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you are using PowerShell make sure to use quotes for the parameters: mvn archetype:generate "-DarchetypeGroupId=org.bonitasoft.archetypes" "-DarchetypeArtifactId=bonita-connector-archetype"</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You&#8217;ll then have to specify interactively the properties of your project:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>groupId</strong>: com.company.connector</p>
+</li>
+<li>
+<p><strong>artifactId</strong>: connector-starwars</p>
+</li>
+<li>
+<p><strong>version</strong>: 1.0.0</p>
+</li>
+<li>
+<p><strong>package</strong>: com.company.connector</p>
+</li>
+<li>
+<p><strong>bonitaVersion</strong>: <em>[Technical Bonita id]</em> (ex: 7.13.0)</p>
+</li>
+<li>
+<p><strong>className</strong>: ConnectorStarWars</p>
+</li>
+<li>
+<p><strong>language</strong>: groovy</p>
+</li>
+<li>
+<p><strong>wrapper</strong>: true</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Be sure to use the <a href="../version-update/product-versioning.html#technical-id" class="xref page">technical id</a> of your Bonita version.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Add the following properties and dependencies to the existing ones in the pom.xml:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;properties&gt;
+    &lt;retrofit.version&gt;2.9.0&lt;/retrofit.version&gt;
+    &lt;logging-interceptor.version&gt;3.11.0&lt;/logging-interceptor.version&gt;
+    &lt;converter-jackson.version&gt;2.4.0&lt;/converter-jackson.version&gt;
+    &lt;mockwebserver.version&gt;3.14.8&lt;/mockwebserver.version&gt;
+&lt;/properties&gt;
+
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.squareup.retrofit2&lt;/groupId&gt;
+        &lt;artifactId&gt;retrofit&lt;/artifactId&gt;
+        &lt;version&gt;${retrofit.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.squareup.okhttp3&lt;/groupId&gt;
+        &lt;artifactId&gt;logging-interceptor&lt;/artifactId&gt;
+        &lt;version&gt;${logging-interceptor.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.squareup.retrofit2&lt;/groupId&gt;
+        &lt;artifactId&gt;converter-jackson&lt;/artifactId&gt;
+        &lt;version&gt;${converter-jackson.version}&lt;/version&gt;
+        &lt;exclusions&gt;
+            &lt;exclusion&gt;
+                &lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;
+                &lt;artifactId&gt;jackson-databind&lt;/artifactId&gt;
+            &lt;/exclusion&gt;
+        &lt;/exclusions&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.squareup.okhttp3&lt;/groupId&gt;
+        &lt;artifactId&gt;mockwebserver&lt;/artifactId&gt;
+        &lt;version&gt;${mockwebserver.version}&lt;/version&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If you want to generate a test coverage report, you can add the following jacoco configuration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;plugin&gt;
+    &lt;groupId&gt;org.jacoco&lt;/groupId&gt;
+    &lt;artifactId&gt;jacoco-maven-plugin&lt;/artifactId&gt;
+    &lt;version&gt;0.8.5&lt;/version&gt;
+    &lt;executions&gt;
+        &lt;execution&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;prepare-agent&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+        &lt;!-- attached to Maven test phase --&gt;
+        &lt;execution&gt;
+            &lt;id&gt;report&lt;/id&gt;
+            &lt;phase&gt;test&lt;/phase&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;report&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+    &lt;/executions&gt;
+&lt;/plugin&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_define_connector_inputs"><a class="anchor" href="#_2_define_connector_inputs"></a>2 - Define connector inputs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The connector inputs are defined in the connector definition.<br>
+Open the file <em>src/main/resources-filtered/connector-starwars.def</em><br>
+We are first going to create two inputs for the connector:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An input <strong><em>name</em></strong>, which will contain the name of a star wars character</p>
+</li>
+<li>
+<p>An input <strong><em>url</em></strong>, which will contain the API server url (so if the API server URL changes in the future, the service will still be usable).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Remove the default input from the definition, and add the two following inputs:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;input mandatory="true" name="name" type="java.lang.String"/&gt;
+&lt;input mandatory="true" name="url" type="java.lang.String" defaultValue="https://swapi.py4e.com/"/&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then we are going to create a <em>page</em> and two <em>widgets</em> for those inputs. <em>Pages</em> and <em>widgets</em> are used by the Bonita Studio to create a User Interface from the connector definition.</p>
+</div>
+<div class="paragraph">
+<p>Replace the default page by the following one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;page id="starWarsPage"&gt;
+    &lt;!--
+    A widget has a type (Text, combo box ...), an id and an input name.
+    - The name must reference an existing input
+    - The id is used in the property file to reference the widget
+    --&gt;
+    &lt;widget xsi:type="definition:Text" id="nameWidget" inputName="name"/&gt;
+    &lt;widget xsi:type="definition:Text" id="urlWidget" inputName="url"/&gt;
+&lt;/page&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For each page and widget , a name and a description must be added  in the property file, else the Studio is unable to display the element.<br>
+Open the file <em>src/main/resources-filtered/connector-starwars.properties</em> and replace the content for the default page and widgets by the following:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">starWarsPage.pageTitle=Star Wars connector - configuration page
+starWarsPage.pageDescription=Indicate a Star Wars character name, and the service base URl if required.
+nameWidget.label=Character name
+nameWidget.description=The name of the character to retrieve
+urlWidget.label=URL
+urlWidget.description=The service base url</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Be sure to always provide a name and a description for pages and widgets, else it will not be possible to configure the connector in the Studio.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_3_create_the_retrofit_service_and_the_model"><a class="anchor" href="#_3_create_the_retrofit_service_and_the_model"></a>3 - Create the Retrofit service and the model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Retrofit is a library allowing to create typed HTTP clients.<br>
+We will first create a data model, and then a Retrofit service typed with this model.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_model"><a class="anchor" href="#_the_model"></a>The model</h3>
+<div class="paragraph">
+<p>The model should match the API response structure, else some custom convertors are required.<br>
+Here is an example of an API call and the response:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">GET /api/people/?search=yoda</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "name": "Yoda",
+            "height": "66",
+            "mass": "17",
+            "hair_color": "white",
+            "skin_color": "green",
+            "eye_color": "brown",
+            "birth_year": "896BBY",
+            "gender": "male"
+            ...
+        }
+    ]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Our model will contain two Classes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><em>PersonResponse</em></strong>, which will represent the raw response, and only contain the result list.</p>
+</li>
+<li>
+<p><strong><em>Person</em></strong>, which will represent an element of the result list.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Create a new package <em>model</em> in the package <em>com.company.connector</em>, and add those two classes in this package:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">package com.company.connector.model
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+class Person implements Serializable {
+
+    String name
+
+    String gender
+
+    String height
+
+    String homeworld
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">package com.company.connector.model
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
+import com.fasterxml.jackson.annotation.JsonProperty
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+class PersonResponse implements Serializable {
+
+    @JsonProperty("results")
+    List&lt;Person&gt; persons = []
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The API returns a lot of information about a single star wars character. In order to keep it simple, we decided to just include a few of them in our Person model, but fill free to add other fields if you want to.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_service"><a class="anchor" href="#_the_service"></a>The service</h3>
+<div class="paragraph">
+<p>A Retrofit service is a Java interface. Specific annotations on methods are used to define the service.<br>
+In the package <em>com.company.connector</em>, create the Interface <em>StarWarsService</em>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">package com.company.connector
+
+import com.company.connector.model.PersonResponse
+
+import retrofit2.Call
+import retrofit2.http.GET
+import retrofit2.http.Headers
+import retrofit2.http.Query
+
+interface StarWarsService {
+
+    @Headers("Accept: application/json")
+    @GET("api/people")
+    Call&lt;PersonResponse&gt; person(@Query("search") String name);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This service declares a single GET endpoint on <em>api/people</em>, with a query parameter <em>search</em>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_4_define_connector_output"><a class="anchor" href="#_4_define_connector_output"></a>4 - Define connector output</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now that the model is created, we can define the connector outputs.<br>
+Connector outputs are defined in the definition.<br>
+Open the file <em>src/main/resources-filtered/connector-starwars.def</em>, and replace the default output by the following one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;output name="person" type="com.company.connector.model.Person"/&gt;</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The type of a connector output must be <strong><em>serializable</em></strong> (i.e. it must implement the class <em>Serializable</em>).</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_5_implement_and_test_connector_logic"><a class="anchor" href="#_5_implement_and_test_connector_logic"></a>5 - Implement and test connector logic</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The main class of the connector has already been created during the project generation. This class is in charge of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Performing validation on connector inputs</p>
+</li>
+<li>
+<p>Connecting / disconnecting to any external service</p>
+</li>
+<li>
+<p>Executing the connector logic (call the API in our case)</p>
+</li>
+<li>
+<p>Setting connector outputs</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The main class of a connector is referenced in the implementation. In our case, it&#8217;s the class <em>ConnectorStarWars</em>.<br>
+Open the file <em>src/main/groovy/com.company.connector.ConnectorStarWars.groovy</em>, and the associated test file <em>src/test/groovy/com.company.connector.ConnectorStarWarsTest.groovy</em></p>
+</div>
+<div class="paragraph">
+<p>We will complete and test this class in three steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Input validation</p>
+</li>
+<li>
+<p>Retrofit service creation</p>
+</li>
+<li>
+<p>API call</p>
+</li>
+</ol>
+</div>
+<div class="sect2">
+<h3 id="_input_validation"><a class="anchor" href="#_input_validation"></a>Input validation</h3>
+<div class="paragraph">
+<p>We will only validate that the two mandatory String inputs are provided by the user.<br>
+Complete the method <em>validateInputParameters</em> with the following content:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">    def static final NAME_INPUT = "name"
+    def static final URL_INPUT = "url"
+
+    @Override
+    void validateInputParameters() throws ConnectorValidationException {
+        checkMandatoryStringInput(NAME_INPUT)
+        checkMandatoryStringInput(URL_INPUT)
+    }
+
+    def checkMandatoryStringInput(inputName) throws ConnectorValidationException {
+        def value = getInputParameter(inputName)
+        if (value in String) {
+            if (!value) {
+                throw new ConnectorValidationException(this, "Mandatory parameter '$inputName' is missing.")
+            }
+        } else {
+            throw new ConnectorValidationException(this, "'$inputName' parameter must be a String")
+        }
+    }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add the following tests in the test class, to validate the behavior when an input is incorrect:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">    def should_throw_exception_if_mandatory_input_is_missing() {
+        given: 'Connector with missing input'
+        def connector = new ConnectorStarWars()
+
+        when: 'Validating inputs'
+        connector.validateInputParameters()
+
+        then: 'ConnectorValidationException is thrown'
+        thrown ConnectorValidationException
+    }
+
+    def should_throw_exception_if_mandatory_input_is_empty() {
+        given: 'A connector without an empty input'
+        def connector = new ConnectorStarWars()
+        connector.setInputParameters([(ConnectorStarWars.NAME_INPUT):''])
+
+        when: 'Validating inputs'
+        connector.validateInputParameters()
+
+        then: 'ConnectorValidationException is thrown'
+        thrown ConnectorValidationException
+    }
+
+    def should_throw_exception_if_mandatory_input_is_not_a_string() {
+        given: 'A connector without an integer input'
+        def connector = new ConnectorStarWars()
+        connector.setInputParameters([(ConnectorStarWars.NAME_INPUT):38])
+
+        when: 'Validating inputs'
+        connector.validateInputParameters()
+
+        then: 'ConnectorValidationException is thrown'
+        thrown ConnectorValidationException
+    }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_retrofit_service_creation"><a class="anchor" href="#_retrofit_service_creation"></a>Retrofit service creation</h3>
+<div class="paragraph">
+<p>In the class <em>ConnectorStarWars</em>, replace the method <em>connect</em> by the following one. We do not need to implement the disconnect method, as there is no authentication.
+Creating the service in the <em>connect</em> method  ensure that the service will be created once (and only once) before the logic execution.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">def StarWarsService service
+
+@Override
+void connect() throws ConnectorException {
+    def httpClient = createHttpClient(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC))
+    service = createService(httpClient, getInputParameter(URL_INPUT))
+}
+
+static OkHttpClient createHttpClient(okhttp3.Interceptor... interceptors) {
+    def clientBuilder = new OkHttpClient.Builder()
+    if (interceptors) {
+        interceptors.each { clientBuilder.interceptors().add(it) }
+    }
+    clientBuilder.build()
+}
+
+static StarWarsService createService(OkHttpClient client, String baseUrl) {
+    new Retrofit.Builder()
+            .client(client)
+            .addConverterFactory(JacksonConverterFactory.create())
+            .baseUrl(baseUrl)
+            .build()
+            .create(StarWarsService.class)
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The service is created using a http client with a simple logging interceptor, and the retrofit builder.<br>
+Our model matches the HTTP response so we do not need to provide custom convertor to the retrofit builder.</p>
+</div>
+<div class="paragraph">
+<p>We are going to create an integration test for this service:<br>
+in <em>src/test/groovy</em>, create the class <em>com.company.connector.StarWarsServiceTest.groovy</em> with the following content:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">package com.company.connector
+
+import com.company.connector.model.PersonResponse
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Response
+import spock.lang.Specification
+
+class StarWarsServiceTest extends Specification {
+
+    /**
+     * Service integration test - internet required
+     */
+    def should_retrieve_luke_data_using_retrofit() {
+        given: 'A service'
+        def httpClient = ConnectorStarWars.createHttpClient(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+        def service = ConnectorStarWars.createService(httpClient, "https://swapi.py4e.com/")
+
+        when: 'Searching for luke'
+        def call = service.person("Luke")
+        def Response&lt;PersonResponse&gt; response = call.execute()
+
+        then: 'Should contain Luke data'
+        assert response.isSuccessful()
+        assert response.body.persons.size() == 1
+        assert response.body.persons[0].name == "Luke Skywalker"
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_api_call"><a class="anchor" href="#_api_call"></a>API call</h3>
+<div class="paragraph">
+<p>We are finally going to perform the API call to retrieve details on a Star Wars character, and then put those details in the related connector output.<br>
+In the class <em>ConnectorStarWars</em>,  replace the method <em>executeBusinessLogic</em> by the following one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">def static final PERSON_OUTPUT = "person"
+
+@Override
+void executeBusinessLogic() throws ConnectorException {
+    def name = getInputParameter(NAME_INPUT)
+    log.info "$NAME_INPUT : $name"
+    // Retrieve the retrofit service created during the connect phase, call the 'person' endpoint with the name parameter
+    def response = getService().person(name).execute()
+    if (response.isSuccessful()) {
+        def persons = response.body.getPersons()
+        if (!persons.isEmpty()) {
+            def person = persons[0]
+            setOutputParameter(PERSON_OUTPUT, person)
+        } else {
+            throw new ConnectorException("$name not found")
+        }
+    } else {
+        throw new ConnectorException(response.message())
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In order to test the logic of our connector, we are going to mock the Star Wars web server using <em>MockWebServer</em>.  Thus we will be able to unitary test that the http response is correctly parsed, the output correctly set, and that server errors are managed.</p>
+</div>
+<div class="paragraph">
+<p>Add the following tests in the test class <em>ConnectorStarWarsTest</em>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">def server
+def connector
+
+def setup() {
+    server = new MockWebServer()
+    def url = server.url("/")
+    def baseUrl = "http://${url.host}:${url.port}"
+
+    def httpClient = ConnectorStarWars.createHttpClient(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+    def service = ConnectorStarWars.createService(httpClient, baseUrl)
+
+    connector = new ConnectorStarWars()
+    connector.service = service
+}
+
+def cleanup() {
+    server.shutdown();
+}
+
+/**
+ * Connector unit test - no internet required
+ */
+def should_fetch_person() {
+    given: 'A person name'
+    def name = 'Luke'
+    and: 'A related person JSON response'
+    def body = """
+        {"results": [
+            {
+                "name":"$name Skywalker",
+                "height":"172",
+                "mass":"77",
+                "hair_color":"blond",
+                "skin_color":"fair",
+                "eye_color":"blue",
+                "birth_year":"19BBY",
+                "gender":"male",
+                "homeworld":"https://swapi.py4e.com/api/planets/1/"
+            }
+        ]}
+    """
+    server.enqueue(new MockResponse().setBody(body))
+
+    when: 'Executing connector'
+    connector.setInputParameters(['name': name])
+    connector.executeBusinessLogic()
+
+    then: 'Connector output should contain the person data'
+    def outputParameters = connector.outputParameters
+    outputParameters.size() == 1
+
+    def person = outputParameters.get(ConnectorStarWars.PERSON_OUTPUT)
+    person instanceof Person
+    person.name == "Luke Skywalker"
+}
+
+/**
+ * Connector unit test - no internet required
+ */
+def should_get_unknown_person() {
+    given: 'An API server'
+    String body = "{\"results\":[]}"
+    server.enqueue(new MockResponse().setBody(body))
+
+    when: 'Executing business logic'
+    def name = 'Luke'
+    connector.setInputParameters(['name': name])
+    connector.executeBusinessLogic()
+
+    then: 'Connector should throw exception'
+    def e = thrown(ConnectorException)
+    e.getMessage() == "$name not found"
+}
+
+/**
+ * Connector unit test - no internet required
+ */
+def should_handle_server_error() {
+    given: 'An API server'
+    server.enqueue(new MockResponse().setResponseCode(500))
+
+    when: 'Executing business logic'
+    def name = 'Luke'
+    connector.setInputParameters(['name': name])
+    connector.executeBusinessLogic()
+
+    then: 'Connector should throw exception'
+    def e = thrown(ConnectorException)
+    e.getMessage() == "Server Error"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The implementation of the connector is finished.<br>
+You can build the connector using the following command line at the root of the project:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">./mvnw clean package</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="publish_connector_to_gh_packages"><a class="anchor" href="#publish_connector_to_gh_packages"></a>6 - Publish the connector on GitHub packages</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This step is an example of how to publish a Bonita extension on a maven repository (here GitHub packages). You can publish your extensions on any kind of maven repository (Nexus, Artifactory&#8230;&#8203; etc).</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Now that the connector development is finished, we want to make it available for Studio users.<br>
+The recommended way to make an extension available is to publish it on a maven repository.<br>
+A first option is to publish the extension on a public maven repository, like <a href="https://search.maven.org/">maven central</a>. The extension will be available for everyone, but you won&#8217;t have to bother with a private repository and credentials. This <a href="https://maven.apache.org/repository/guide-central-repository-upload.html">tutorial</a> explains how to deploy an artifact  on maven central.<br></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Publishing an extension on Maven Central implies that this extension is open source. You will <strong>have to</strong> publish the sources of the extension in addition to the binary.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For this example we present another option: publish the extension using GitHub packages (it&#8217;s free if you store less than 500 MB). GitHub packages require a GitHub authentication, and only users with <a href="https://docs.github.com/en/packages/learn-github-packages/about-github-packages#about-scopes-and-permissions-for-package-registries">proper scope and permissions</a> will be allowed to consume or publish extensions.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You can publish an artifact on GitHub packages using a GitHub Action. This way, you won&#8217;t have to create a personal access token nor to manage local maven configuration to publish an extension. <a href="https://docs.github.com/en/actions/guides/publishing-java-packages-with-maven#publishing-packages-to-github-packages">More details here</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_configure_github_packages_authentication"><a class="anchor" href="#_configure_github_packages_authentication"></a>Configure GitHub packages authentication</h3>
+<div class="paragraph">
+<p>In order to publish your extension on GitHub packages, you need to configure Maven, by telling him that he has access to this private repository and by giving him the credentials.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="https://docs.github.com/en/packages/guides/configuring-apache-maven-for-use-with-github-packages">Official documentation</a> provided by GitHub explains in details how to configure Maven, here is a summuary of the main steps.</p>
+</div>
+<div id="token" class="paragraph">
+<p><strong>Create a personal access token</strong></p>
+</div>
+<div class="paragraph">
+<p>This token will be used by maven to authenticate to GitHub packages. You can follow this <a href="https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token">tutorial</a> to create a personal access token. Be sure to check the box <em>write:packages</em> when configuring the token.</p>
+</div>
+<div class="paragraph">
+<p><strong>Update maven configuration</strong></p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Bonita Studio embed a user interface to easily configure maven and encrypt passwords. See <a href="../setup-dev-environment/configure-maven.html" class="xref page">Configure Maven using Bonita Studio</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Now that the token is created, you have to update your local maven configuration. It means editing the file <code>~/.m2/settings.xml</code>.<br>
+The following repository and server must be added:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      http://maven.apache.org/xsd/settings-1.0.0.xsd"&gt;
+
+  &lt;activeProfiles&gt;
+    &lt;activeProfile&gt;github&lt;/activeProfile&gt;
+  &lt;/activeProfiles&gt;
+
+  &lt;profiles&gt;
+    &lt;profile&gt;
+      &lt;id&gt;github&lt;/id&gt;
+      &lt;repositories&gt;
+        &lt;repository&gt;
+          &lt;id&gt;github&lt;/id&gt;
+          &lt;url&gt;https://maven.pkg.github.com/OWNER/*&lt;/url&gt;
+          &lt;snapshots&gt;
+            &lt;enabled&gt;true&lt;/enabled&gt;
+          &lt;/snapshots&gt;
+        &lt;/repository&gt;
+      &lt;/repositories&gt;
+    &lt;/profile&gt;
+  &lt;/profiles&gt;
+
+  &lt;servers&gt;
+    &lt;server&gt;
+      &lt;id&gt;github&lt;/id&gt;
+      &lt;username&gt;USERNAME&lt;/username&gt;
+      &lt;password&gt;TOKEN&lt;/password&gt;
+    &lt;/server&gt;
+  &lt;/servers&gt;
+&lt;/settings&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace USERNAME and TOKEN by your credentials, and OWNER with the name of the user or organization account that owns the repository. Because uppercase letters aren&#8217;t supported, you must use lowercase letters for the repository owner even if the GitHub user or organization name contains uppercase letters.</p>
+</div>
+<div class="paragraph">
+<p>If your maven configuration file is shared, it is recommended to use <a href="https://maven.apache.org/guides/mini/guide-encryption.html">encryption</a> for passwords.</p>
+</div>
+<div class="paragraph">
+<p><strong>Publish the connector</strong></p>
+</div>
+<div class="paragraph">
+<p>Now that Maven in configured, we are almost ready to publish the connector on GitHub packages.<br>
+The last thing to do is to update the <code>pom.xml</code> of the connector project to tell Maven where is has to deploy this artifact.<br>
+To do so, add the following <em>distributionManagement</em> tag on your <code>pom.xml</code> file (usually at then end, just before the closing project tag):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;!--
+Replace OWNER with the name of the user or organization account that owns the repository.
+Replace REPOSITORY with the name of the repository containing your project.
+--&gt;
+
+&lt;distributionManagement&gt;
+   &lt;repository&gt;
+     &lt;id&gt;github&lt;/id&gt;
+     &lt;name&gt;GitHub OWNER Apache Maven Packages&lt;/name&gt;
+     &lt;url&gt;https://maven.pkg.github.com/OWNER/REPOSITORY&lt;/url&gt;
+   &lt;/repository&gt;
+&lt;/distributionManagement&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You are now ready to publish your connector. To do so, type the following command at the root of your project:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">mvn deploy</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This <a href="https://docs.github.com/en/packages/manage-packages/viewing-packages">guide</a> explains how to view your deployed packages if you need to.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_7_import_and_use_your_connector_as_a_bonita_extension"><a class="anchor" href="#_7_import_and_use_your_connector_as_a_bonita_extension"></a>7 - Import and use your connector as a Bonita extension</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now that your connector has been published on GitHub packages, anyone that has an access token to your GitHub packages repository can install this connector as an extension in Bonita Studio.</p>
+</div>
+<div class="paragraph">
+<p><strong>Configure Bonita Studio to access the GitHub packages repository</strong></p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p><em>If you already configured maven on your computer to deploy the connector on GitHub packages, you can skip this step.</em></p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>To retrieve an extension from a repository, some maven configuration must be done in Bonita Studio. The idea is to declare the repository as accessible (i.e extensions can be retrieved from this repository), and to configure credentials if required.<br>
+Bonita Studio comes with a handy user interface to update <a href="../setup-dev-environment/configure-maven.html" class="xref page">Maven configuration</a>.<br>
+There is two things to configure to let the Studio retrieve extensions from GitHub packages:<br></p>
+</div>
+<div class="paragraph">
+<p>1 - Add the repository in the configuration</p>
+</div>
+<div class="paragraph">
+<p>To create a new repository, follow those <a href="../setup-dev-environment/configure-maven.html#repositories" class="xref page">instructions</a>, using the following parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>ID</strong>: <code>githubPackages</code></p>
+</li>
+<li>
+<p><strong>Name</strong>: 1GitHub packages1</p>
+</li>
+<li>
+<p><strong>URL</strong>: <code>https://maven.pkg.github.com/<strong>OWNER</strong>/*</code> <em>, OWNER is the name of the user or organization account that owns the repository.</em></p>
+</li>
+<li>
+<p><strong>Releases and Snapshots</strong>: keep default values, disable snapshots (artifacts in development) if you don&#8217;t want them.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bonita Studio now knows that he can retrieve extensions from this repository, but he cannot do it until authentication is configured.</p>
+</div>
+<div class="paragraph">
+<p>2 - Add the credentials for this repository</p>
+</div>
+<div class="paragraph">
+<p>To configure the credentials for a repository, you will have to create a <em>server</em>, which is just a configuration element that contains credentials.</p>
+</div>
+<div class="paragraph">
+<p>Before to create a server, make sure that you have an <a href="#token">access token</a> with at least read access.</p>
+</div>
+<div class="paragraph">
+<p>To create a new server, follow those <a href="../setup-dev-environment/configure-maven.html#servers" class="xref page">instructions</a>, using the following parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>ID</strong>: <code>githubPackages</code></p>
+</li>
+<li>
+<p><strong>Username</strong>: Your github username</p>
+</li>
+<li>
+<p><strong>Password</strong>: The access token</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It is recommended to <a href="../setup-dev-environment/configure-maven.html#encryption" class="xref page">encrypt</a> passwords if the configuration file is shared. However, if the access token has only read access you might want to share the real usable value and not an uncrypted unusable value, in this case do not encrypt it.</p>
+</div>
+<div class="paragraph">
+<p>Bonita Studio is now correctly configured to retrieve extensions from this private maven repository!</p>
+</div>
+<div class="paragraph">
+<p><strong>Import and use the connector</strong></p>
+</div>
+<div class="paragraph">
+<p>To import an extension, you need to open the project extensions view (from the coolbar, open the project overview and then switch to the extension view).<br>
+Click on <em>Add a custom extension</em>.</p>
+</div>
+<div class="paragraph">
+<p>A dialog opens, with fields to enter the <em>maven coordinates</em> of an extension.<br>
+To import the connector starwars, use the following coordinates:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Group ID</strong>: <code>com.company.connector</code></p>
+</li>
+<li>
+<p><strong>Artifact ID</strong>: <code>connector-starwars</code></p>
+</li>
+<li>
+<p><strong>Version</strong>: <code>1.0.0</code></p>
+</li>
+<li>
+<p><strong>Type</strong>: <code>jar</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Click on import. After a few seconds, the connector should appear in the list of extensions, you can now use it in a process!</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <a class="pagination-nav prev" href="connector-archetype.html">
+    <div class="pagination-nav__sublabel">Previous</div>
+    <div class="pagination-nav__label">Connector creation concepts</div>
+  </a>
+  <a class="pagination-nav next" href="connector-migration.html">
+     <div class="pagination-nav__sublabel">Next</div>
+     <div class="pagination-nav__label">Migrate an old connector</div>
+  </a>
+</nav>
+</article>
+<aside class="toc sidebar toc-with-message-block" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer>
+  <div class="footer-body">
+    <div class="footer-content">
+      <p>
+        Thanks to these technologies we built this great documentation site:
+      </p>
+      <p class="logos">
+        <a class="logo" href="https://antora.org" title="Site generation by Antora" target="_blank" rel="noopener"><img
+          src="../../../_/img/antora-logo.png"
+          alt="Antora logo" height="30"></a>
+        <a class="logo" href="https://asciidoctor.org" title="Text processing by Asciidoctor" target="_blank" rel="noopener"><img
+          src="../../../_/img/asciidoctor-logo.svg"
+          alt="Asciidoctor logo" height="30"></a>
+        <a class="logo" href="https://www.algolia.com/" title="Search by Algolia DocSearch" target="_blank" rel="noopener"><img
+          src="../../../_/img/algolia-logo.svg"
+          alt="Algolia logo" width="30"></a>
+        <a class="logo" href="https://netlify.com" title="Site hosting by Netlify" target="_blank" rel="noopener"><img
+          src="../../../_/img/netlify.svg"
+          alt="Netlify logo" height="30"></a>
+        <a class="logo" href="https://surge.sh" title="Web publishing preview by Surge" target="_blank" rel="noopener"><img
+          src="../../../_/img/surge-logo.svg"
+          alt="Surge logo" height="30"></a>
+      </p>
+    </div>
+    <div class="footer-content">
+      <p>
+        Bonitasoft fully supports digital operations and IT modernization with Bonita, an open-source and extensible
+        platform for automation and optimization of business processes.
+        The Bonita platform accelerates development and production with clear separation between capabilities for visual
+        programming and for coding.
+        Bonita integrates with existing information systems, orchestrates heterogeneous systems, and provides deep
+        visibility into processes across the organization.
+      </p>
+    </div>
+    <div class="social-links">
+      <ul>
+        <!-- Twitter image -->
+        <li class="social-icon">
+          <a href="https://x.com/bonitasoft" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-lrsllp r-vlxjld r-16y2uox r-8kz0gk">
+              <g>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </g>
+            </svg>
+          </a>
+        </li>
+        <!-- Facebook image -->
+        <li class="social-icon">
+          <a href="https://www.facebook.com/bonitasoftbpm" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Linkedin image -->
+        <li class="social-icon">
+          <a href="https://www.linkedin.com/company/bonitasoft/" target="_blank">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Github image -->
+        <li class="social-icon">
+          <a href="https://github.com/bonitasoft" target="_blank">
+            <svg enable-background="new 0 0 32 32" height="32px" id="Layer_1" version="1.0" viewBox="0 0 32 32"
+              width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <path clip-rule="evenodd"
+                d="M16.003,0C7.17,0,0.008,7.162,0.008,15.997  c0,7.067,4.582,13.063,10.94,15.179c0.8,0.146,1.052-0.328,1.052-0.752c0-0.38,0.008-1.442,0-2.777  c-4.449,0.967-5.371-2.107-5.371-2.107c-0.727-1.848-1.775-2.34-1.775-2.34c-1.452-0.992,0.109-0.973,0.109-0.973  c1.605,0.113,2.451,1.649,2.451,1.649c1.427,2.443,3.743,1.737,4.654,1.329c0.146-1.034,0.56-1.739,1.017-2.139  c-3.552-0.404-7.286-1.776-7.286-7.906c0-1.747,0.623-3.174,1.646-4.292C7.28,10.464,6.73,8.837,7.602,6.634  c0,0,1.343-0.43,4.398,1.641c1.276-0.355,2.645-0.532,4.005-0.538c1.359,0.006,2.727,0.183,4.005,0.538  c3.055-2.07,4.396-1.641,4.396-1.641c0.872,2.203,0.323,3.83,0.159,4.234c1.023,1.118,1.644,2.545,1.644,4.292  c0,6.146-3.74,7.498-7.304,7.893C19.479,23.548,20,24.508,20,26c0,2,0,3.902,0,4.428c0,0.428,0.258,0.901,1.07,0.746  C27.422,29.055,32,23.062,32,15.997C32,7.162,24.838,0,16.003,0z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Youtube image -->
+        <li class="social-icon">
+          <a href="https://www.youtube.com/user/BonitaSoft" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="social-links">
+      <ul class="border-right">
+        <li><a href="https://community.bonitasoft.com/">Community</a></li>
+        <li><a href="https://www.bonitasoft.com">Bonitasoft</a></li>
+        <li><a href="https://www.bonitasoft.com/events">Events</a></li>
+        <li><a href="https://www.bonitasoft.com/bonitasoft-website-legal-terms-use">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="footer-footer">
+      <p>
+        &copy; Bonitasoft, S.A. All rights reserved.
+        <span>
+          <a href="https://www.bonitasoft.com/privacy">Privacy,</a>
+          <a href="https://www.bonitasoft.com/legal-notices">Legal notices</a>
+        </span>
+      </p>
+      <a class="footer-bonita-logo" href="https://www.bonitasoft.com"></a>
+    </div>
+  </div>
+</footer>
+<script>window.uiRootPath = '../../../_'</script>
+<script src="../../../_/js/vendor/highlight.min.js"></script>
+<script src="../../../_/js/vendor/libs.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/tabs.js" data-sync-storage-key="preferred-tab"></script>
+
+
+
+<script>
+  let asciinemaPlayers = document.querySelectorAll('asciinema-player');
+  asciinemaPlayers.forEach(htmlPlayer => {
+  let options = {fit: false};
+  htmlPlayer.getAttributeNames().forEach(key => options[key] = htmlPlayer.getAttribute(key));
+  AsciinemaPlayer.create(htmlPlayer.getAttribute('src'), htmlPlayer, options);
+});
+
+</script>
+    </body>
+</html>

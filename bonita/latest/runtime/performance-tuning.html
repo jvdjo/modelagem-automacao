@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance tuning | Bonita</title>    <link rel="prev" href="performance-troubleshooting.html">
+    <link rel="next" href="use-gzip-compression.html">
+    <meta name="description" content="Learn how to tune the Bonita Engine to optimize the performance of Bonita Runtime in your environment.">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/stylesheets/vendor/libs.css">
+<link rel="stylesheet" href="../../../_/stylesheets/site.css">
+<link id="highlight-style-lnk" rel="stylesheet" href="../../../_/stylesheets/vendor/highlight-light.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciinema-player.css"><link rel="icon" href="../../../_/img/favicon.svg" type="image/x-icon">  </head>
+  <body class="article">
+<script src="../../../_/js/header-site.js"></script>
+<header class="header">
+  <nav class="navbar navbar-nonProduction ">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <a class="bonita-logo" href="../../.."></a>
+      </div>
+
+      <div class="navbar-item-nonProduction">
+        <p>
+            Bonita
+        </p>
+      </div>
+    </div>
+
+    <div id="topbar-nav" class="navbar-menu">
+    </div>
+
+    <div class="navbar-end" id="search-container">
+
+      <div class="theme-switch-wrapper">
+        <button class="theme-switch-container" id="theme-switcher" aria-label="Theme switcher" aria-pressed="false" role="switch">
+          <span class="theme-selector theme-selector-system" title="Switch to dark mode"></span>
+          <span class="theme-selector theme-selector-dark" title="Switch to light mode"></span>
+          <span class="theme-selector theme-selector-light" title="Switch to system preferences"></span>
+        </button>
+      </div>
+
+      <button class="navbar-burger" data-target="topbar-nav-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav id="topbar-nav-mobile" class="navbar-menu-mobile">
+  </nav>
+</header>
+<script src="../../../_/js/vendor/asciinema-player.js"></script>
+<div class="body">
+<div class="nav-container" data-component="bonita" data-version="2022.2">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Bonita</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes.html">What&#8217;s new in Bonita 2022.2</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/what-is-bonita-index.html">What is Bonita?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/bonita-purpose.html">Bonita&#8217;s purpose</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/project-structure.html">Bonita Project structure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-bpm-overview.html">Bonita Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-studio.html">Bonita Studio</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/using-bonita-studio.html">Using Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/managing-extension-studio.html">Managing Extensions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/ui-designer-overview.html">Bonita UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="engine-architecture-overview.html">Bonita Runtime</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#3.6@bcd::index.adoc">Bonita Continuous Delivery</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bonita-studio-download-installation.html">Studio installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started/getting-started-index.html">Getting Started Tutorial</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/draw-bpmn-diagram.html">Draw a BPMN diagram</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-business-data-model.html">Define a Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-business-variables.html">Declare business variables</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-contracts.html">Declare contracts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-web-user-interfaces.html">Create forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-who-can-do-what.html">Define who can do what</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/configure-email-connector.html">Configure an email connector</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/design-application-page.html">Design an application page</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-application.html">Create an application</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../best-practices/project-best-practices-index.html">Project best practices</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/project-documentation-generation.html">Teamwork</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/design-methodology.html">Project phases</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-dev-environment/setup-dev-environment-index.html">Development environment setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/bonita-bpm-studio-preferences.html">Bonita Studio configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/configure-maven.html">How to configure Maven</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/workspaces-and-repositories.html">Workspaces and projects</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/shared-project.html">Set up Bonita Studio with GitHub</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/migrate-a-svn-repository-to-github.html">How to migrate an SVN repository into a Git repository</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Processes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/diagrams-index.html">Process Diagrams</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/pools-and-lanes.html">Pools and lanes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-tasks.html">Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/iteration.html">Iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/gateways.html">Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/expressions-and-scripts.html">Expressions and scripts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/groovy-in-bonita.html">Groovy usage</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/events.html">Events</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/transitions.html">Transitions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/called-processes.html">Called processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/event-subprocesses.html">Event subprocesses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/text-annotations.html">Text annotations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/operations.html">Operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/refactoring.html">Refactoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/optimize-user-tasklist.html">Case-specific task names</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/actors-index.html">Actors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actors.html">Actors of processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filtering.html">Actor filters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filter-archetype.html">Create an actor filter</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/connectors-index.html">Connectors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connectivity-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype.html">Connector creation concepts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype-tutorial.html">Connector creation example</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-migration.html">Migrate an old connector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita official connectors</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/cmis.html">CMIS</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/database-connectors-index.html">Database</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/list-of-database-connectors.html">List of database connectors</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/database-connector-configuration.html">Database connector configuration</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/graphical-query-builder.html">Graphical query builder</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html">Initialize a variable from a database without coding</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/insert-data-in-a-docx-odt-template.html">Document templating</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/google-calendar.html">Google Calendar</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/ldap.html">LDAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/messaging.html">Messaging</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/generate-pdf-from-an-office-document.html">Document converter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/rest-connector.html">REST</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/sharepointexample.html">Connecting to Sharepoint with REST</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/salesforce.html">Salesforce</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/sap-jco-3.html">SAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/script.html">Script</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/twitter.html">Twitter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/uipath.html">UiPath</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Web service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-connector-overview.html">Connector web service</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-tutorial.html">Web service tutorial</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-configuration-index.html">Process configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/environments.html">Environments</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/configuring-a-process.html">Configure a process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/managing-dependencies.html">Manage process dependencies</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../process/project-deploy-in-dev-suite.html">Deployment in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-testing-index.html">Process testing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Business data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-and-deploy-the-bdm.html">Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/bo-multiple-refs-tutorial.html">Multiple references in Business Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/data-management.html">Data in the UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Process data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/specify-data-in-a-process-definition.html">Process variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/parameters.html">Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/contracts-and-contexts.html">Contracts and contexts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-a-search-index.html">Search keys</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../data/documents-index.html">Documents</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/documents.html">Document in processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/list-of-documents.html">List of documents</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pages-and-forms/pages-and-forms.html">Pages and forms</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/create-or-modify-a-page.html">Create or modify UI elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms.html">Forms overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms-development.html">Forms development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages.html">Pages overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages-development.html">Pages development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/variables.html">Variables in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widgets.html">Widgets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widget-properties.html">Widget properties</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/repeat-a-container-for-a-collection-of-data.html">Repeatable container</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/custom-widgets.html">Create a custom widget</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/fragments.html">Fragments</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/assets.html">Assets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How-tos</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/manage-control-in-forms.html">How to control and validate forms in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/uid-case-overview-tutorial.html">How to customize the case overview page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/datetimes-management-tutorial.html">How to manage dates and times in BDM and User Interfaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/rta-mail-template.html">How to use the rich text area widget in a mail template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/customize-display-process-monitoring.html">How to customize the display of process execution monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/custom-applications-index.html">Applications</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/application-creation.html">Application descriptor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/layout-development.html">Layout</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/bonita-layout.html">Bonita Layout</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-layouts.html">Customize layouts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/uid-vertical-tabs-container-tutorial.html">How to create a vertical tabs container for all devices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/appearance.html">Appearance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/themes.html">Theme</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-living-application-theme.html">Theme customization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/navigation.html">Navigation between applications</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Translation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-applications.html">Multi-language applications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-pages.html">Multi-language pages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/languages.html">Languages</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Adaptive Case Management example</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/use-bonita-acm.html">Enable Adaptive Case Management with Bonita</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../software-extensibility/software-extensibility.html">Extensions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/bonita-repository-access.html">Bonita Artifact Repository Access</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/extensions-sdk.html">Extension SDKs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/custom-library-development.html">Custom library development</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integration/event-handlers.html">Event handler</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../api/api-index.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">REST API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/api-glossary.html">API glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extensions.html">REST API extensions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extension-archetype.html">Create a REST API extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/bdm-in-rest-api.html">How to manage BDM in REST API extensions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Java API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/engine-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/create-your-first-project-with-the-engine-apis-and-maven.html">Create your first project with the Java APIs and Maven</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/configure-client-of-bonita-bpm-engine.html">Configure connection to Bonita Engine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="https://javadoc.bonitasoft.com/api/7.15/index.html">Javadoc</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Examples</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-a-process.html">Managing a process</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handle-a-failed-activity.html">Handling a failed activity</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-an-organization.html">Managing an organization</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-users.html">Managing users</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handling-documents.html">Handling documents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/create-administration-tools.html">Creating administration tools</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-the-platform.html">Managing the platform</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/using-list-and-search-methods.html">List and search methods</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/queriable-logging.html">Queriable logger</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Identity Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authorization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/organization-overview.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/approaches-to-managing-organizations-and-actor-mapping.html">Approaches to managing organizations and actor mapping</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/organization-management-in-bonita-bpm-studio.html">Organization management in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/custom-user-information-in-bonita-bpm-studio.html">Custom User Information in Bonita Studio</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/profiles-overview.html">Profiles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/profile-creation.html">Profile editor</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/special-users.html">Special users</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/rest-api-authorization.html">REST API authorization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/api-permissions-overview.html">API permissions overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/custom-authorization-rule-mapping.html">Authorization rules</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/bdm-access-control.html">BDM access control</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authentication</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/user-authentication-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/active-directory-or-ldap-authentication.html">Active Directory or LDAP authentication</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ldap-synchronizer.html">LDAP synchronizer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">SSO</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../identity/single-sign-on-with-cas.html">CAS</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../identity/log-in-with-cas.html">Log in with CAS</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-saml.html">SAML</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-oidc.html">OIDC</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../identity/single-sign-on-with-kerberos.html">Kerberos</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/enforce-password-policy.html">Enforce password policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/ssl.html">SSL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/tenant-admin-credentials.html">Tenant administrator credentials</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../identity/guest-user.html">Guest user access</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../build-a-process-for-deployment.html">Deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-index.html">Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="engine-deep-dive-index.html">Bonita Engine deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="engine-architecture-overview.html">Architecture overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Works</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="work-execution.html">Work execution</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="work-locking.html">Work locking</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="execution-sequence-states-and-transactions.html">BPM execution details</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-flownode-is-executed.html">Flow nodes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-process-is-completed.html">Processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-a-call-activity-is-executed.html">Call activities</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="connectors-execution.html">Connectors</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="timers-execution.html">Timers</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="how-an-event-is-executed.html">Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="how-a-bdm-is-deployed.html">BDM technical handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="fault-tolerance.html">Fault tolerance mechanisms</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bonita-applications-deep-dive.html">Applications deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bonita-applications-interface-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cache-configuration-and-policy.html">Cache configuration and policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="log-in-and-log-out.html">Log in and log out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="application-directory.html">Application Directory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="super-administrator-application-index.html">Bonita Super Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="super-administrator-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="pause-and-resume-bpm-services.html">Put Runtime in maintenance mode</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bdm-management-in-bonita-applications.html">BDM</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="organization-index.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="import-export-an-organization.html">Install/export an organization</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-groups-list.html">Manage groups</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-roles-list.html">Manage roles</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Users</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="admin-application-users-list.html">Manage users</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="custom-user-information-in-bonita-applications.html">Custom User Information</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User profiles</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="profiles-applications-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="admin-application-profiles-list.html">Profiles</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="admin-application-resources-list.html">Resources</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="applications.html">Applications</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="administrator-application-index.html">Bonita Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="admin-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="process-management-index.html">Process Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="process-manager-application.html">Create a process manager application</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="import-and-export-a-process.html">Import and export a process</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cases.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="admin-application-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="user-application-index.html">Bonita User Application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-application-case-list.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="reporting-app.html">Bonita Reporting App</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-installation-index.html">Installation</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hardware-and-software-requirements.html">Hardware and software requirements</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tomcat-bundle.html">Bonita bundle</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="docker-index.html">Docker image</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-docker-installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="healthcheck-mechanism.html">Healthcheck mechanism</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita in a cluster</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="overview-of-bonita-bpm-in-a-cluster.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="install-a-bonita-bpm-cluster.html">Install a Bonita cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Specific installations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="custom-deployment.html">In a custom Tomcat</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="convert-wildfly-into-tomcat.html">Convert a WildFly bundle into a Tomcat</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="reverse-proxy-configuration.html">Behind a reverse-proxy</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-as-windows-service.html">As a service</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="embed-engine.html">Embed engine - Lab</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="bonita-on-kubernetes.html">On Kubernetes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-configuration-index.html">Configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bonita-platform-setup.html">Setup tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="database-configuration.html">Database configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="first-steps-after-setup.html">First steps after setup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="licenses.html">Licenses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="set-log-and-archive-levels.html">Recording levels</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="configurable-archive.html">Archives</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="administration-index.html">Administration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="cluster-administration.html">Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="live-update.html">Live update</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="back-up-bonita-bpm-platform.html">Runtime backups</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="runtime-optimization-index.html">Optimization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="runtime-monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="work-execution-audit.html">Work execution audit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="performance-troubleshooting.html">Performance troubleshooting</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="performance-tuning.html">Performance tuning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="use-gzip-compression.html">Tomcat gzip compression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="maintenance-operation.html">Bonita Runtime maintenance operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="purge-tool.html">Purging unnecessary archive data</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="purge-tool-changelog.html">Purge tool changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Security</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/sanitizer-security.html">Input Validation (Requests Sanitizer)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/csrf-security.html">CSRF security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/enable-cors-in-tomcat-bundle.html">Enable CORS in Tomcat bundle</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/bonita-version-update-index.html">Bonita update and upgrade</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/product-versioning.html">Bonita versions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/update-studio.html">Update Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/update-overview.html">Update Bonita Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-migration-tool.html">Bonita Migration Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-update-tool.html">Bonita Update Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-tools-changelog.html">Update tools changelog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/migrate-a-form-from-6-x.html">Migrate a form from 6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/upgrade-from-community-to-a-subscription-edition.html">Upgrade from Community to Enterprise</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/mtmr-tool.html">Multi-tenant to Multi-runtime tool</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Contributing to Bonita</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/vulnerability-reporting-policy.html">Report a vulnerability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/building-community-edition-from-source.html">Build Bonita Community edition from the source</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Bonita</span>
+    <span class="version">2022.2</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Bonita</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2022.2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar toolbar-wrap">
+  <div class="toolbar" role="navigation">
+  <button class="nav-toggle"></button>  <a href="../index.html" class="home-link"></a>
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Bonita</a></li>
+    <li><a href="runtime-index.html">Runtime</a></li>
+    <li><a href="runtime-optimization-index.html">Optimization</a></li>
+    <li><a href="performance-tuning.html">Performance tuning</a></li>
+  </ul>
+</nav>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Performance tuning</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Learn how to tune the Bonita Engine to optimize the performance of Bonita Runtime in your environment.</p>
+</div>
+<div class="paragraph">
+<p>In this page, we assume that you are familiar with Java threads, concurrent execution, XML, DB connection pools, your DB instance, cache policies, scheduling, connectors, network speed, I/O, Java Virtual Machine configuration, JTA and transaction management.<br>
+You need to know how to <a href="runtime-installation-index.html" class="xref page">install</a> and <a href="runtime-configuration-index.html" class="xref page">configure</a> Bonita Runtime.</p>
+</div>
+<div class="paragraph">
+<p>This information applies primarily to the Enterprise and Performance editions, though some details also apply to the Teamwork and Efficiency editions.</p>
+</div>
+<div class="paragraph">
+<p>It is also possible to <a href="use-gzip-compression.html" class="xref page">use gzip compression</a> on your application server to improve performance.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section is a summary of the key recommendations from the rest of the page. You can use it as a checklist of things to consider when tuning system performance.<br>
+To understand these recommendations in detail, read the sections below.</p>
+</div>
+<div class="paragraph">
+<p>Two key definitions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The maximum possible number of parallel threads that could be required at any given time is the sum of:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the number of workers</p>
+</li>
+<li>
+<p>the number of scheduler threads</p>
+</li>
+<li>
+<p>the number of external API calls</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The processing capacity is the desired number of parallel threads, and is the sum of:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the number of workers</p>
+</li>
+<li>
+<p>a percentage of the number of concurrent scheduler threads</p>
+</li>
+<li>
+<p>a percentage of the number of concurrent external API calls</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Performance tuning checklist of best practises:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#engine_access">Access Engine APIs</a> in Local mode whenever possible.</p>
+</li>
+<li>
+<p>Make sure that the <a href="#hardware">network</a> between your client and the Bonita Engine server is fast if you <a href="#remote">access the APIs remotely</a>.</p>
+</li>
+<li>
+<p>Install your <a href="#db">Database</a> on a powerful <a href="#hardware">machine</a> (hardware that meets your DB vendor requirements: sufficient memory, powerful CPU, and fast I/O).</p>
+</li>
+<li>
+<p>Make sure that the <a href="#hardware">network</a> between your Bonita Engine server and your database server is very fast.</p>
+</li>
+<li>
+<p>Set the <a href="#work_service">Work service</a> threadpool and <a href="#connector_service">Connector service</a> threadpool to a size according to the usage of your processes.</p>
+</li>
+<li>
+<p>Set the maximum <a href="#db_connections">DB connections</a> for the bonitaDS <a href="#datasource_settings">datasource</a> to the desired processing capacity number of parallel threads.</p>
+</li>
+<li>
+<p>Configure a suitable <a href="#seq_mgr">sequence manager</a> range size for your typical process designs and expected volume.</p>
+</li>
+<li>
+<p>Make sure that the maximum <a href="#db_connections">DB connections</a> for sequenceManagerDS <a href="#datasource_settings">datasource</a> is more than 1 and is appropriate for the SequenceManager range size configuration.</p>
+</li>
+<li>
+<p>Tune the <a href="#app_cache">application cache</a> to your hardware capabilities (if you have more memory available, increase the cache size).</p>
+</li>
+<li>
+<p>Set the basic <a href="#jvm">JVM options</a> to make it fast and well-sized.</p>
+</li>
+<li>
+<p>Optimize your <a href="#db">database configuration</a> for your most frequent usage (read or write) and the level of robustness that you want.</p>
+</li>
+<li>
+<p>Configure your <a href="#tm">transaction manager</a> for the level of robustness that you want.</p>
+</li>
+<li>
+<p>Tune the <a href="#logs">log levels</a> of Bonita Engine and all its dependencies.</p>
+</li>
+<li>
+<p>Design your <a href="#process_design">processes</a> following the best practises.</p>
+</li>
+<li>
+<p>Add a reasonable number of well-developed <a href="#event_handlers">event handlers</a>.</p>
+</li>
+<li>
+<p>Tune the Bonita Engine <a href="#cron">cron jobs</a> for your needs.</p>
+</li>
+<li>
+<p>If your database is PostgreSQL, follow <a href="#postgresql-performance-tuning">our recommendations</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="engine_access"><a class="anchor" href="#engine_access"></a>Engine access</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section deals with performance impact of your choice of <a href="../api/engine-api-overview.html" class="xref page">Engine access mode</a>.</p>
+</div>
+<div class="paragraph">
+<p>There are various ways to access the Engine APIs provided by Bonita Engine. Choose the most suitable access mode for your deployment, requirements, and preferences.<br>
+The access modes rely on different technologies and have different benefits and drawbacks. In this section, we will describe the performance characteristics of each mode.</p>
+</div>
+<div class="sect2">
+<h3 id="local"><a class="anchor" href="#local"></a>Local access</h3>
+<div class="paragraph">
+<p>This is undoubtedly the fastest way to access this engine, because it means a direct Java call with nothing additional between client and server.<br>
+The deployment constraint is that the client of the engine must be located in the same JVM as the engine server.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="remote"><a class="anchor" href="#remote"></a>Remote access</h3>
+<div class="paragraph">
+<p>The remote access modes enable you to have an engine client connected remotely to the engine server.</p>
+</div>
+<div class="paragraph">
+<p>All remote access modes share a set of common benefits and constraints. There is a loss of performance mainly because of serialization between client and server.<br>
+If your client is not located on the same machine than your server JVM, the <a href="#hardware">network</a> becomes an additional potential source of performance reductions to monitor.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+In some deployments, it is possible to benefit from the best of both local and remote modes.<br>
+The engine server access mode is defined per client and does not need to be the same for all clients.<br>
+If you have a client located in the same JVM as your server, configure it to use the local access mode.<br>
+You can then configure other clients to use one of the remote modes but you do not penalize the client able to leverage the local access performance.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="http"><a class="anchor" href="#http"></a>HTTP</h4>
+<div class="paragraph">
+<p>The HTTP access mode is available using our natively provided <a href="../api/configure-client-of-bonita-bpm-engine.html" class="xref page">bonita-client library</a>. It can also be used from other technologies like PHP, .Net or Javascript (in that case, you need to develop your our client).</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>We do not guarantee to keep the http protocol stable, so we strongly recommend that you use</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the standard bonita-client library</p>
+</li>
+<li>
+<p>the same version for both the client and the server</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This mode can be easily used inside a web container like Tomcat or Jetty.</p>
+</div>
+<div class="paragraph">
+<p>The bonita-client library</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>sends data over the network using the HTTP protocol using the <a href="http://hc.apache.org/index.html">Apache HttpComponents</a>.
+open source library</p>
+</li>
+<li>
+<p>uses a maximum of 20 connections. To change this value, refer to the page <a href="../api/configure-client-of-bonita-bpm-engine.html" class="xref page">Configure connection to Bonita Engine</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Data sent is serialized using a Java library called XStream. This serialization also has a cost.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="rest"><a class="anchor" href="#rest"></a>REST</h4>
+<div class="paragraph">
+<p>This method of accessing the Bonita capabilities is not yet integrated as an engine service but exists as a web application service accessed using the <a href="../api/rest-api-overview.html" class="xref page">Web REST API</a>.
+No details are provided here as it is currently out of scope.<br>
+In general, the constraints are almost the same as for the HTTP mode, but we do not provide any Java client for this access mode.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_concurrent_execution"><a class="anchor" href="#_concurrent_execution"></a>Concurrent execution</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section describes some aspects of engine configuration that have a performance impact if there is a high level of concurrent execution.<br>
+Before you read this, make sure you are familiar with the engine <a href="execution-sequence-states-and-transactions.html" class="xref page">execution sequence, states, and transactions</a>.</p>
+</div>
+<div class="paragraph">
+<p>There are two main entry points for load on the engine:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>API calls</strong> coming from outside the engine</p>
+</li>
+<li>
+<p><strong>Engine-generated calls</strong> for internal processing, specifically the <strong>Work service</strong> and the <strong>Scheduler service</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bonita Engine is an asynchronous BPM process engine.
+This means that every thread that deals with process execution applies the following rule: do the minimum that makes sense in the current transaction to get to a stable state, and then continue in another transaction inside another thread.<br>
+The great benefit of this is that the caller is not locked while the engine processes something that might be long (such as a long sequence of tasks with connectors.).</p>
+</div>
+<div class="sect2">
+<h3 id="client_threads"><a class="anchor" href="#client_threads"></a>Client Threads</h3>
+<div class="paragraph">
+<p>Client threads are responsible for a large part of the load generated inside the engine.<br>
+The number of client threads is related to the number of parallel users.</p>
+</div>
+<div class="paragraph">
+<p>If you are running your own application, you have one thread if your applicaiton is not multi-threaded, or you have the number of threads you decided to create explicitly in the application or using your own threadpool.</p>
+</div>
+<div class="paragraph">
+<p>If you are running Bonita Engine inside a container, the maximum number of client threads is defined by a parameter of the container. For example: <strong>Apache Tomcat</strong> <code>maxThreads</code> set in <em>`Tomcat_folder`</em>`/conf/server.xml`.<br>
+ Default value 20.<br>
+ See the <a href="http://tomcat.apache.org/tomcat-9.0-doc/">Tomcat documentation</a> for information about the <code>maxThreads</code> parameter.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="work_service"><a class="anchor" href="#work_service"></a>Work service</h3>
+<div class="paragraph">
+<p>The work service is responsible for asynchronously processing execution of process instances. The work service has its own thread pool, which can be configured for each tenant.<br>
+This is one of the key configurations to optimize, because even though there are many client threads, client threads are held only for a short time before being released, and then execution flow continues using work service threads.<br>
+A thread from the pool of the work service is known as a worker.</p>
+</div>
+<div class="paragraph">
+<p>The work service is configured in <a href="bonita-platform-setup.html" class="xref page"><code>bonita-tenant-community-custom.properties</code></a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita.tenant.work.terminationTimeout=30
+bonita.tenant.work.corePoolSize=25
+bonita.tenant.work.maximumPoolSize=25
+bonita.tenant.work.keepAliveTimeSeconds=60
+bonita.tenant.work.queueCapacity=10000</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It is very similar to the constructor provided in the <a href="http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ThreadPoolExecutor.html#ThreadPoolExecutor-int-int-long-java.util.concurrent.TimeUnit-java.util.concurrent.BlockingQueue-">default JDK ThreadPoolExecutor</a>.<br>
+For a reminder of how the threadpool behaves, see the Queuing section of the
+<a href="http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ThreadPoolExecutor.html">ThreadPoolExecutor documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>In the default Bonita configuration, <code>corePoolSize</code> is equal to <code>maximumPoolSize</code> because we have observed that the default implementation of the threadpool executor allocates work to available threads using a round robin algorithm.<br>
+Therefore, if the maximum is reached, the thread pool size is unlikely ever to reduce to <code>corePoolSize</code>, because work is always allocated to available threads.<br>
+The current implementation of the RejectedExecutionHandler queues the work, and reduces the system load because it does not release the caller (normal behaviour for a BlockingQueue).</p>
+</div>
+<div class="paragraph">
+<p>After a lot of profiling, we have concluded that having an arbitrarily high number of threads in the work service does not positively impact the performance of the whole system, because it leads to a lot of contentions, mostly on the database (see <a href="#db_connections">Database connections</a>).</p>
+</div>
+<div class="paragraph">
+<p>The size of the threadpool (<code>corePoolSize</code> in the default configuration) is key, and correlates to the number of process instances the engine can handle in parallel.<br>
+In other words, if you want the engine to be capable of handling X process instances concurrently, you should set the <code>corePoolSize</code> value of the work service to X.<br>
+You then need to ensure that your platform infrastructure can handle X concurrent instances, checking that all other engine dependencies including the <a href="#hardware">network</a> and the <a href="#db">database</a> are able to process all incoming requests without loss of performance.</p>
+</div>
+<div class="paragraph">
+<p>Setting a high <code>queueCapacity</code> limit means that more work can be queued, but can reduce throughput as work is queued rather than causing a new thread to be created.<br>
+It is essential to ensure that the queue never becomes full (<code>queueCapacity</code> is never reached).<br>
+If the queue becomes full, the application restarts in order to force the engine to generate all work from the database. This means that work is lost.</p>
+</div>
+<div class="sect3">
+<h4 id="_sqlserver_specific_work_configuration"><a class="anchor" href="#_sqlserver_specific_work_configuration"></a>SQLServer-specific work configuration</h4>
+<div class="paragraph">
+<p>When Bonita platform is under high volumetry on work execution and database transaction, sometimes when one work commits its data and next transaction tries to access it, this information is not yet visible.</p>
+</div>
+<div class="paragraph">
+<p>This issue happens only when using Bonita and BDM XA resources ( <strong>XAMultipleResource</strong> ) and because the <strong>transaction isolation level</strong> is configured as <strong>ALLOW_SNAPSHOT_ISOLATION</strong> and <strong>READ_COMMITTED_SNAPSHOT</strong>. These isolation levels are mandatory to avoid a deadlock.</p>
+</div>
+<div class="paragraph">
+<p>To avoid the issue described above, by default, a <strong>100 ms work execution delay</strong> is added when the database is <strong>SQL Server</strong> and if the <strong>previous transaction has multiple XA Resources ( Bonita + BDM )</strong>.
+This small execution delay allows database to handle the commit and update the information out of the isolated level, so next request out of the write transaction can get the updated data.
+The <strong>work execution delay</strong> is configured in <a href="bonita-platform-setup.html" class="xref page"><code>bonita-tenant-community-custom.properties</code></a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># Add a delay on work when the transaction that registers the work has multiple XA Resources
+# This is an SQL Server specific property to ensure all data commit are visible when the next work is executed.
+bonita.tenant.work.sqlserver.delayOnMultipleXAResource=100</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="connector_service"><a class="anchor" href="#connector_service"></a>Connector service</h3>
+<div class="paragraph">
+<p>The connector service executes connectors. To improve tenant isolation (and to protect against denial-of-service attacks), the default implementation of the connector service has its own thread pool and requires executes connectors in a separate thread from the worker.<br>
+The configuration of the thread pool of this service is independent of the configuration of the work service.
+If you have processes that use a lot of connectors, then you can have more threads to execute connectors. See the <a href="connectors-execution.html" class="xref page">connector execution</a> page for details on how connectors are executed.</p>
+</div>
+<div class="paragraph">
+<p>The Connector service is configured in <code>bonita-tenant-community-custom.properties</code> and <code>bonita-tenant-sp-custom.properties</code> (cf <a href="bonita-platform-setup.html" class="xref page">platform setup</a>)</p>
+</div>
+<div class="paragraph">
+<p>Community:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita.tenant.connector.queueCapacity=10000
+bonita.tenant.connector.corePoolSize=5
+bonita.tenant.connector.maximumPoolSize=100
+bonita.tenant.connector.keepAliveTimeSeconds=100</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Subscription only:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita.tenant.connector.timeout=300</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For details of these parameters, see <a href="#work_service">Work service</a>.</p>
+</div>
+<div class="paragraph">
+<p>In addition, connectors longer that 10 seconds produce a log at <em>warning</em> level named: <code>org.bonitasoft.engine.core.connector.impl.ConnectorExecutionTimeLogger</code>.
+This log contains all references to find exactly which connector is slow.</p>
+</div>
+<div class="paragraph">
+<p>Another log at the <em>debug</em> level prints all input parameters of this connector.</p>
+</div>
+<div class="paragraph">
+<p>Here is a sample log produced using a connector that does a <code>Thread.sleep(15000)</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>WARNING: Connector 15 sleep with id 20002 with class org.mycompany.connector.SleepImpl of process definition 6587226372021992905 on element flowNode with id 20003 took 15001 ms.
+FINE:  Input parameters of the connector with id 20002: {seconds: [15]}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The 10 seconds threshold can be changed in the configuration file <code>bonita-tenant-community-custom.properties</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita.tenant.connector.warnWhenLongerThanMillis=10000</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="scheduler_service"><a class="anchor" href="#scheduler_service"></a>Scheduler service</h3>
+<div class="paragraph">
+<p>The Scheduler service is responsible for executing jobs.<br>
+A job is executed inside a thread of the scheduler service.<br>
+There are various kinds of jobs, some resulting from internal requirements such as API session cleaning, or batch deletion of a table row, and some related to process design such as BPMN2 events.<br>
+The Bonita Engine Scheduler service uses the Quartz Scheduler. Quartz takes the size of the threadpool as an input parameter. Quartz uses threads to execute jobs concurrently.</p>
+</div>
+<div class="paragraph">
+<p>The Scheduler service configuration is in <code>bonita-platform-community-custom.properties</code>.
+You can configure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita.platform.scheduler.quartz.threadpool.size=5</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or by setting the java property <code>-Dbonita.platform.scheduler.quartz.threadpool.size</code> in the <code>setenv.sh/.bat</code> file, or by setting the Environment variable
+<code>BONITA_PLATFORM_SCHEDULER_QUARTZ_THREADPOOL_SIZE</code></p>
+</div>
+<div class="paragraph">
+<p>Additionally, if you are running a Subscription edition in cluster mode, you can configure the frequency (in milliseconds) at which this instance "checks-in"* with the other instances of the cluster, in file <code>bonita-platform-sp-cluster-custom.properties</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># The interval at which this instance checks-in with the other instances of the cluster (default 10s):
+bonita.platform.scheduler.quartz.clusterCheckinInterval=10000</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or by setting the java property <code>-Dbonita.platform.scheduler.quartz.clusterCheckinInterval</code> in the <code>setenv.sh/.bat</code> file, or by setting the Environment variable
+<code>BONITA_PLATFORM_SCHEDULER_QUARTZ_CLUSTERCHECKININTERVAL</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="db_connections"><a class="anchor" href="#db_connections"></a>Database connections</h3>
+<div class="paragraph">
+<p>Two datasources are defined:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>bonitaSequenceManagerDS is used for distributing ID requests</p>
+</li>
+<li>
+<p>bonitaDS is used for everything else</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Note that the sum of the maximum values configured for bonitaDS and bonitaSequenceManagerDS should be less than or equal to the maximum number of simultaneous connections allowed to your database.</p>
+</div>
+<div class="sect3">
+<h4 id="_bonitasequencemanagerds"><a class="anchor" href="#_bonitasequencemanagerds"></a>bonitaSequenceManagerDS</h4>
+<div class="paragraph">
+<p>This datasource needs only a few connections: between 5 or 10% of bonitaDS number should be sufficient. However, this is closely correlated to the <a href="#volume">range size</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bonitads"><a class="anchor" href="#_bonitads"></a>bonitaDS</h4>
+<div class="paragraph">
+<p>This datasource requires a higher value, because Bonita Engine stores almost everything in the database.
+This means that every single thread from any of the entry points requires a database connection through bonitaDS.<br>
+To make sure that this datasource is not a bottleneck, define the maximum number of database connections to be equivalent to the desired number of parallel processing threads.<br>
+The desired number of parallel processing threads is the sum of the number of workers (see <a href="#work_service">Work service</a>) plus a percentage of the number of scheduler threads
+(see <a href="#scheduler_service">Scheduler Service</a>) plus a percentage of the number of concurrently external API calls (see <a href="#client_threads">Client threads</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="datasource_settings"><a class="anchor" href="#datasource_settings"></a>Datasources settings</h3>
+<div class="paragraph">
+<p>You need to configure the maximum pool size for datasources (the following paths are for bundle users).</p>
+</div>
+<div class="paragraph">
+<p>For Tomcat, edit the file <code>setup/tomcat-templates/bonita.xml</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For bonitaSequenceManagerDS, set <code>maxTotal=”yourvalue”</code>.</p>
+</li>
+<li>
+<p>For RawBonitaDS, set <code>maxTotal=”yourvalue”</code>.</p>
+</li>
+<li>
+<p>If necessary, for the Business Data feature, do the same for the datasources 'RawBusinessDataDS' and 'NotManagedBizDataDS'.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="volume"><a class="anchor" href="#volume"></a>Volume</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section deals with some aspects of the engine configurations that have a performance impact in the case of high volume.</p>
+</div>
+<div class="sect2">
+<h3 id="seq_mgr"><a class="anchor" href="#seq_mgr"></a>Sequence manager</h3>
+<div class="paragraph">
+<p>Bonita Engine manages a dedicated sequence for each table for ID generation.
+This implementation allows fast delivery of IDs and a single point of usage inside the application: the persistence service.</p>
+</div>
+<div class="paragraph">
+<p>The sequence manager keeps in memory a range of reserved IDs by table.<br>
+This range size is configurable by sequence so that it can be adapted to the volume you have.<br>
+The bigger a range is, the less frequently the sequence manager will have to query the database for a new range, because it is managed in memory for as long as possible.<br>
+However, all the IDs that are reserved in memory are lost when the JVM is shut down, so the number should not be too big or you might reach Long.MAX_VALUE too quickly.</p>
+</div>
+<div class="paragraph">
+<p>The sequence manager allows you to set the range size for each sequence and a default range size value, which is applied to any sequence that does not have a specific range defined. If you want to tune these values, you have to understand the correlation between them.<br>
+For example, if you have an average of 20 steps in your process, then it would be reasonable to set the ActivityInstance range size
+to be 20 times bigger than the ProcessInstance range.</p>
+</div>
+<div class="paragraph">
+<p>The sequence manager configuration is in <code>bonita-platform-community-custom.properties</code>.</p>
+</div>
+<div class="paragraph">
+<p>The sequence manager has its own database connection.<br>
+This should be appropriately sized for the number of times the sequence manager will query the database, which is a consequence of the range size values. See <a href="#db_connections">Database connections</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_persistence_cache"><a class="anchor" href="#_persistence_cache"></a>Persistence cache</h3>
+<div class="paragraph">
+<p>For Subscription editions, Bonita Engine has a cache providing a persistence layer using Hibernate caching.</p>
+</div>
+<div class="paragraph">
+<p>EhCache configuration for this persistence layer is defined in a file named <code>bonita-platform-hibernate-cache.xml</code> and <code>bonita-tenant-hibernate-cache.xml</code>.<br>
+It is possible to modify the cache settings in those files for each kind of object.</p>
+</div>
+<div class="paragraph">
+<p>Before going into production, we encourage to finely tune the "Level-2" object cache in a pre-prod environment:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>activate Hibernate cache statistics by setting to <strong>true</strong> the parameter <strong>bonita.platform.persistence.generate_statistics</strong> in file <strong>bonita-platform-community-custom.properties</strong></p>
+</li>
+<li>
+<p>activate logs at INFO level:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;logger name="org.bonitasoft.engine.persistence" level="INFO"/&gt;
+&lt;logger name="com.bonitasoft.engine.persistence" level="INFO"/&gt;</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>run load tests to simulate a production environment</p>
+</li>
+<li>
+<p>analyse the "2nd Level Cache Ratio" log messages generated, combined with the "soft-locked cache entry was expired" <strong>warnings messages</strong> to change the configuration in file <strong>bonita-tenant-hibernate-cache.xml</strong>.<br>
+For instance, if on entity <strong>org.bonitasoft.engine.core.document.model.impl.SDocumentImpl</strong>, the "soft-locked cache entry was expired" warning message occurs, it means the size of the <strong>maxElementsInMemory</strong> parameter must be increased, provided it is a reasonable memory size and provided the "2nd Level Cache Ratio" is not low for this element.<br>
+If the "2nd Level Cache Ratio" is low or even 0, it means the cache is never used to read several times the same entity, which means the <strong>timeToLiveSeconds</strong> parameter should be increased, or the cache should be completely deactivated for this entity.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Below is an example of a "soft-locked cache entry was expired" warning message:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-log hljs" data-lang="log">WARNING: Cache org.bonitasoft.engine.core.process.instance.model.impl.SFlowNodeInstanceImpl Key org.bonitasoft.engine.core.process.instance.model.impl.SFlowNodeInstanceImpl#org.bonitasoft.engine.persistence.PersistentObjectId@25505ff
+Lockable : null
+A soft-locked cache entry was expired by the underlying Ehcache. If this happens regularly you should consider increasing the cache timeouts and/or capacity limits</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="app_cache"><a class="anchor" href="#app_cache"></a>Application cache</h3>
+<div class="paragraph">
+<p>Bonita Engine uses an application cache to store specific objects. The default implementation of this service relies on EhCache. It is configured in these files:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>bonita-platform-community-custom.properties</code></p>
+</li>
+<li>
+<p><code>bonita-tenant-community-custom.properties</code></p>
+</li>
+<li>
+<p><code>bonita-platform-sp-cluster-custom.properties</code></p>
+</li>
+<li>
+<p><code>bonita-tenant-sp-cluster-custom.properties</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following cache configurations can be defined:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Configuration</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">connector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores connector implementations for a given connector definition</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">processDefinition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores process definition objects</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">userFilter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores user filter implementations for a given user filter definition</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">groovyScript</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores compiled versions of Groovy scripts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">transientData</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores transient data</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">parameterCacheConfig</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stores process parameters</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="jvm"><a class="anchor" href="#jvm"></a>Java Virtual Machine</h3>
+<div class="paragraph">
+<p>You can configure the JVM settings for the engine to tune performance.<br>
+Check the <a href="http://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html">JVM documentation</a> for details of the available settings.</p>
+</div>
+<div class="paragraph">
+<p>Notably, we recommend you to set the initial (<code>-Xms</code>) and maximum (<code>-Xmx</code>) heap sizes to the same value.<br>
+This reduces the likelihood of the JVM garbage collector starting.<br>
+While the garbage collector is running, it prevents creation of new objects, which slows down the application server.</p>
+</div>
+<div class="sect3">
+<h4 id="_garbage_collector"><a class="anchor" href="#_garbage_collector"></a>Garbage Collector</h4>
+<div class="paragraph">
+<p>We recommend to update the Garbage Collector parameters to use the following ones (<code>UseParallelGC</code> has been proven more eficient than <code>UseParNewGC</code> in our experience):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Edit file <code>setup/tomcat-templates/setenv.sh</code></p>
+</li>
+<li>
+<p>In the line <code>CATALINA_OPTS=</code>, add: <code>-XX:+UseParallelGC -XX:ParallelGCThreads=10 -Xlog:gc*:file=&lt;CATALINA_BASE&gt;/logs/gc-$(date +%Y_%m_%d-%H_%M).log:time,uptime,hostname,pid:filecount=5,filesize=20M</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="hardware"><a class="anchor" href="#hardware"></a>Hardware and network</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section deals with performance impact of hardware elements.</p>
+</div>
+<div class="paragraph">
+<p>Bonita performance is very correlated to the database connectivity and its behavior.<br>
+Almost everything (API call, internal processing using workers, jobs scheduling, and so on) requires a database access.<br>
+Two elements are critical: network latency, as in most cases your database is located on another server, and the I/O of your hard drives.<br>
+In case of issues, you should monitor these two elements and consider improvements. For example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>locate your database in the same datacenter as Bonita Engine, using gigabit network connections</p>
+</li>
+<li>
+<p>use SSD hard drives, and RAID configuration with striping</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Network connectivity also impacts access to the engine APIs when you are not using local access, that is, if you are using <a href="#http">HTTP</a>, <a href="#rest">REST</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_database_transaction_manager_and_logs"><a class="anchor" href="#_database_transaction_manager_and_logs"></a>Database, Transaction Manager, and logs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section is a reminder about some of the main dependencies Bonita Engine has that have a strong impact on the performance of the whole system.</p>
+</div>
+<div class="paragraph">
+<p>Bonita Engine relies on several other components that each has its own performance tuning options.
+Some of them are key for the system and you should pay a lot of attention to them.<br>
+In most cases, the key things to consider are the <a href="#db">database</a>, <a href="#tm">transaction manager</a>, and <a href="#logs">logs</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="db"><a class="anchor" href="#db"></a>Database</h3>
+<div class="paragraph">
+<p>Bonita Engine uses the database heavily, so in consequence a slow database makes the engine slow.</p>
+</div>
+<div class="paragraph">
+<p>It is essential that the hardware configuration of the server hosting the DB is powerful, considering resources like CPU, memory or others depending on your database instance.</p>
+</div>
+<div class="paragraph">
+<p>In addition to this, make sure that your database instance is well configured.<br>
+Most database softwares provide many options for tuning, and some of them are easy to set up.<br>
+Others may be more difficult and present choices between robustness and performance, fast read or fast write, etc.<br>
+Your database configuration must be correlated with Bonita Engine usage pattern.
+To find the right characteristic to optimize, one good starting point is to consider whether you are creating a lot of process instances (in which case optimize database writes) or you are executing a lot of read queries like <code>getTaskList</code> (in which case optimize database reads).<br>
+<a href="#postgresql-performance-tuning">Specific PostgreSQL performance tuning</a> is given as a database tuning reference.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tm"><a class="anchor" href="#tm"></a>Transaction manager</h3>
+<div class="paragraph">
+<p>Bonita Engine is natively compatible with the Java Transaction API. This means transaction management relies on a transaction manager.</p>
+</div>
+<div class="paragraph">
+<p>Bonita Runtime embeds <a href="https://narayana.io/">Narayana</a>, an open source transaction manager.</p>
+</div>
+<div class="paragraph">
+<p>It uses the following configuraton file <code>server/conf/jbossts-properties.xml</code>.
+The most common configuration to change here would be <code>com.arjuna.ats.arjuna.coordinator.defaultTimeout</code> that is the timeout for transactions.
+More details on the configuration can be found in the <a href="http://narayana.io/docs/product/index.html#d0e3473">Narayana documentation</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="logs"><a class="anchor" href="#logs"></a>Logs</h3>
+<div class="paragraph">
+<p>In general, increasing the log level is useful for debugging but has a performance cost.<br>
+With this in mind, <a href="set-log-and-archive-levels.html" class="xref page">define the log level for technical logs, queriable logs and archives</a>.<br></p>
+</div>
+<div class="paragraph">
+<p>Remember that Bonita Engine dependencies also have their own log and debug options that may impact strongly the system performance.<br>
+Be sure to configure these appropriately.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="time_tracker"><a class="anchor" href="#time_tracker"></a>Connector time tracker</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>It is possible to track the duration of actions in a connector using a time tracker. The tracker service tracks several connector lifecycle operations.<br>
+This service can impact performance so it is disabled by default.<br>
+It is configured by editing the following parameters in <code>bonita-tenant-community-custom.properties</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">## Time tracker
+#bonita.tenant.timetracker.startTracking=false
+#bonita.tenant.timetracker.maxSize=1000
+#bonita.tenant.timetracker.flushIntervalInSeconds=30
+#bonita.tenant.timetracker.csv.activateAtStart=true
+#bonita.tenant.timetracker.csv.folder=$ {java.io.tmpdir}
+
+#bonita.tenant.timetracker.csv.separator=;
+#bonita.tenant.timetracker.memory.activateAtStart=false
+#bonita.tenant.timetracker.memory.maxSize=1000000</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To activate connector time tracking:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Uncomment all the previous lines except <code>## Time tracker</code>.</p>
+</li>
+<li>
+<p>Change the value of <code>startTracking</code> from <code>false</code> to <code>true</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The other parameters can be left at their default value, left commented, or set to the desired value. What each of them does:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>maxSize</code> maximum of records that will be saved by the time tracker before a flush. If the maximum number of records is reached before the scheduled flush, the older ones are discared. To avoid the loss of information, a number sufficiently big in comparison with <code>flushIntervalInSeconds</code> should be chosen</p>
+</li>
+<li>
+<p><code>flushIntervalInSeconds</code> the interval beetween two flushes on the timetracker thread</p>
+</li>
+<li>
+<p><code>csv.activateAtStart</code> wether to save the result of the timetracker into a csv file</p>
+</li>
+<li>
+<p><code>csv.folder</code> the folder where to save the csv file</p>
+</li>
+<li>
+<p><code>csv.separator</code> the separator character in the csv file</p>
+</li>
+<li>
+<p><code>memory.activateAtStart</code> whether to save the result of the timetracker in memory</p>
+</li>
+<li>
+<p><code>memory.maxSize</code> maximum amount of records saved in memory. If the maximum number of records is reached before the scheduled flush, the older ones are discared. To avoid the loss of information, a number sufficiently big in comparison with <code>flushIntervalInSeconds</code> should be chosen</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The non-relevant options will be ignored at execution. Note that <code>memory</code> and <code>csv</code> can both be activated at the same time.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_process_design_event_handlers_and_cron_jobs"><a class="anchor" href="#_process_design_event_handlers_and_cron_jobs"></a>Process design, event handlers, and cron jobs</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="process_design"><a class="anchor" href="#process_design"></a>Process design</h3>
+<div class="paragraph">
+<p>There are several things you can do during the process design to reduce performance overheads.<br>
+This is mostly related to reducing usage of extension points when possible.<br>
+Consider carefully your usage of connectors, groovy scripts, XML and serializable data.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="event_handlers"><a class="anchor" href="#event_handlers"></a>Event handlers</h3>
+<div class="paragraph">
+<p>Events handlers are extensions of the engine configuration.<br>
+You can add event handlers for several purposes and you can configure which events you want to catch.<br>
+We strongly recommend that you add only appropriate handlers and carefully code the handler filters to handle only those events that you are interested in.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cron"><a class="anchor" href="#cron"></a>BPMN Timers execution</h3>
+<div class="paragraph">
+<p>Bonita Engine uses the <a href="engine-architecture-overview.html" class="xref page">Scheduler service</a> to trigger timers.</p>
+</div>
+<div class="paragraph">
+<p>The Bonita Scheduler service implementation uses the Quartz Scheduler. Some quartz properties can be modified to fine tune quartz jobs execution. These properties can be found in <code>bonita-platform-community-custom.properties</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">org.quartz.jobStore.misfireThreshold
+org.quartz.jobStore.maxMisfiresToHandleAtATime
+org.quartz.jobStore.acquireTriggersWithinLock
+org.quartz.scheduler.batchTriggerAcquisitionMaxCount
+org.quartz.scheduler.batchTriggerAcquisitionFireAheadTimeWindow</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Details on these properties can be found in <a href="http://www.quartz-scheduler.org/documentation/">the Quartz documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>They are not read subsequently, so changing the values in <code>bonita-tenant-community-custom.properties</code> after the engine has been started has no effect on Quartz.
+For value definition, and information about how to update the Quartz trigger tables, see the <a href="http://www.quartz-scheduler.org/documentation/">Quartz documentation</a> about Cron Triggers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="postgresql-performance-tuning"><a class="anchor" href="#postgresql-performance-tuning"></a>PostgreSQL performance tuning</h3>
+<div class="paragraph">
+<p>Here is Bonita advice to finely tune PostgreSQL database server performance.</p>
+</div>
+<div class="paragraph">
+<p>In this example, we assume you have:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>12Gb of RAM</p>
+</li>
+<li>
+<p>fast SSD storage</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Update <strong>memory</strong> configuration in file <code>postgresql.conf</code> (typically <code>/etc/postgresql/11/main/postgresql.conf</code>) with the
+following values:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># MEMORY PARAMETERS:
+# shared_buffers SHOULD be set to 1/4 of the total memory available on the server, with a maximum of 8GB:
+shared_buffers = 3GB
+work_mem = 16MB
+maintenance_work_mem = 256MB
+
+# QUERY PLANNING PARAMETERS:
+# cost of non-sequentially-fetched disk page. 2 for fast RAID0 disks, higher value for slower disks:
+random_page_cost = 2
+# cost of a disk page fetch. Value is correlated with random_page_cost. See Warning below. :
+seq_page_cost = 2
+# effective_cache_size SHOULD be 2/3 of the total memory available on the server
+effective_cache_size = 8GB
+# effective_io_concurrency is the number of current disk operations. 200 is a good value for SSD.
+effective_io_concurrency = 200
+checkpoint_completion_target = 0.9</code></pre>
+</div>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>properties <code>random_page_cost</code> and <code>seq_page_cost</code> should have values relative to each other thoroughly set, in order
+for PostgreSQL query planner to choose the right execution plan.<br>
+See PostgreSQL <a href="https://www.postgresql.org/docs/11/runtime-config-query.html#RUNTIME-CONFIG-QUERY-CONSTANTS">Planner Cost Constants</a>
+for more details on how to set those values.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>If you want to be able to <strong>restore live PITR (<a href="https://www.postgresql.org/docs/11/continuous-archiving.html">Point-in-Time Recovery</a>) backup</strong> of the database, ensure archiving is activated:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># SHOULD already be the default value:
+wal_level = replica
+# archiving is off by default, set it to on:
+archive_mode = on</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Update <strong>kernel</strong> configuration in file <code>10-postgresql.conf</code> (typically <code>/etc/sysctl.d/10-postgresql.conf</code>; create the file
+if it does not exist yet) with the following values:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># KERNEL PARAMETERS:
+vm.swappiness=10
+vm.zone_reclaim_mode=0
+vm.overcommit_memory=2
+vm.overcommit_ratio=80
+vm.dirty_ratio=40
+vm.dirty_background_ratio=30</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <a class="pagination-nav prev" href="performance-troubleshooting.html">
+    <div class="pagination-nav__sublabel">Previous</div>
+    <div class="pagination-nav__label">Performance troubleshooting</div>
+  </a>
+  <a class="pagination-nav next" href="use-gzip-compression.html">
+     <div class="pagination-nav__sublabel">Next</div>
+     <div class="pagination-nav__label">Tomcat gzip compression</div>
+  </a>
+</nav>
+</article>
+<aside class="toc sidebar toc-with-message-block" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer>
+  <div class="footer-body">
+    <div class="footer-content">
+      <p>
+        Thanks to these technologies we built this great documentation site:
+      </p>
+      <p class="logos">
+        <a class="logo" href="https://antora.org" title="Site generation by Antora" target="_blank" rel="noopener"><img
+          src="../../../_/img/antora-logo.png"
+          alt="Antora logo" height="30"></a>
+        <a class="logo" href="https://asciidoctor.org" title="Text processing by Asciidoctor" target="_blank" rel="noopener"><img
+          src="../../../_/img/asciidoctor-logo.svg"
+          alt="Asciidoctor logo" height="30"></a>
+        <a class="logo" href="https://www.algolia.com/" title="Search by Algolia DocSearch" target="_blank" rel="noopener"><img
+          src="../../../_/img/algolia-logo.svg"
+          alt="Algolia logo" width="30"></a>
+        <a class="logo" href="https://netlify.com" title="Site hosting by Netlify" target="_blank" rel="noopener"><img
+          src="../../../_/img/netlify.svg"
+          alt="Netlify logo" height="30"></a>
+        <a class="logo" href="https://surge.sh" title="Web publishing preview by Surge" target="_blank" rel="noopener"><img
+          src="../../../_/img/surge-logo.svg"
+          alt="Surge logo" height="30"></a>
+      </p>
+    </div>
+    <div class="footer-content">
+      <p>
+        Bonitasoft fully supports digital operations and IT modernization with Bonita, an open-source and extensible
+        platform for automation and optimization of business processes.
+        The Bonita platform accelerates development and production with clear separation between capabilities for visual
+        programming and for coding.
+        Bonita integrates with existing information systems, orchestrates heterogeneous systems, and provides deep
+        visibility into processes across the organization.
+      </p>
+    </div>
+    <div class="social-links">
+      <ul>
+        <!-- Twitter image -->
+        <li class="social-icon">
+          <a href="https://x.com/bonitasoft" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-lrsllp r-vlxjld r-16y2uox r-8kz0gk">
+              <g>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </g>
+            </svg>
+          </a>
+        </li>
+        <!-- Facebook image -->
+        <li class="social-icon">
+          <a href="https://www.facebook.com/bonitasoftbpm" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Linkedin image -->
+        <li class="social-icon">
+          <a href="https://www.linkedin.com/company/bonitasoft/" target="_blank">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Github image -->
+        <li class="social-icon">
+          <a href="https://github.com/bonitasoft" target="_blank">
+            <svg enable-background="new 0 0 32 32" height="32px" id="Layer_1" version="1.0" viewBox="0 0 32 32"
+              width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <path clip-rule="evenodd"
+                d="M16.003,0C7.17,0,0.008,7.162,0.008,15.997  c0,7.067,4.582,13.063,10.94,15.179c0.8,0.146,1.052-0.328,1.052-0.752c0-0.38,0.008-1.442,0-2.777  c-4.449,0.967-5.371-2.107-5.371-2.107c-0.727-1.848-1.775-2.34-1.775-2.34c-1.452-0.992,0.109-0.973,0.109-0.973  c1.605,0.113,2.451,1.649,2.451,1.649c1.427,2.443,3.743,1.737,4.654,1.329c0.146-1.034,0.56-1.739,1.017-2.139  c-3.552-0.404-7.286-1.776-7.286-7.906c0-1.747,0.623-3.174,1.646-4.292C7.28,10.464,6.73,8.837,7.602,6.634  c0,0,1.343-0.43,4.398,1.641c1.276-0.355,2.645-0.532,4.005-0.538c1.359,0.006,2.727,0.183,4.005,0.538  c3.055-2.07,4.396-1.641,4.396-1.641c0.872,2.203,0.323,3.83,0.159,4.234c1.023,1.118,1.644,2.545,1.644,4.292  c0,6.146-3.74,7.498-7.304,7.893C19.479,23.548,20,24.508,20,26c0,2,0,3.902,0,4.428c0,0.428,0.258,0.901,1.07,0.746  C27.422,29.055,32,23.062,32,15.997C32,7.162,24.838,0,16.003,0z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Youtube image -->
+        <li class="social-icon">
+          <a href="https://www.youtube.com/user/BonitaSoft" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="social-links">
+      <ul class="border-right">
+        <li><a href="https://community.bonitasoft.com/">Community</a></li>
+        <li><a href="https://www.bonitasoft.com">Bonitasoft</a></li>
+        <li><a href="https://www.bonitasoft.com/events">Events</a></li>
+        <li><a href="https://www.bonitasoft.com/bonitasoft-website-legal-terms-use">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="footer-footer">
+      <p>
+        &copy; Bonitasoft, S.A. All rights reserved.
+        <span>
+          <a href="https://www.bonitasoft.com/privacy">Privacy,</a>
+          <a href="https://www.bonitasoft.com/legal-notices">Legal notices</a>
+        </span>
+      </p>
+      <a class="footer-bonita-logo" href="https://www.bonitasoft.com"></a>
+    </div>
+  </div>
+</footer>
+<script>window.uiRootPath = '../../../_'</script>
+<script src="../../../_/js/vendor/highlight.min.js"></script>
+<script src="../../../_/js/vendor/libs.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/tabs.js" data-sync-storage-key="preferred-tab"></script>
+
+
+
+<script>
+  let asciinemaPlayers = document.querySelectorAll('asciinema-player');
+  asciinemaPlayers.forEach(htmlPlayer => {
+  let options = {fit: false};
+  htmlPlayer.getAttributeNames().forEach(key => options[key] = htmlPlayer.getAttribute(key));
+  AsciinemaPlayer.create(htmlPlayer.getAttribute('src'), htmlPlayer, options);
+});
+
+</script>
+    </body>
+</html>

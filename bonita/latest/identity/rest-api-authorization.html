@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REST API authorizations | Bonita</title>    <link rel="prev" href="special-users.html">
+    <link rel="next" href="api-permissions-overview.html">
+    <meta name="description" content="Permissions to access Bonita platform&#x27;s REST API resources are handled by a configurable authorizations mechanism.">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/stylesheets/vendor/libs.css">
+<link rel="stylesheet" href="../../../_/stylesheets/site.css">
+<link id="highlight-style-lnk" rel="stylesheet" href="../../../_/stylesheets/vendor/highlight-light.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciinema-player.css"><link rel="icon" href="../../../_/img/favicon.svg" type="image/x-icon">  </head>
+  <body class="article">
+<script src="../../../_/js/header-site.js"></script>
+<header class="header">
+  <nav class="navbar navbar-nonProduction ">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <a class="bonita-logo" href="../../.."></a>
+      </div>
+
+      <div class="navbar-item-nonProduction">
+        <p>
+            Bonita
+        </p>
+      </div>
+    </div>
+
+    <div id="topbar-nav" class="navbar-menu">
+    </div>
+
+    <div class="navbar-end" id="search-container">
+
+      <div class="theme-switch-wrapper">
+        <button class="theme-switch-container" id="theme-switcher" aria-label="Theme switcher" aria-pressed="false" role="switch">
+          <span class="theme-selector theme-selector-system" title="Switch to dark mode"></span>
+          <span class="theme-selector theme-selector-dark" title="Switch to light mode"></span>
+          <span class="theme-selector theme-selector-light" title="Switch to system preferences"></span>
+        </button>
+      </div>
+
+      <button class="navbar-burger" data-target="topbar-nav-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav id="topbar-nav-mobile" class="navbar-menu-mobile">
+  </nav>
+</header>
+<script src="../../../_/js/vendor/asciinema-player.js"></script>
+<div class="body">
+<div class="nav-container" data-component="bonita" data-version="2022.2">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Bonita</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes.html">What&#8217;s new in Bonita 2022.2</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/what-is-bonita-index.html">What is Bonita?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/bonita-purpose.html">Bonita&#8217;s purpose</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/project-structure.html">Bonita Project structure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-bpm-overview.html">Bonita Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-studio.html">Bonita Studio</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/using-bonita-studio.html">Using Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/managing-extension-studio.html">Managing Extensions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/ui-designer-overview.html">Bonita UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Bonita Runtime</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#3.6@bcd::index.adoc">Bonita Continuous Delivery</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bonita-studio-download-installation.html">Studio installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started/getting-started-index.html">Getting Started Tutorial</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/draw-bpmn-diagram.html">Draw a BPMN diagram</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-business-data-model.html">Define a Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-business-variables.html">Declare business variables</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-contracts.html">Declare contracts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-web-user-interfaces.html">Create forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-who-can-do-what.html">Define who can do what</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/configure-email-connector.html">Configure an email connector</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/design-application-page.html">Design an application page</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-application.html">Create an application</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../best-practices/project-best-practices-index.html">Project best practices</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/project-documentation-generation.html">Teamwork</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/design-methodology.html">Project phases</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-dev-environment/setup-dev-environment-index.html">Development environment setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/bonita-bpm-studio-preferences.html">Bonita Studio configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/configure-maven.html">How to configure Maven</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/workspaces-and-repositories.html">Workspaces and projects</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/shared-project.html">Set up Bonita Studio with GitHub</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/migrate-a-svn-repository-to-github.html">How to migrate an SVN repository into a Git repository</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Processes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/diagrams-index.html">Process Diagrams</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/pools-and-lanes.html">Pools and lanes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-tasks.html">Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/iteration.html">Iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/gateways.html">Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/expressions-and-scripts.html">Expressions and scripts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/groovy-in-bonita.html">Groovy usage</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/events.html">Events</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/transitions.html">Transitions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/called-processes.html">Called processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/event-subprocesses.html">Event subprocesses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/text-annotations.html">Text annotations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/operations.html">Operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/refactoring.html">Refactoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/optimize-user-tasklist.html">Case-specific task names</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/actors-index.html">Actors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actors.html">Actors of processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filtering.html">Actor filters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filter-archetype.html">Create an actor filter</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/connectors-index.html">Connectors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connectivity-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype.html">Connector creation concepts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype-tutorial.html">Connector creation example</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-migration.html">Migrate an old connector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita official connectors</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/cmis.html">CMIS</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/database-connectors-index.html">Database</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/list-of-database-connectors.html">List of database connectors</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/database-connector-configuration.html">Database connector configuration</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/graphical-query-builder.html">Graphical query builder</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html">Initialize a variable from a database without coding</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/insert-data-in-a-docx-odt-template.html">Document templating</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/google-calendar.html">Google Calendar</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/ldap.html">LDAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/messaging.html">Messaging</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/generate-pdf-from-an-office-document.html">Document converter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/rest-connector.html">REST</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/sharepointexample.html">Connecting to Sharepoint with REST</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/salesforce.html">Salesforce</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/sap-jco-3.html">SAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/script.html">Script</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/twitter.html">Twitter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/uipath.html">UiPath</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Web service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-connector-overview.html">Connector web service</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-tutorial.html">Web service tutorial</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-configuration-index.html">Process configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/environments.html">Environments</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/configuring-a-process.html">Configure a process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/managing-dependencies.html">Manage process dependencies</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../process/project-deploy-in-dev-suite.html">Deployment in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-testing-index.html">Process testing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Business data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-and-deploy-the-bdm.html">Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/bo-multiple-refs-tutorial.html">Multiple references in Business Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/data-management.html">Data in the UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Process data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/specify-data-in-a-process-definition.html">Process variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/parameters.html">Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/contracts-and-contexts.html">Contracts and contexts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-a-search-index.html">Search keys</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../data/documents-index.html">Documents</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/documents.html">Document in processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/list-of-documents.html">List of documents</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pages-and-forms/pages-and-forms.html">Pages and forms</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/create-or-modify-a-page.html">Create or modify UI elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms.html">Forms overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms-development.html">Forms development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages.html">Pages overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages-development.html">Pages development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/variables.html">Variables in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widgets.html">Widgets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widget-properties.html">Widget properties</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/repeat-a-container-for-a-collection-of-data.html">Repeatable container</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/custom-widgets.html">Create a custom widget</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/fragments.html">Fragments</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/assets.html">Assets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How-tos</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/manage-control-in-forms.html">How to control and validate forms in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/uid-case-overview-tutorial.html">How to customize the case overview page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/datetimes-management-tutorial.html">How to manage dates and times in BDM and User Interfaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/rta-mail-template.html">How to use the rich text area widget in a mail template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/customize-display-process-monitoring.html">How to customize the display of process execution monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/custom-applications-index.html">Applications</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/application-creation.html">Application descriptor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/layout-development.html">Layout</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/bonita-layout.html">Bonita Layout</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-layouts.html">Customize layouts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/uid-vertical-tabs-container-tutorial.html">How to create a vertical tabs container for all devices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/appearance.html">Appearance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/themes.html">Theme</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-living-application-theme.html">Theme customization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/navigation.html">Navigation between applications</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Translation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-applications.html">Multi-language applications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-pages.html">Multi-language pages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/languages.html">Languages</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Adaptive Case Management example</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/use-bonita-acm.html">Enable Adaptive Case Management with Bonita</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../software-extensibility/software-extensibility.html">Extensions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/bonita-repository-access.html">Bonita Artifact Repository Access</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/extensions-sdk.html">Extension SDKs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/custom-library-development.html">Custom library development</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integration/event-handlers.html">Event handler</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../api/api-index.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">REST API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/api-glossary.html">API glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extensions.html">REST API extensions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extension-archetype.html">Create a REST API extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/bdm-in-rest-api.html">How to manage BDM in REST API extensions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Java API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/engine-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/create-your-first-project-with-the-engine-apis-and-maven.html">Create your first project with the Java APIs and Maven</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/configure-client-of-bonita-bpm-engine.html">Configure connection to Bonita Engine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="https://javadoc.bonitasoft.com/api/7.15/index.html">Javadoc</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Examples</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-a-process.html">Managing a process</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handle-a-failed-activity.html">Handling a failed activity</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-an-organization.html">Managing an organization</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-users.html">Managing users</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handling-documents.html">Handling documents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/create-administration-tools.html">Creating administration tools</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-the-platform.html">Managing the platform</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/using-list-and-search-methods.html">List and search methods</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/queriable-logging.html">Queriable logger</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Identity Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authorization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="organization-overview.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="approaches-to-managing-organizations-and-actor-mapping.html">Approaches to managing organizations and actor mapping</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="organization-management-in-bonita-bpm-studio.html">Organization management in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="custom-user-information-in-bonita-bpm-studio.html">Custom User Information in Bonita Studio</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="profiles-overview.html">Profiles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="profile-creation.html">Profile editor</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="special-users.html">Special users</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="rest-api-authorization.html">REST API authorization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="api-permissions-overview.html">API permissions overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="custom-authorization-rule-mapping.html">Authorization rules</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bdm-access-control.html">BDM access control</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authentication</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="user-authentication-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="active-directory-or-ldap-authentication.html">Active Directory or LDAP authentication</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ldap-synchronizer.html">LDAP synchronizer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">SSO</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="single-sign-on-with-cas.html">CAS</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="log-in-with-cas.html">Log in with CAS</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-saml.html">SAML</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-oidc.html">OIDC</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-kerberos.html">Kerberos</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="enforce-password-policy.html">Enforce password policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ssl.html">SSL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tenant-admin-credentials.html">Tenant administrator credentials</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="guest-user.html">Guest user access</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../build-a-process-for-deployment.html">Deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-index.html">Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/engine-deep-dive-index.html">Bonita Engine deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Architecture overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Works</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-execution.html">Work execution</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-locking.html">Work locking</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/execution-sequence-states-and-transactions.html">BPM execution details</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-flownode-is-executed.html">Flow nodes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-process-is-completed.html">Processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-call-activity-is-executed.html">Call activities</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/connectors-execution.html">Connectors</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/timers-execution.html">Timers</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-an-event-is-executed.html">Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/how-a-bdm-is-deployed.html">BDM technical handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/fault-tolerance.html">Fault tolerance mechanisms</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/bonita-applications-deep-dive.html">Applications deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-applications-interface-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cache-configuration-and-policy.html">Cache configuration and policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/log-in-and-log-out.html">Log in and log out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/application-directory.html">Application Directory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/super-administrator-application-index.html">Bonita Super Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/super-administrator-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/pause-and-resume-bpm-services.html">Put Runtime in maintenance mode</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bdm-management-in-bonita-applications.html">BDM</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/organization-index.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-export-an-organization.html">Install/export an organization</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-groups-list.html">Manage groups</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-roles-list.html">Manage roles</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Users</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-users-list.html">Manage users</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/custom-user-information-in-bonita-applications.html">Custom User Information</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User profiles</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/profiles-applications-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-profiles-list.html">Profiles</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-resources-list.html">Resources</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/applications.html">Applications</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administrator-application-index.html">Bonita Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/process-management-index.html">Process Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/process-manager-application.html">Create a process manager application</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-and-export-a-process.html">Import and export a process</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/cases.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/user-application-index.html">Bonita User Application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-case-list.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/reporting-app.html">Bonita Reporting App</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-installation-index.html">Installation</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/hardware-and-software-requirements.html">Hardware and software requirements</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/tomcat-bundle.html">Bonita bundle</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/docker-index.html">Docker image</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-docker-installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/healthcheck-mechanism.html">Healthcheck mechanism</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita in a cluster</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/overview-of-bonita-bpm-in-a-cluster.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/install-a-bonita-bpm-cluster.html">Install a Bonita cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Specific installations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/custom-deployment.html">In a custom Tomcat</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/convert-wildfly-into-tomcat.html">Convert a WildFly bundle into a Tomcat</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/reverse-proxy-configuration.html">Behind a reverse-proxy</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-as-windows-service.html">As a service</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/embed-engine.html">Embed engine - Lab</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-on-kubernetes.html">On Kubernetes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-configuration-index.html">Configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-platform-setup.html">Setup tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/database-configuration.html">Database configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/first-steps-after-setup.html">First steps after setup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/licenses.html">Licenses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/set-log-and-archive-levels.html">Recording levels</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/configurable-archive.html">Archives</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administration-index.html">Administration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cluster-administration.html">Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/live-update.html">Live update</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/back-up-bonita-bpm-platform.html">Runtime backups</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-optimization-index.html">Optimization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/runtime-monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/work-execution-audit.html">Work execution audit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-troubleshooting.html">Performance troubleshooting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-tuning.html">Performance tuning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/use-gzip-compression.html">Tomcat gzip compression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/maintenance-operation.html">Bonita Runtime maintenance operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/purge-tool.html">Purging unnecessary archive data</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/purge-tool-changelog.html">Purge tool changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Security</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/sanitizer-security.html">Input Validation (Requests Sanitizer)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/csrf-security.html">CSRF security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/enable-cors-in-tomcat-bundle.html">Enable CORS in Tomcat bundle</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/bonita-version-update-index.html">Bonita update and upgrade</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/product-versioning.html">Bonita versions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/update-studio.html">Update Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/update-overview.html">Update Bonita Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-migration-tool.html">Bonita Migration Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-update-tool.html">Bonita Update Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-tools-changelog.html">Update tools changelog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/migrate-a-form-from-6-x.html">Migrate a form from 6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/upgrade-from-community-to-a-subscription-edition.html">Upgrade from Community to Enterprise</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/mtmr-tool.html">Multi-tenant to Multi-runtime tool</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Contributing to Bonita</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/vulnerability-reporting-policy.html">Report a vulnerability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/building-community-edition-from-source.html">Build Bonita Community edition from the source</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Bonita</span>
+    <span class="version">2022.2</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Bonita</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2022.2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar toolbar-wrap">
+  <div class="toolbar" role="navigation">
+  <button class="nav-toggle"></button>  <a href="../index.html" class="home-link"></a>
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Bonita</a></li>
+    <li>Identity Management</li>
+    <li>Authorization</li>
+    <li><a href="rest-api-authorization.html">REST API authorization</a></li>
+  </ul>
+</nav>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">REST API authorizations</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Permissions to access Bonita platform&#8217;s REST API resources are handled by a configurable authorizations mechanism.</p>
+</div>
+<div class="paragraph">
+<p>The Bonita Applications, or any application that uses the Web REST API, enables user to access resources.
+The set of resources that a user can access is determined by default by the user&#8217;s profiles.
+This authorization mechanism ensures that users can only access the appropriate resources.
+This means, for example, that a user with only the User profile cannot access REST API resources intended for the Administrator.</p>
+</div>
+<div class="paragraph">
+<p>The authorization mechanism is a "white list" implementation.
+In Subscriptions editions there are two phases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a dynamic phase, which can use a script to grant or deny access to a resource,</p>
+</li>
+<li>
+<p>a static phase, which is executed if there is no dynamic configuration for the resource. It checks in the static configuration to see whether the user is authorized to access a given resource or not.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In community edition, only the static phase is executed.<br></p>
+</div>
+<div class="paragraph">
+<p>The static phase works the following way:<br>
+To access a given resource, a user must have one of the permissions associated with the resource.
+These permissions are defined as <strong><em>simple permissions</em></strong>, which are the smallest units of permission, or <strong><em>compound permissions</em></strong>, which are groups of simple permissions.
+Upon login, a user is granted a set of permissions. These permissions define the set of resources the user is authorized to access.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For a new Bonita installation, a basic set of authorization checks is activated by default for the REST API.
+Here are the key points of the authorization&#8217;s configuration :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The static check creates an authorization layer that exactly matches the standard Bonita Applications features and profiles.</p>
+</li>
+<li>
+<p>In addition in Bonita subscription editions a set of dynamic rules is active by default to set finer grain restrictions mostly based on BPM business rules (process actor mapping, supervisors&#8230;&#8203;).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If you are using the Bonita Applications, you do not need to configure anything.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If you want to add extra authorization restrictions based on custom business rules, you can configure custom static permissions or implement your own dynamic rules (subscription editions).</p>
+</li>
+<li>
+<p>If you add a custom page, include a resources=[ list ] in your page.properties to specify which resources your custom page requires the users to have access to.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note bonitacloud">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Bonita Cloud"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>In Bonita Cloud, to change the properties files and apply Rest Authorization, you just have to open a support ticket and we&#8217;ll apply the change on the requested environment for you !</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="static_authorization"><a class="anchor" href="#static_authorization"></a>Static authorization checking</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The static phase uses a set of configuration files:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>resources-permissions-mapping-*.properties</code></p>
+</li>
+<li>
+<p><code>compound-permissions-mapping-*.properties</code></p>
+</li>
+<li>
+<p><code>custom-permissions-mapping.properties</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These files grant permissions to sets of users based on profile or username.
+You cannot deny permissions in the configuration files (it&#8217;s a "white list" mechanism only), so you must ensure that the default definitions grant the minimum permissions that you want to give to any user.</p>
+</div>
+<div class="paragraph">
+<p>The default versions of these files are located in <code>setup/platform_conf/initial/tenant_template_portal</code>.
+In order to change the configuration on an installation whose platform has already been initialized, use the <a href="../runtime/bonita-platform-setup.html" class="xref page">platform setup tool</a> to
+retrieve the current configuration and update the files in <code>setup/platform_conf/current/tenants/[tenantId]/tenant_portal</code>.
+Then use the tool again to save your changes into the database.</p>
+</div>
+<h4 id="_resources_permissions_mapping" class="discrete">Resources permissions mapping</h4>
+<div class="paragraph">
+<p>The <code>resources-permissions-mapping-*.properties</code> files define the mapping of REST resources to simple permissions.
+This tells you what permission can grant you access to a given resource.</p>
+</div>
+<div class="paragraph">
+<p>For example: <code>GET|identity/user=[organization_visualization,organization_management]</code></p>
+</div>
+<div class="paragraph">
+<p>This specifies that a user with the organization_visualization, <strong>or</strong> organization_management permissions can see information about users.</p>
+</div>
+<div class="paragraph">
+<p>By default, this file contains a mapping of each Bonita resources to at least one simple permission.
+You can modify the file <code>resources-permissions-mapping-custom.properties</code> to add your own mappings.
+For example: <code>GET|identity/user/3=[organization_management]</code></p>
+</div>
+<div class="paragraph">
+<p>This specifies that information about the user with id 3 can only be seen by users with the Organization_management permission.</p>
+</div>
+<div class="paragraph">
+<p>If there are conflicts between permissions, the more restrictive definition overrides the more general.
+You can see this in the example above, where the specific permission for user 3 overrides the general permission for seeing user information.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do <strong>not</strong> modify file <code>resources-permissions-mapping.properties</code> directly, as it is reserved for default values.
+Custom values should be added manually in file <code>resources-permissions-mapping-</code><strong><code>-custom</code></strong><code>.properties</code></p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<h4 id="_compound_permissions_mapping" class="discrete">Compound permissions mapping</h4>
+<div class="paragraph">
+<p>The <code>compound-permissions-mapping-*.properties</code> files define sets of simple permissions that are grouped together into a compound permission.
+You can use a compound permission as "shorthand" for a list of simple permissions.
+By default, the file <code>compound-permissions-mapping.properties</code> contains a compound permission that corresponds to each page of the Bonita Applications,
+including <a href="#custom_pages">custom pages</a>.</p>
+</div>
+<div class="paragraph">
+<p>For example: <code>cusompage_adminUserList=[profile_visualization, process_comment, organization_visualization, tenant_platform_visualization, organization_management]</code></p>
+</div>
+<div class="paragraph">
+<p>This specifies the REST API permissions that are granted by the Bonita Administrator User List page that lists all the users in the tenant.</p>
+</div>
+<div class="paragraph">
+<p>By default, there is a compound permission defined for each page that is installed by default in the Bonita Runtime.</p>
+</div>
+<div class="paragraph">
+<p>When you install a custom page in the Bonita Administrator Application, if the page declares its resources properly, then a new compound permission will be added in an internal version
+of this file (<code>compound-permissions-mapping-internal.properties</code>). Then all the users being able to access this page (because it is part of an application they have access to) will also be automatically granted the necessary permissions to call the required REST API resources.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do <strong>not</strong> modify file <code>compound-permissions-mapping.properties</code> directly, as it is reserved for default values.
+Custom values should be added manually in file <code>compound-permissions-mapping</code><strong><code>-custom</code></strong><code>.properties</code></p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<h4 id="custom-permissions-mapping" class="discrete">Custom permissions mapping</h4>
+<div class="paragraph">
+<p>The <code>custom-permissions-mapping.properties</code> file contains custom rules that supplement the resource permissions and compound permissions.
+By default, this file is empty, because the compound permissions definitions automatically manage the permissions needed for default and custom profiles, and for default and custom pages.</p>
+</div>
+<div class="paragraph">
+<p>If you want to override the default behavior, you can add a rule to this file. You can add a simple or compound permission to a profile.
+For example, to give users with the User profile the ability to view applications: <code>profile|User=[application_visualization]</code></p>
+</div>
+<div class="paragraph">
+<p>You can also assign a permission to a specific user. This is useful if you want to give a named user access to a resource that is not accessible through the user&#8217;s profiles.
+For example, if the user John.Smith is assigned the User profile, he does not have permission to modify applications.
+You can add this specific permission to <code>custom-permissions-mapping.properties</code> by adding this line: <code>user|John.Smith=[application_management]</code></p>
+</div>
+<div class="paragraph">
+<p>This means that in addition to the permissions given to him by the User profile, John.Smith can also manage the installed applications. It does not modify the permissions for any other user.</p>
+</div>
+<div class="paragraph">
+<p>If you do not use Bonita Applications but still want to manage REST API authorizations, you can do this using the <code>custom-permissions-mapping.properties</code> file.
+To do this, create a custom profile and configure the relevant permissions.
+For example, you could create a profile called CustomProcessManager and assign the permissions needed to monitor and manage processes:
+<code>profile|MyCustomProfile=[process_visualization, process_management, process_manager_management, custom_process_manager_permission]</code></p>
+</div>
+<div class="paragraph">
+<p>In this example, the <code>custom_process_manager_permission</code> can be defined in the <code>compound-permissions-mapping-custom.properties</code> file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dynamic_authorization"><a class="anchor" href="#dynamic_authorization"></a>Dynamic authorization checking</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>For Enterprise, Performance, Efficiency, and Teamwork editions only.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>From Bonita version 2022.1, Dynamic authorization checking is enabled by default.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>If the static authorization checks are not suitable for your applications, you can override the rules as you want using dynamic checks.
+A user is then granted a permission only if the dynamic check authorizes it.
+A dynamic check is implemented as a sequence of conditions, including a Groovy script.
+This enables you to tailor the permissions needed to access a resource using dynamic information related to processes.</p>
+</div>
+<div class="paragraph">
+<p>A dynamic authorization check for a resource is specified by a line in the file <code>dynamic-permissions-checks-custom.properties</code>.
+The line specifies the checks to be made for a request type for a method.
+There can be several terms in the line. Checking stops when the system returns success, indicating that the user is authorized.
+For example: <code>POST|bpm/case=[user|william.jobs, user|walter.bates, profile|Administrator, profile|User, check|org.bonitasoft.permissions.CasePermissionRule]</code></p>
+</div>
+<div class="paragraph">
+<p>This specifies that a <code>POST</code> action can be done for a <code>case</code> resource if the user is william.jobs or walter.bates,
+or any user with the Administrator profile, or any user with the User profile, or if the CasePermissionRule grants authorization.</p>
+</div>
+<div class="paragraph">
+<p>A <code>check</code> term indicates the name of a class to be called. The class must implement <code>org.bonitasoft.engine.api.permission.PermissionRule</code>.
+This example defines a dynamic check that is made whenever a user makes a GET request for the "bpm/case" resource.
+If the script returns <code>true</code>, the user is authorized. If the script returns <code>false</code> or any other result (including an error), the user is not authorized.</p>
+</div>
+<div class="paragraph">
+<p>The <code>dynamic-permissions-checks.properties</code> file contains a placeholder line for each method and resource. For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">## CasePermissionRule
+#GET|bpm/case=[profile|Administrator, check|org.bonitasoft.permissions.CasePermissionRule]
+#POST|bpm/case=[profile|Administrator, check|org.bonitasoft.permissions.CasePermissionRule]
+#DELETE|bpm/case=[profile|Administrator, check|org.bonitasoft.permissions.CasePermissionRule]
+#GET|bpm/archivedCase=[profile|Administrator, check|org.bonitasoft.permissions.CasePermissionRule]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>By default, dynamic checks are enabled.</p>
+</div>
+<div class="paragraph">
+<p>To <strong>completely disable</strong> dynamic checks, simply either:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>set the Environment variable <code>BONITA_RUNTIME_AUTHORIZATION_DYNAMICCHECK_ENABLED=false</code></p>
+</li>
+<li>
+<p>or add the Java System property <code>-Dbonita.runtime.authorization.dynamic-check.enabled=false</code> to your <code>setEnv[.sh|.bat]</code> tomcat startup script.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To disable a single dynamic check for a method and resource, comment out the corresponding line in the file <code>dynamic-permissions-checks-custom.properties</code>.</p>
+</div>
+<div class="paragraph">
+<p>To add a custom dynamic check for a method and resource, add your line in the file <code>dynamic-permissions-checks-custom.properties</code> following the example above.</p>
+</div>
+<div class="paragraph">
+<p>If you specify a condition that calls a Groovy script, you must add the new script:</p>
+</div>
+<div class="paragraph">
+<p>If the platform has never been started yet:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>add the script to the <code>setup/platform_conf/initial/tenant_template_security_scripts</code> folder</p>
+</li>
+<li>
+<p>it will be pushed to database at first run</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If the platform has already been started:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>use the <a href="../runtime/bonita-platform-setup.html" class="xref page">platform setup tool</a> to retrieve the current configuration</p>
+</li>
+<li>
+<p>add the script to the <code>setup/platform_conf/current/tenants/[tenantId]/tenant_security_scripts</code> folder</p>
+</li>
+<li>
+<p>then use the <a href="../runtime/bonita-platform-setup.html" class="xref page">platform setup tool</a> again to push the new / modified scripts to database</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>tenant_security_scripts</code> folder contains a script sample that can be used to write your own.
+Bonita also provides default scripts that should fit common usages. They are packages internally in the binaries, but the
+<a href="https://github.com/bonitasoft/bonita-engine/tree/master/bpm/bonita-core/bonita-process-engine/src/main/groovy/org/bonitasoft/permissions">source code is available</a>.
+These provided scripts can be used as a base for you own scripts.</p>
+</div>
+<div class="paragraph">
+<p>If you write your own scripts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>make sure you either inherit from an existing rule, or implement the PermissionRule interface, by overriding the isAllowed() method</p>
+</li>
+<li>
+<p>make sure you use the default package declaration at the top of your groovy class (no <code>package</code> keyword used)</p>
+</li>
+<li>
+<p>make sure this .groovy file is placed in the default directory, under 'initial/tenant_template_security_scripts/' if the platform has never been started,
+or under 'current/tenants/TENANT_ID/tenant_security_scripts/' if the platform has already been started</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do <strong>not</strong> modify file <code>dynamic-permissions-checks.properties</code> directly, as it is reserved for examples, and may be overwritten during migration to a newer version.
+Custom values should be added manually in file <code>dynamic-permissions-checks<strong>-custom</strong>.properties</code></p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<h4 id="_example_dynamic_check_script" class="discrete">Example dynamic check script</h4>
+<div class="paragraph">
+<p>This script is an example of how to write a dynamic check. It checks two conditions, depending on the method called for a case.
+If the method is a POST, which would start a case of a process. the user can only start the case if they are eligible to start the process itself.
+If the user action triggers a GET, the user can view the case information only if they are involved in the case.
+The Engine API Java method <code>isInvolvedInProcessInstance</code> is used to check whether the user is involved. For an archived case, the only check possible is whether the user started the case.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">import org.bonitasoft.engine.api.*
+import org.bonitasoft.engine.api.permission.APICallContext
+import org.bonitasoft.engine.api.permission.PermissionRule
+import org.bonitasoft.engine.bpm.process.ArchivedProcessInstanceNotFoundException
+import org.bonitasoft.engine.identity.User
+import org.bonitasoft.engine.identity.UserSearchDescriptor
+import org.bonitasoft.engine.search.SearchOptionsBuilder
+import org.bonitasoft.engine.search.SearchResult
+import org.bonitasoft.engine.session.APISession
+import org.json.JSONObject
+
+class CasePermissionRule implements PermissionRule {
+
+    @Override
+    boolean isAllowed(APISession apiSession, APICallContext apiCallContext, APIAccessor apiAccessor, Logger logger) {
+        long currentUserId = apiSession.getUserId()
+        if ("GET".equals(apiCallContext.getMethod())) {
+            return checkGetMethod(apiCallContext, apiAccessor, currentUserId, logger)
+        } else if ("POST".equals(apiCallContext.getMethod())) {
+            return checkPostMethod(apiCallContext, apiAccessor, currentUserId, logger)
+        }
+        return false
+    }
+
+    private boolean checkPostMethod(APICallContext apiCallContext, APIAccessor apiAccessor, long currentUserId, Logger logger) {
+        def body = apiCallContext.getBodyAsJSON()
+        def processDefinitionId = body.optLong("processDefinitionId")
+        if (processDefinitionId &lt;= 0) {
+            return false;
+        }
+        def processAPI = apiAccessor.getProcessAPI()
+        def identityAPI = apiAccessor.getIdentityAPI()
+        User user = identityAPI.getUser(currentUserId)
+        SearchOptionsBuilder searchOptionBuilder = new SearchOptionsBuilder(0, 10)
+        searchOptionBuilder.filter(UserSearchDescriptor.USER_NAME, user.getUserName())
+        SearchResult&lt;User&gt; listUsers = processAPI.searchUsersWhoCanStartProcessDefinition(processDefinitionId, searchOptionBuilder.done())
+        logger.debug("RuleCase : nb Result [" + listUsers.getCount() + "] ?")
+        def canStart = listUsers.getCount() == 1
+        logger.debug("RuleCase : User allowed to start? " + canStart)
+        return canStart
+    }
+
+    private boolean checkGetMethod(APICallContext apiCallContext, APIAccessor apiAccessor, long currentUserId, Logger logger) {
+        def processAPI = apiAccessor.getProcessAPI()
+        def filters = apiCallContext.getFilters()
+        if (apiCallContext.getResourceId() != null) {
+            def processInstanceId = Long.valueOf(apiCallContext.getResourceId())
+            if (apiCallContext.getResourceName().startsWith("archived")) {
+                //no way to check that the were involved in an archived case, can just show started by
+                try {
+                    return processAPI.getArchivedProcessInstance(processInstanceId).getStartedBy() == currentUserId
+                } catch(ArchivedProcessInstanceNotFoundException e) {
+                    logger.debug("archived process not found, "+e.getMessage())
+                    return false
+                }
+            } else {
+                def isInvolved = processAPI.isInvolvedInProcessInstance(currentUserId, processInstanceId)
+                logger.debug("RuleCase : allowed because get on process that user is involved in")
+                return isInvolved
+            }
+        } else {
+            def stringUserId = String.valueOf(currentUserId)
+            if (stringUserId.equals(filters.get("started_by")) || stringUserId.equals(filters.get("user_id")) || stringUserId.equals(filters.get("supervisor_id"))) {
+                logger.debug("RuleCase : allowed because searching filters contains user id")
+                return true
+            }
+        }
+        return false
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_initialization"><a class="anchor" href="#_initialization"></a>Initialization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After the application server starts, the first time that one of the configuration files is accessed, the information from all the files is cached in memory for fast access.
+If you update a file, the changes become active the next time the application server restarts.
+In your development environment, you can use the <a href="#debug">debug mode</a> to makes any changes to the configuration files
+and dynamic check scripts available immediately.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_user_login"><a class="anchor" href="#_user_login"></a>User login</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When a user logs in, after the user is <a href="user-authentication-overview.html" class="xref page">authenticated</a>, a map of <code>LoggedUserPermissions</code> is created.
+<code>LoggedUserPermissions</code> is a combination of the information from <code>compound-permissions-mapping.properties</code> and
+<code>CustomUserPermissionsMapping</code> that is relevant to the user.
+It takes into account all the profiles assigned to the user, not only the current profile, so when you change profile the map does not need to be recreated.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_runtime_behavior"><a class="anchor" href="#_runtime_behavior"></a>Runtime behavior</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>At runtime, when a user requests access to a resource, the system checks to see if a dynamic check is defined for this resource. If so, it executes the check, and the result grants or denies the user access to the resource.
+If there is no dynamic check for the resource, the system uses the static checks: it uses the information in the <code>ResourceRequiredPermissions</code> to see what permissions are
+needed to access the resource (or page), and checks the <code>LoggedUserPermissions</code> to see whether the user has the necessary permissions.
+If so, the user is authorized.
+Otherwise, access is refused.
+If access is not authorized, a message is written in the log so that the Administrator is aware that an unauthorized user has tried to gain access.
+Note that this level of logging is only available if you <a href="../setup-dev-environment/logging.html" class="xref page">set the logging level</a> to <code>FINEST</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="custom_pages"><a class="anchor" href="#custom_pages"></a>Authorizing access to a custom page</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When a new <a href="../pages-and-forms/pages.html" class="xref page">custom page</a> is added, the permissions defined in the page properties are added to the permissions configuration files and the cache.
+It is not necessary to restart the applications server to activate security for the new custom page.
+Depending on the permissions that a user of the page already has, it might be necessary to log out and log in again to get access to the new custom page.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If the page declares resources provided by a <a href="../api/rest-api-extensions.html" class="xref page">REST API extension</a>, then the REST API extension must be deployed before the page,
+otherwise the compound permissions won&#8217;t be automatically created when deploying the page, and you will need to redeploy the page after deploying the REST API extension.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_authorization_and_custom_profiles"><a class="anchor" href="#_authorization_and_custom_profiles"></a>Authorization and custom profiles</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When a new <a href="profile-creation.html" class="xref page">custom profile</a> is created, the permissions mappings are updated in the configuration files and in the cache.
+It is not necessary to restart the application server to activate security for the new custom profile.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_granting_permissions_to_a_given_resource"><a class="anchor" href="#_granting_permissions_to_a_given_resource"></a>Granting permissions to a given resource</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If you only develop custom pages and the resources they use are declared properly, no custom permissions should be created.
+However, you may need to do so if you need to manually grant permissions to a given REST API resource (so that it can be called automatically). In order to do that, you need to:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Look into the file <code>resources-permissions-mapping.properties</code> for the permissions that grant access to the resource.
+For example, in order to perform a GET on <code>bpm/task</code>, I can see that I need the permission <code>flownode_visualization</code> (syntax: <code>GET|bpm/task=[flownode_visualization]</code>)</p>
+</li>
+<li>
+<p>Edit the file <code>custom-permissions-mapping.properties</code> to give the permission <code>flownode_visualization</code> to the required profiles or users.
+For example, to add the permission to the user walter.bates (username), add the following line : <code>user|walter.bates=[flownode_visualization]</code></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="activate"><a class="anchor" href="#activate"></a>Restricting access to a BDM object or its attributes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Starting with the Bonita efficiency subscription edition, you can use a simpler mechanism to grant or deny access to BDM objects or some of their attributes to specific profiles, using the BDM Access Control feature.
+It is also possible to protect instances of the BDM objects, using REST API authorizations.
+For more details see : <a href="bdm-access-control.html" class="xref page">BDM access control</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_activating_and_deactivating_authorization"><a class="anchor" href="#_activating_and_deactivating_authorization"></a>Activating and deactivating authorization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>security-config.properties</code> contains a Boolean property that specifies whether authorization is activated. To activate authorization, set this property to <code>true</code>: <code>security.rest.api.authorizations.check.enabled true</code></p>
+</div>
+<div class="paragraph">
+<p>To activate authorization, edit <code>security-config.properties</code> and set the value of the <code>security.rest.api.authorizations.check.enabled</code> property to <code>true</code>, then restart the application server.</p>
+</div>
+<div class="paragraph">
+<p>To deactivate authorization, set the property to <code>false</code>, then restart the application server.</p>
+</div>
+<div class="paragraph">
+<p>If you activate authorization, deactivate the HTTP API or it will be used to bypass the authorization settings.
+To do this, you can:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>either add a Java system property <code>-Dhttp.api=false</code> to file <code>setEnv.[sh|bat]</code> inside tomcat bundle (in folder <code>setup/tomcat_templates/</code>)</p>
+</li>
+<li>
+<p>or set an environment variable <code>HTTP_API=false</code> before launching Bonita Tomcat bundle</p>
+</li>
+</ul>
+</div>
+<h4 id="debug" class="discrete">Running in debug mode</h4>
+<div class="paragraph">
+<p>To optimize performance in production, Bonita caches the dynamic check scripts for faster subsequent executions.</p>
+</div>
+<div class="paragraph">
+<p>If debug mode is activated, Bonita will reload the dynamic check scripts each time they are executed. It allows to rapidly validate your script at <strong>development</strong> time.</p>
+</div>
+<div class="paragraph">
+<p>To activate debug mode, edit <code>bonita-platform-sp.properties</code> and set the value of the <code>bonita.runtime.authorization.dynamic-check.debug</code> property to <code>true</code>, then restart the application server.</p>
+</div>
+<div class="paragraph">
+<p>Then, each time you change a dynamic check script, simply update it in database using <a href="../runtime/bonita-platform-setup.html#update_platform_conf" class="xref page">Setup tool</a> (<code>./setup.sh push</code>). The script will be reloaded at next execution (next time you call a URL that matches this dynamic rule).</p>
+</div>
+<div class="paragraph">
+<p>To deactivate authorization, set the above property to <code>false</code>, then restart the application server. Debug mode should be deactivated in production, so as not to impact performance.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting"></a>Troubleshooting</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To troubleshoot REST API permissions issues, you need to increase the <a href="../setup-dev-environment/logging.html" class="xref page">log level</a> to <code>DEBUG</code> (or <code>TRACE</code> for even more logs) for the packages <code>org.bonitasoft.authorization</code> and <code>com.bonitasoft.authorization</code> in order requests attempts to be displayed in the log files <code>bonita-*.log</code> (by default, they are not).</p>
+</div>
+<div class="paragraph">
+<p>In order to do that in a Tomcat bundle, you need to edit the file `&lt;BUNDLE_HOME&gt;/server/conf/log4j2-loggers.xml.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Make sure the following lines are not commented or add them if they are not present :</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">    &lt;Logger level="TRACE" name="org.bonitasoft.engine.authorization"/&gt;
+    &lt;Logger level="TRACE" name="com.bonitasoft.engine.authorization"/&gt;</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>In Bonita Studio the loggers to see denied REST resources access are already configured in order to help troubleshooting 403 errors.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_common_error_examples"><a class="anchor" href="#_common_error_examples"></a>Common error examples</h3>
+<div class="sidebarblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>Symptom:</strong> Getting a 403 response for some requests<br>
+<strong>Possible Solutions:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Check the logs and look for a message starting by <code>Unauthorized access to &#8230;&#8203;</code>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If the access was denied by a dynamic permission rule, the log message will indicate which one</p>
+</li>
+<li>
+<p>If the access was denied by static permissions, the log message will indicate which static permissions can grant access to the resource</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>If the access should be granted for the logged in user, either fix the rule or the static permissions</p>
+</li>
+<li>
+<p>If the access was denied as expected, fix the page that contain the request to update/remove the REST API request</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_permissions_and_resources"><a class="anchor" href="#_permissions_and_resources"></a>Permissions and resources</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You can find the default REST API authorizations <a href="api-permissions-overview.html" class="xref page">in this page</a>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <a class="pagination-nav prev" href="special-users.html">
+    <div class="pagination-nav__sublabel">Previous</div>
+    <div class="pagination-nav__label">Special users</div>
+  </a>
+  <a class="pagination-nav next" href="api-permissions-overview.html">
+     <div class="pagination-nav__sublabel">Next</div>
+     <div class="pagination-nav__label">API permissions overview</div>
+  </a>
+</nav>
+</article>
+<aside class="toc sidebar toc-with-message-block" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer>
+  <div class="footer-body">
+    <div class="footer-content">
+      <p>
+        Thanks to these technologies we built this great documentation site:
+      </p>
+      <p class="logos">
+        <a class="logo" href="https://antora.org" title="Site generation by Antora" target="_blank" rel="noopener"><img
+          src="../../../_/img/antora-logo.png"
+          alt="Antora logo" height="30"></a>
+        <a class="logo" href="https://asciidoctor.org" title="Text processing by Asciidoctor" target="_blank" rel="noopener"><img
+          src="../../../_/img/asciidoctor-logo.svg"
+          alt="Asciidoctor logo" height="30"></a>
+        <a class="logo" href="https://www.algolia.com/" title="Search by Algolia DocSearch" target="_blank" rel="noopener"><img
+          src="../../../_/img/algolia-logo.svg"
+          alt="Algolia logo" width="30"></a>
+        <a class="logo" href="https://netlify.com" title="Site hosting by Netlify" target="_blank" rel="noopener"><img
+          src="../../../_/img/netlify.svg"
+          alt="Netlify logo" height="30"></a>
+        <a class="logo" href="https://surge.sh" title="Web publishing preview by Surge" target="_blank" rel="noopener"><img
+          src="../../../_/img/surge-logo.svg"
+          alt="Surge logo" height="30"></a>
+      </p>
+    </div>
+    <div class="footer-content">
+      <p>
+        Bonitasoft fully supports digital operations and IT modernization with Bonita, an open-source and extensible
+        platform for automation and optimization of business processes.
+        The Bonita platform accelerates development and production with clear separation between capabilities for visual
+        programming and for coding.
+        Bonita integrates with existing information systems, orchestrates heterogeneous systems, and provides deep
+        visibility into processes across the organization.
+      </p>
+    </div>
+    <div class="social-links">
+      <ul>
+        <!-- Twitter image -->
+        <li class="social-icon">
+          <a href="https://x.com/bonitasoft" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-lrsllp r-vlxjld r-16y2uox r-8kz0gk">
+              <g>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </g>
+            </svg>
+          </a>
+        </li>
+        <!-- Facebook image -->
+        <li class="social-icon">
+          <a href="https://www.facebook.com/bonitasoftbpm" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Linkedin image -->
+        <li class="social-icon">
+          <a href="https://www.linkedin.com/company/bonitasoft/" target="_blank">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Github image -->
+        <li class="social-icon">
+          <a href="https://github.com/bonitasoft" target="_blank">
+            <svg enable-background="new 0 0 32 32" height="32px" id="Layer_1" version="1.0" viewBox="0 0 32 32"
+              width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <path clip-rule="evenodd"
+                d="M16.003,0C7.17,0,0.008,7.162,0.008,15.997  c0,7.067,4.582,13.063,10.94,15.179c0.8,0.146,1.052-0.328,1.052-0.752c0-0.38,0.008-1.442,0-2.777  c-4.449,0.967-5.371-2.107-5.371-2.107c-0.727-1.848-1.775-2.34-1.775-2.34c-1.452-0.992,0.109-0.973,0.109-0.973  c1.605,0.113,2.451,1.649,2.451,1.649c1.427,2.443,3.743,1.737,4.654,1.329c0.146-1.034,0.56-1.739,1.017-2.139  c-3.552-0.404-7.286-1.776-7.286-7.906c0-1.747,0.623-3.174,1.646-4.292C7.28,10.464,6.73,8.837,7.602,6.634  c0,0,1.343-0.43,4.398,1.641c1.276-0.355,2.645-0.532,4.005-0.538c1.359,0.006,2.727,0.183,4.005,0.538  c3.055-2.07,4.396-1.641,4.396-1.641c0.872,2.203,0.323,3.83,0.159,4.234c1.023,1.118,1.644,2.545,1.644,4.292  c0,6.146-3.74,7.498-7.304,7.893C19.479,23.548,20,24.508,20,26c0,2,0,3.902,0,4.428c0,0.428,0.258,0.901,1.07,0.746  C27.422,29.055,32,23.062,32,15.997C32,7.162,24.838,0,16.003,0z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Youtube image -->
+        <li class="social-icon">
+          <a href="https://www.youtube.com/user/BonitaSoft" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="social-links">
+      <ul class="border-right">
+        <li><a href="https://community.bonitasoft.com/">Community</a></li>
+        <li><a href="https://www.bonitasoft.com">Bonitasoft</a></li>
+        <li><a href="https://www.bonitasoft.com/events">Events</a></li>
+        <li><a href="https://www.bonitasoft.com/bonitasoft-website-legal-terms-use">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="footer-footer">
+      <p>
+        &copy; Bonitasoft, S.A. All rights reserved.
+        <span>
+          <a href="https://www.bonitasoft.com/privacy">Privacy,</a>
+          <a href="https://www.bonitasoft.com/legal-notices">Legal notices</a>
+        </span>
+      </p>
+      <a class="footer-bonita-logo" href="https://www.bonitasoft.com"></a>
+    </div>
+  </div>
+</footer>
+<script>window.uiRootPath = '../../../_'</script>
+<script src="../../../_/js/vendor/highlight.min.js"></script>
+<script src="../../../_/js/vendor/libs.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/tabs.js" data-sync-storage-key="preferred-tab"></script>
+
+
+
+<script>
+  let asciinemaPlayers = document.querySelectorAll('asciinema-player');
+  asciinemaPlayers.forEach(htmlPlayer => {
+  let options = {fit: false};
+  htmlPlayer.getAttributeNames().forEach(key => options[key] = htmlPlayer.getAttribute(key));
+  AsciinemaPlayer.create(htmlPlayer.getAttribute('src'), htmlPlayer, options);
+});
+
+</script>
+    </body>
+</html>

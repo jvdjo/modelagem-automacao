@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LDAP synchronizer | Bonita</title>    <link rel="prev" href="active-directory-or-ldap-authentication.html">
+    <link rel="next" href="single-sign-on-with-cas.html">
+    <meta name="description" content="Learn how to configure the LDAP Synchronizer. This tool updates Bonita Users and Groups database from the LDAP directory.">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/stylesheets/vendor/libs.css">
+<link rel="stylesheet" href="../../../_/stylesheets/site.css">
+<link id="highlight-style-lnk" rel="stylesheet" href="../../../_/stylesheets/vendor/highlight-light.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciinema-player.css"><link rel="icon" href="../../../_/img/favicon.svg" type="image/x-icon">  </head>
+  <body class="article">
+<script src="../../../_/js/header-site.js"></script>
+<header class="header">
+  <nav class="navbar navbar-nonProduction ">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <a class="bonita-logo" href="../../.."></a>
+      </div>
+
+      <div class="navbar-item-nonProduction">
+        <p>
+            Bonita
+        </p>
+      </div>
+    </div>
+
+    <div id="topbar-nav" class="navbar-menu">
+    </div>
+
+    <div class="navbar-end" id="search-container">
+
+      <div class="theme-switch-wrapper">
+        <button class="theme-switch-container" id="theme-switcher" aria-label="Theme switcher" aria-pressed="false" role="switch">
+          <span class="theme-selector theme-selector-system" title="Switch to dark mode"></span>
+          <span class="theme-selector theme-selector-dark" title="Switch to light mode"></span>
+          <span class="theme-selector theme-selector-light" title="Switch to system preferences"></span>
+        </button>
+      </div>
+
+      <button class="navbar-burger" data-target="topbar-nav-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav id="topbar-nav-mobile" class="navbar-menu-mobile">
+  </nav>
+</header>
+<script src="../../../_/js/vendor/asciinema-player.js"></script>
+<div class="body">
+<div class="nav-container" data-component="bonita" data-version="2022.2">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Bonita</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes.html">What&#8217;s new in Bonita 2022.2</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/what-is-bonita-index.html">What is Bonita?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/bonita-purpose.html">Bonita&#8217;s purpose</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bonita-overview/project-structure.html">Bonita Project structure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-bpm-overview.html">Bonita Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bonita-overview/bonita-studio.html">Bonita Studio</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/using-bonita-studio.html">Using Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/managing-extension-studio.html">Managing Extensions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../bonita-overview/ui-designer-overview.html">Bonita UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Bonita Runtime</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#3.6@bcd::index.adoc">Bonita Continuous Delivery</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bonita-studio-download-installation.html">Studio installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started/getting-started-index.html">Getting Started Tutorial</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/draw-bpmn-diagram.html">Draw a BPMN diagram</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-business-data-model.html">Define a Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-business-variables.html">Declare business variables</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/declare-contracts.html">Declare contracts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-web-user-interfaces.html">Create forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/define-who-can-do-what.html">Define who can do what</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/configure-email-connector.html">Configure an email connector</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/design-application-page.html">Design an application page</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/create-application.html">Create an application</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../best-practices/project-best-practices-index.html">Project best practices</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/project-documentation-generation.html">Teamwork</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../best-practices/design-methodology.html">Project phases</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-dev-environment/setup-dev-environment-index.html">Development environment setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/bonita-bpm-studio-preferences.html">Bonita Studio configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/configure-maven.html">How to configure Maven</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/workspaces-and-repositories.html">Workspaces and projects</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/shared-project.html">Set up Bonita Studio with GitHub</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/migrate-a-svn-repository-to-github.html">How to migrate an SVN repository into a Git repository</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Processes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/diagrams-index.html">Process Diagrams</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/pools-and-lanes.html">Pools and lanes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/diagram-tasks.html">Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/iteration.html">Iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/gateways.html">Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/expressions-and-scripts.html">Expressions and scripts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/groovy-in-bonita.html">Groovy usage</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/events.html">Events</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/transitions.html">Transitions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/called-processes.html">Called processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/event-subprocesses.html">Event subprocesses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/text-annotations.html">Text annotations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/operations.html">Operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/refactoring.html">Refactoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/optimize-user-tasklist.html">Case-specific task names</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/actors-index.html">Actors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actors.html">Actors of processes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filtering.html">Actor filters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/actor-filter-archetype.html">Create an actor filter</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/connectors-index.html">Connectors</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connectivity-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype.html">Connector creation concepts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-archetype-tutorial.html">Connector creation example</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/connector-migration.html">Migrate an old connector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita official connectors</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/cmis.html">CMIS</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/database-connectors-index.html">Database</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/list-of-database-connectors.html">List of database connectors</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/database-connector-configuration.html">Database connector configuration</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/graphical-query-builder.html">Graphical query builder</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html">Initialize a variable from a database without coding</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/insert-data-in-a-docx-odt-template.html">Document templating</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/google-calendar.html">Google Calendar</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/ldap.html">LDAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/messaging.html">Messaging</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/generate-pdf-from-an-office-document.html">Document converter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/rest-connector.html">REST</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/sharepointexample.html">Connecting to Sharepoint with REST</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/salesforce.html">Salesforce</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/sap-jco-3.html">SAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/script.html">Script</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/twitter.html">Twitter</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../process/uipath.html">UiPath</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Web service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-connector-overview.html">Connector web service</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../process/web-service-tutorial.html">Web service tutorial</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-configuration-index.html">Process configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/environments.html">Environments</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/configuring-a-process.html">Configure a process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../process/managing-dependencies.html">Manage process dependencies</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../process/project-deploy-in-dev-suite.html">Deployment in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../process/process-testing-index.html">Process testing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/log-files.html">Log files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../setup-dev-environment/logging.html">Logs</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Business data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-and-deploy-the-bdm.html">Business Data Model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/bo-multiple-refs-tutorial.html">Multiple references in Business Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/data-management.html">Data in the UI Designer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Process data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/specify-data-in-a-process-definition.html">Process variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/parameters.html">Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/contracts-and-contexts.html">Contracts and contexts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../data/define-a-search-index.html">Search keys</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../data/documents-index.html">Documents</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/documents.html">Document in processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../data/list-of-documents.html">List of documents</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pages-and-forms/pages-and-forms.html">Pages and forms</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/create-or-modify-a-page.html">Create or modify UI elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms.html">Forms overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/forms-development.html">Forms development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages.html">Pages overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/pages-development.html">Pages development</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/variables.html">Variables in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widgets.html">Widgets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/widget-properties.html">Widget properties</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/repeat-a-container-for-a-collection-of-data.html">Repeatable container</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/custom-widgets.html">Create a custom widget</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/fragments.html">Fragments</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pages-and-forms/assets.html">Assets</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How-tos</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/manage-control-in-forms.html">How to control and validate forms in the UI Designer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/uid-case-overview-tutorial.html">How to customize the case overview page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/datetimes-management-tutorial.html">How to manage dates and times in BDM and User Interfaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/rta-mail-template.html">How to use the rich text area widget in a mail template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../pages-and-forms/customize-display-process-monitoring.html">How to customize the display of process execution monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/custom-applications-index.html">Applications</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/application-creation.html">Application descriptor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/layout-development.html">Layout</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/bonita-layout.html">Bonita Layout</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-layouts.html">Customize layouts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/uid-vertical-tabs-container-tutorial.html">How to create a vertical tabs container for all devices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../applications/appearance.html">Appearance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/themes.html">Theme</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/customize-living-application-theme.html">Theme customization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../applications/navigation.html">Navigation between applications</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Translation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-applications.html">Multi-language applications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/multi-language-pages.html">Multi-language pages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/languages.html">Languages</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Adaptive Case Management example</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../applications/use-bonita-acm.html">Enable Adaptive Case Management with Bonita</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../software-extensibility/software-extensibility.html">Extensions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/bonita-repository-access.html">Bonita Artifact Repository Access</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/extensions-sdk.html">Extension SDKs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../software-extensibility/custom-library-development.html">Custom library development</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integration/event-handlers.html">Event handler</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../api/api-index.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">REST API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/api-glossary.html">API glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extensions.html">REST API extensions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/rest-api-extension-archetype.html">Create a REST API extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/bdm-in-rest-api.html">How to manage BDM in REST API extensions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Java API</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/engine-api-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/create-your-first-project-with-the-engine-apis-and-maven.html">Create your first project with the Java APIs and Maven</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/configure-client-of-bonita-bpm-engine.html">Configure connection to Bonita Engine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="https://javadoc.bonitasoft.com/api/7.15/index.html">Javadoc</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Examples</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-a-process.html">Managing a process</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handle-a-failed-activity.html">Handling a failed activity</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-an-organization.html">Managing an organization</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-users.html">Managing users</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/handling-documents.html">Handling documents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/create-administration-tools.html">Creating administration tools</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../api/manage-the-platform.html">Managing the platform</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/using-list-and-search-methods.html">List and search methods</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../api/queriable-logging.html">Queriable logger</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Identity Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authorization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="organization-overview.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="approaches-to-managing-organizations-and-actor-mapping.html">Approaches to managing organizations and actor mapping</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="organization-management-in-bonita-bpm-studio.html">Organization management in Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="custom-user-information-in-bonita-bpm-studio.html">Custom User Information in Bonita Studio</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="profiles-overview.html">Profiles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="profile-creation.html">Profile editor</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="special-users.html">Special users</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="rest-api-authorization.html">REST API authorization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="api-permissions-overview.html">API permissions overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="custom-authorization-rule-mapping.html">Authorization rules</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bdm-access-control.html">BDM access control</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Authentication</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="user-authentication-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="active-directory-or-ldap-authentication.html">Active Directory or LDAP authentication</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="ldap-synchronizer.html">LDAP synchronizer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">SSO</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="single-sign-on-with-cas.html">CAS</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="log-in-with-cas.html">Log in with CAS</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-saml.html">SAML</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-oidc.html">OIDC</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="single-sign-on-with-kerberos.html">Kerberos</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="enforce-password-policy.html">Enforce password policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ssl.html">SSL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tenant-admin-credentials.html">Tenant administrator credentials</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="guest-user.html">Guest user access</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../build-a-process-for-deployment.html">Deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-index.html">Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/engine-deep-dive-index.html">Bonita Engine deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/engine-architecture-overview.html">Architecture overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Works</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-execution.html">Work execution</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/work-locking.html">Work locking</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/execution-sequence-states-and-transactions.html">BPM execution details</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-flownode-is-executed.html">Flow nodes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-process-is-completed.html">Processes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-a-call-activity-is-executed.html">Call activities</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/connectors-execution.html">Connectors</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/timers-execution.html">Timers</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/how-an-event-is-executed.html">Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/how-a-bdm-is-deployed.html">BDM technical handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/fault-tolerance.html">Fault tolerance mechanisms</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/bonita-applications-deep-dive.html">Applications deep dive</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-applications-interface-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cache-configuration-and-policy.html">Cache configuration and policy</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/log-in-and-log-out.html">Log in and log out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/application-directory.html">Application Directory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/super-administrator-application-index.html">Bonita Super Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/super-administrator-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/pause-and-resume-bpm-services.html">Put Runtime in maintenance mode</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bdm-management-in-bonita-applications.html">BDM</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/organization-index.html">Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-export-an-organization.html">Install/export an organization</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-groups-list.html">Manage groups</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-roles-list.html">Manage roles</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Users</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-users-list.html">Manage users</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/custom-user-information-in-bonita-applications.html">Custom User Information</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User profiles</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/profiles-applications-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../runtime/admin-application-profiles-list.html">Profiles</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-resources-list.html">Resources</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/applications.html">Applications</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administrator-application-index.html">Bonita Administrator application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/admin-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/process-management-index.html">Process Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/process-manager-application.html">Create a process manager application</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/import-and-export-a-process.html">Import and export a process</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/cases.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/admin-application-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/user-application-index.html">Bonita User Application</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-process-list.html">Process list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-application-case-list.html">Case list</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/user-task-list.html">Task list</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/reporting-app.html">Bonita Reporting App</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-installation-index.html">Installation</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/hardware-and-software-requirements.html">Hardware and software requirements</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/tomcat-bundle.html">Bonita bundle</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/docker-index.html">Docker image</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-docker-installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/healthcheck-mechanism.html">Healthcheck mechanism</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bonita in a cluster</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/overview-of-bonita-bpm-in-a-cluster.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/install-a-bonita-bpm-cluster.html">Install a Bonita cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Specific installations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/custom-deployment.html">In a custom Tomcat</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../runtime/convert-wildfly-into-tomcat.html">Convert a WildFly bundle into a Tomcat</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/reverse-proxy-configuration.html">Behind a reverse-proxy</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-as-windows-service.html">As a service</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/embed-engine.html">Embed engine - Lab</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/bonita-on-kubernetes.html">On Kubernetes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-configuration-index.html">Configuration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/bonita-platform-setup.html">Setup tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/database-configuration.html">Database configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/first-steps-after-setup.html">First steps after setup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/licenses.html">Licenses</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/set-log-and-archive-levels.html">Recording levels</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/configurable-archive.html">Archives</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/administration-index.html">Administration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/cluster-administration.html">Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/live-update.html">Live update</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/back-up-bonita-bpm-platform.html">Runtime backups</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/runtime-optimization-index.html">Optimization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/runtime-monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/work-execution-audit.html">Work execution audit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-troubleshooting.html">Performance troubleshooting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/performance-tuning.html">Performance tuning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/use-gzip-compression.html">Tomcat gzip compression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../runtime/maintenance-operation.html">Bonita Runtime maintenance operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../runtime/purge-tool.html">Purging unnecessary archive data</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../runtime/purge-tool-changelog.html">Purge tool changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Security</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/sanitizer-security.html">Input Validation (Requests Sanitizer)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/csrf-security.html">CSRF security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security/enable-cors-in-tomcat-bundle.html">Enable CORS in Tomcat bundle</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/bonita-version-update-index.html">Bonita update and upgrade</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/product-versioning.html">Bonita versions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/update-studio.html">Update Bonita Studio</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../version-update/update-overview.html">Update Bonita Runtime</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-migration-tool.html">Bonita Migration Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-with-update-tool.html">Bonita Update Tool</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../version-update/update-tools-changelog.html">Update tools changelog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/migrate-a-form-from-6-x.html">Migrate a form from 6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/upgrade-from-community-to-a-subscription-edition.html">Upgrade from Community to Enterprise</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../version-update/mtmr-tool.html">Multi-tenant to Multi-runtime tool</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Contributing to Bonita</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/vulnerability-reporting-policy.html">Report a vulnerability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/building-community-edition-from-source.html">Build Bonita Community edition from the source</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Bonita</span>
+    <span class="version">2022.2</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Bonita</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2022.2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar toolbar-wrap">
+  <div class="toolbar" role="navigation">
+  <button class="nav-toggle"></button>  <a href="../index.html" class="home-link"></a>
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Bonita</a></li>
+    <li>Identity Management</li>
+    <li>Authentication</li>
+    <li><a href="ldap-synchronizer.html">LDAP synchronizer</a></li>
+  </ul>
+</nav>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">LDAP synchronizer</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Learn how to configure the LDAP Synchronizer. This tool updates Bonita Users and Groups database from the LDAP directory.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>For Subscription editions only.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The LDAP synchronization service keeps the Bonita organization information synchronized with an external LDAP directory, by creating, updating, or removing
+users and groups in the organization
+to match as closely as possible the user list attributes defined in LDAP. It does not modify the LDAP directory.</p>
+</div>
+<div class="paragraph">
+<p>The LDAP Synchronizer connects to both the LDAP server and Bonita Engine to read the data from the LDAP server and modify the organization in the Bonita Engine database using the API.
+Both the Engine and the LDAP server must be running when the LDAP Synchronizer tool is run.</p>
+</div>
+<div class="paragraph">
+<p>The synchronizer program runs in the background. There is no user interface: all configuration settings are specified in files and
+all output is written to a log file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ldap_objects_supported"><a class="anchor" href="#_ldap_objects_supported"></a>LDAP objects supported</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The synchronizer will synchronize LDAP objects that inherit from the "person" class as users in Bonita.
+The synchronizer application does not support user meta data and cannot synchronize passwords. A new user password is initialized with the user name.</p>
+</div>
+<div class="paragraph">
+<p>The tool supports LDAP groups of the following classes (all of the verifications are case-insensitive) :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>group</p>
+</li>
+<li>
+<p>groupOfURLs</p>
+</li>
+<li>
+<p>groupOfNames</p>
+</li>
+<li>
+<p>groupOfUniqueNames</p>
+</li>
+<li>
+<p>ds-virtual-static-group</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_does_the_ldap_synchronizer_do"><a class="anchor" href="#_what_does_the_ldap_synchronizer_do"></a>What does the LDAP synchronizer do</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Below are all the actions completed by the LDAP synchronizer tool:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Reads all Users in the source LDAP directory</p>
+</li>
+<li>
+<p>Creates all Users in the bonita engine db</p>
+</li>
+<li>
+<p>Reads all Groups in the source LDAP directory</p>
+</li>
+<li>
+<p>Creates all Groups in the Bonita Engine db</p>
+</li>
+<li>
+<p>Retrieves all Users that are belonging to the groups in the source LDAP directory</p>
+</li>
+<li>
+<p>Retrieves all Users that are belonging to the groups in the Bonita Engine db</p>
+</li>
+<li>
+<p>For all Users belonging to the groups in the Bonita Engine db and not in the groups in the source LDAP directory, do Delete membership (user, role-in-ldap-tool-config, group)</p>
+</li>
+<li>
+<p>Creates all memberships for all users and groups with a configured role (user, role-in-ldap-tool-config, group)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To run the LDAP synchronizer, execute the script <code>BonitaSubscription-x.y.z-LDAP-Synchronizer.bat</code> (for Windows) or <code>BonitaSubscription-x.y.z-LDAP-Synchronizer.sh</code> (for Linux),
+where <code>x.y.z</code> is the version of Bonita you are running.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Do not modify the Organization from Applications while the tool is running, as this will cause a synchronization error.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Some use cases require additional configuration server side (for example to use directly the engine API). They are described <a href="../api/configure-client-of-bonita-bpm-engine.html" class="xref page">here</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_using_the_ldap_synchronizer_docker_image"><a class="anchor" href="#_using_the_ldap_synchronizer_docker_image"></a>Using the LDAP synchronizer Docker image</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>How to install and use the LDAP Synchronizer docker distribution.</p>
+</div>
+<div class="paragraph">
+<p>This guide assumes you have a working docker environment.</p>
+</div>
+<div class="sect2">
+<h3 id="_configuration"><a class="anchor" href="#_configuration"></a>Configuration</h3>
+<div class="sect3">
+<h4 id="_environment_variables"><a class="anchor" href="#_environment_variables"></a>Environment Variables</h4>
+<div class="paragraph">
+<p>All general connection settings( <code>bonita.properties</code>, <code>ldap.properties</code>
+and <code>log.properties</code>) are configurable with environment properties.</p>
+</div>
+<div class="paragraph">
+<p>Specific configuration available on <code>mapper.properties</code> and <code>sync.properties</code> could configurable with a copy of files in directory link by volume <code>/opt/conf/user-config</code>.</p>
+</div>
+<div class="paragraph">
+<p>Those files could be copied directly from ldap-syncrhonizer docker image with command to directory link to volume <code>/opt/conf/user-config</code> with  :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker cp $(docker create --rm bonitasoft.jfrog.io/docker/bonita-ldap-synchronizer:*version*):/conf/default/<strong>conFileName</strong>.properties <strong>directory_link_to_volume</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>e.g</strong> : Overwrite the  <code>sync.properties</code> file
+* create directory link to the volume</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>mkdir user-config</pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>copy the file from the base image using the command :</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>docker cp $(docker create --rm bonitasoft.jfrog.io/docker/bonita-ldap-synchronizer:*version*):/conf/default/sync.properties ./user-config/</pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>edit the file</p>
+</li>
+<li>
+<p>start the docker image with the volume docker run [&#8230;&#8203;] -v $(pwd)/user-config:/opt/conf/user-config [..]</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="#ldap-configuration-files">here</a> more details about configuration files.</p>
+</div>
+<div class="paragraph">
+<p><strong>WARN:</strong> <code>bonita.properties</code>, <code>ldap.properties</code> and <code>log.properties</code>  files located on volume will overwrite all configuration specified with environment variables.</p>
+</div>
+<div class="sect4">
+<h5 id="_bonita_connection_settings"><a class="anchor" href="#_bonita_connection_settings"></a>Bonita connection settings</h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 34%;">
+<col style="width: 33%;">
+<col style="width: 33%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_URL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="http://localhost:8080" class="bare">http://localhost:8080</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Url to connect to the server</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_APP_NAME</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bonita</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Application name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_LOGIN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">install</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Username of the Bonita account used for
+synchronization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_PASSWORD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">install</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Password of the Bonita account used for
+synchronization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_TENANT_ID</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the tenant id to synchronize,
+if set, platform credentials are not used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_PLATFORM_LOGIN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">platformAdmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the username of the
+platform adminstrator. It is used to retrieve the default tenant id if <em>BONITA_TENANT_ID</em> is not provided.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BONITA_PLATFORM_PASSWORD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">platform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the password of the
+platform adminstrator. It is used to retrieve the default tenant id if <em>BONITA_TENANT_ID</em> is not provided.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_ldap_connection_settings"><a class="anchor" href="#_ldap_connection_settings"></a>Ldap connection settings</h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 34%;">
+<col style="width: 33%;">
+<col style="width: 33%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_HOST_URL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap://localhost:389/</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Host name and port of the LDAP
+server.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_AUTH_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">simple</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP authentication type (supported values:
+none, simple or strong)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_PRINCIPAL_DN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cn=Directory Manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">distinguished name (DN) of
+the user account used for browsing through the LDAP users</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_PRINCIPAL_PASSWORD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">root</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">password of the LDAP browser account</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_ENFORCE_SSL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">force the connection between ldap client and
+server to use ssl</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_DIRECTORY_USER_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">person</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">type of the user object (<code>user''
+for an Active Directory, </code>person'' for an LDAP)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_USE_PAGE_SEARCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Not supported by all LDAP servers</strong> :
+Paged search to true to activate page pagination</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LDAP_PAGE_SIZE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number page result by search query</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_logger_configuration"><a class="anchor" href="#_logger_configuration"></a>LOGGER CONFIGURATION</h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 34%;">
+<col style="width: 33%;">
+<col style="width: 33%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LOG_DATE_PREFIX</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yyyy-MM-dd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date format used for prefixing the log
+file name ( see
+<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/SimpleDateFormat.html">SimpleDateFormat</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LOG_LEVEL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">level of reporting of the logger (relevant values
+are INFO for production use, FINE for debug use)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_run"><a class="anchor" href="#_run"></a>Run</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker run -v <strong>CONF-DIR-PATH</strong>:/opt/conf/user-config bonitasoft.jfrog.io/docker/bonita-ldap-synchronizer</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>CONF-DIR-PATH</strong> could contain all properties</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>eg :</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker run  -e BONITA_URL=http://192.168.0.10:8080 -v $(pwd)/bonita-ldap-synchronizer/conf:/opt/conf/user-config  bonitasoft.jfrog.io/docker/bonita-ldap-synchronizer</code></pre>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_log"><a class="anchor" href="#_log"></a>LOG</h4>
+<div class="paragraph">
+<p>All logs are produce on console output.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_using_the_ldap_synchronizer_from_the_bonita_bundle"><a class="anchor" href="#_using_the_ldap_synchronizer_from_the_bonita_bundle"></a>Using the LDAP synchronizer from the Bonita bundle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To install the synchronizer, unzip the Tomcat bundle and configure the files located under the tools/BonitaSubscriptionLDAPSynchronizer/conf directory.
+This directory contains a sample configuration in the <code>conf/default</code> subfolder which is used to perform LDAP synchronization
+on the default tenant. This is also possible to perform the synchronization on a <a href="#non-default-tenant">non default tentant</a>
+which requires dedicated configuration.</p>
+</div>
+<div class="paragraph">
+<p>Two way to connect the Bonita Engine is possible:</p>
+</div>
+<div class="paragraph">
+<p>1/ Connection using the Environment variables:</p>
+</div>
+<div class="paragraph">
+<p>Set the HTTP connection parameters used by the LDAP Synchronizer, by editing the <code>&lt;LDAP_SYNCHRONIZER&gt;\BonitaSubscription-&lt;version&gt;-LDAP-Synchronizer.(bat or sh)</code> file.</p>
+</div>
+<div class="paragraph">
+<p>Add between <code>java</code> and <code>-classpath</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">-Dorg.bonitasoft.engine.api-type.server.url=http://localhost:8080 -Dorg.bonitasoft.engine.api-type.application.name=bonita</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The LDAP Synchronizer connects to Bonita server using the HTTP mode only.
+For more understanding about API access, see the <a href="../api/engine-api-overview.html" class="xref page">Engine API overview</a>.</p>
+</div>
+<div class="paragraph">
+<p>2/ Connection using Bonita.properties files:</p>
+</div>
+<div class="paragraph">
+<p>See bonita.properties section</p>
+</div>
+<div class="paragraph">
+<p>Customize the configuration for your system, by editing the configuration files.
+There are some additional considerations for using the LDAP synchronizer in a non-default tenant.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ldap-configuration-files"><a class="anchor" href="#ldap-configuration-files"></a>Configuration files</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are five properties files:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>bonita.properties defines the Bonita connection settings and specifies the account used for user synchronization (requires administration privileges).</p>
+</li>
+<li>
+<p>ldap.properties defines the LDAP connection settings and specifies the account used for user browsing.</p>
+</li>
+<li>
+<p>logger.properties provides the settings for the logger. Default settings should be fine for most uses.</p>
+</li>
+<li>
+<p>mapper.properties specifies the translation between Bonita and LDAP directory user attributes.</p>
+</li>
+<li>
+<p>sync.properties defines the synchronization settings.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>All configurations files can be found in the conf directory.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+to use a special character in a properties file, use the Unicode equivalent. For example, for <code>à</code> use \u00E0.
+You can use a tool such as <a href="http://docs.oracle.com/javase/8/docs/technotes/tools/unix/native2ascii.html">native2ascii</a> to convert any special characters in the configuration files to Unicode.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You also need to <a href="../api/configure-client-of-bonita-bpm-engine.html" class="xref page">configure connection on Bonita Engine</a> for the LDAP Synchronizer.</p>
+</div>
+<div class="sect2">
+<h3 id="_bonita_properties"><a class="anchor" href="#_bonita_properties"></a>bonita.properties</h3>
+<div class="paragraph">
+<p>This file defines the connection settings and specifies the account used for user synchronization (requires administration privileges).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Item</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bonita_home</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The path to the Bonita Home folder of the LDAP Synchronizer. (deprecated)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">serverUrl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Url to access the Bonita Server (<code>http://myHost:8080</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no default value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">applicationName</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Application name (bonita is the general name)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no default value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">login</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The login to provide is a userName.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">install</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Password of the Bonita account used for synchronization.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">install</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">tenantId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the tenant id to synchronize, if set, platform credentials are not used.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">technicalUser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the <a href="../runtime/first-steps-after-setup.html" class="xref page">username of the platform adminstrator</a>. It is used to retrieve the default tenant id if <em>tenantId</em> is not provided.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">platformAdmin</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">technicalPassword</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the <a href="../runtime/first-steps-after-setup.html" class="xref page">password of the platform adminstrator</a>. It is used to retrieve the default tenant id if <em>tenantId</em> is not provided.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">platform</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">basicAuthentication.active</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Starting with version 2022.1, the <a href="../release-notes.html" class="xref page">engine HTTP APIs are protected with Basic Access Authentication</a>. It is now mandatory to enable Basic Authentication in the clients connecting through HTTP (e.g. the LDAP Synchronizer tool) to the engine of a Bonita runtime of version 2022.1 and onwards.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">basicAuthentication.username</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The username to connect to the engine through HTTP, configured server-side in the file <code>&lt;BONITA&gt;/server/conf/tomcat-users.xml</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http-api</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">basicAuthentication.password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The username to connect to the engine through HTTP, configured server-side in file &lt;BONITA&gt;/server/conf/tomcat-users.xml</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">h11p-@p1 (in Bonita Tomcat bundle), no default value (in Bonita Docker image)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_ldap_properties"><a class="anchor" href="#_ldap_properties"></a>ldap.properties</h3>
+<div class="paragraph">
+<p>This file defines the LDAP connection settings and specifies the account used for user browsing.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Item</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">host_url</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP server URL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap://localhost:389</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">auth_type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP authentication type (supported values: none, simple or strong)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">simple</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">principal_dn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">distinguished name (DN) of the user account used for browsing through the LDAP users</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cn=Directory Manager</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">principal_password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">password of the LDAP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">root</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">directory_user_type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">type of the user object ("user" for an Active Directory, "person" for an LDAP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">person</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">use_paged_search</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">activate search pagination (Not supported by all LDAP servers)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">page_size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">number of results in ldap search pages (Not supported by all LDAP servers)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enforce_ssl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">force the connection between ldap client and server to use ssl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">truststore_path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">allow to configure the java truststore path,  in case of you want to use different keystore than the default</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">truststore_password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">allow to configure the java truststore password, in case of you want to use a different keystore password than the default</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">truststore_type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">type of the trust store (if different than JKS)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">disable_endpoint_authentication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">can be useful when using a self-signed certificate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_logger_properties"><a class="anchor" href="#_logger_properties"></a>logger.properties</h3>
+<div class="paragraph">
+<p>This file provides the settings for the logger. Default settings should be fine for most uses.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Item</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">log_dir_path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">directory path where the log files will be stored. The log files are named on the following template: <em>`log_file_date_prefix`</em>`_LDAP-BOS_Synchronizer.log`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">logs/</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">log_file_date_prefix</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date format used for prefixing the log file name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yyyy=MM=dd</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">log_level</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">level of reporting of the logger (relevant values are INFO for production use, FINE for debug use)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The date format in log file names follows the syntax of the Java SimpleDateFormat class.
+This is useful to control the number of log file create as the logger will append information to an existing log file if the file name already exists.
+Example: if you set the format to "?yyyy-mm", you will get one new log file per month.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_mapper_properties"><a class="anchor" href="#_mapper_properties"></a>mapper.properties</h3>
+<div class="paragraph">
+<p>This file specifies the translation between Bonita and LDAP directory user attributes such as:
+<code>bonita_property = ldap_property</code></p>
+</div>
+<div class="paragraph">
+<p>The only mandatory property is user_name, which is the key defined for matching users. All other properties are optional.</p>
+</div>
+<div class="paragraph">
+<p>An LDAP property may be used several times in the configuration file but each Bonita property should be defined only once. Unused properties should be commented out.</p>
+</div>
+<div class="paragraph">
+<p>These are the supported Bonita user properties:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">General information</th>
+<th class="tableblock halign-left valign-top">Professional information</th>
+<th class="tableblock halign-left valign-top">Personal information</th>
+<th class="tableblock halign-left valign-top">Custom User Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">user_name <br>
+first_name <br>
+last_name <br>
+title <br>
+job_title <br>
+manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pro_email <br>
+pro_phone <br>
+pro_mobile <br>
+pro_fax <br>
+pro_website <br>
+pro_room <br>
+pro_building <br>
+pro_address <br>
+pro_city <br>
+pro_zip_code <br>
+pro_state <br>
+pro_country</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">perso_email <br>
+perso_phone <br>
+perso_mobile <br>
+perso_fax <br>
+perso_website <br>
+perso_room <br>
+perso_building <br>
+perso_address <br>
+perso_city <br>
+perso_zip_code <br>
+perso_state <br>
+perso_country</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">custom_\&lt;Custom User Information&gt;</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following items are configured by default:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Item</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">user_name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">uid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">last_name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sn</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">title</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pro_email</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mail</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pro_phone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">telephoneNumber</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pro_mobile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mobile</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">perso_phone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">homePhone</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Custom User Information</strong></p>
+</div>
+<div class="paragraph">
+<p>The prefix ''custom_'' is used to map any 'Custom User Information'. For example, to map the 'Custom User Information' "skypeId" and "room"
+from LDAP property "skype" and "roomNumber", the syntax is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">custom_skypeId = skype
+custom_room = roomNumber</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sync_properties"><a class="anchor" href="#_sync_properties"></a>sync.properties</h3>
+<div class="paragraph">
+<p>This file defines the synchronization settings.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>error_level_upon_failing_to_get_related_user: optional parameter that specifies whether an error should be blocking upon getting related users (manager)<br>
+Supported values: ignore, warn or fatal<br>
+Default value: warn</p>
+</li>
+<li>
+<p>bonita_username_case: optional parameter that specifies whether the LDAP user names should be converted to a given case upon being imported in Bonita.<br>
+Supported values: mixed, uppercase or lowercase<br>
+Default value: lowercase</p>
+</li>
+<li>
+<p>ldap_watched_directories: defines the LDAP directories to watch.<br>
+Supported values: list of LDAP watched directory object identifiers separated by commas.<br>
+The syntax for watched directory object properties is detailed in the next section.</p>
+</li>
+<li>
+<p>bonita_nosync_users: specifies the list of users who should not be synchronized.<br>
+Supported values: user names separated by commas.</p>
+</li>
+<li>
+<p>bonita_user_role: specifies the role assigned to Bonita users.<br>
+Default value: user</p>
+</li>
+<li>
+<p>bonita_deactivate_users: optional parameter that specifies whether the tool should deactivate Bonita users who are not present in LDAP.
+When bonita_deactivate_users is set to true, a Bonita user who is not present in LDAP is deactivated. The user are not removed from Bonita, but they cannot start process instances or do tasks.</p>
+</li>
+<li>
+<p>bonita_reactivate_users: optional parameter that specifies whether the tool should reactivate Bonita users who are deactivated in bonita but present in LDAP.<br>
+Supported values: true or false<br>
+Default value: true</p>
+</li>
+<li>
+<p>allow_recursive_groups: optional parameter that specifies whether sub-groups should also be synchronized. The operation does not preserve the group hierarchy however, and the LDAP sub-groups will be created at root level in Bonita organization.<br>
+Supported values: true or false<br>
+Default value: true</p>
+</li>
+<li>
+<p>ldap_groups: optional parameter that specifies the LDAP groups that should be synchronized.<br>
+Supported values: list of LDAP Group object identifiers separated by commas.<br>
+The syntax for group object properties is detailed in a later section.</p>
+</li>
+<li>
+<p>bonita_user_custominfo_policy: Define the policy to synchronize the 'Custom User Information'. The
+different policy is detailed in a later section.<br>
+Default value: none</p>
+</li>
+<li>
+<p>allow_custominfo_creation: define the strategy when a Custom User Information is detected
+  in the mapper.properties configuration, and not exist in the Bonita database. If this
+  property is true, then the Custom User Information is created.<br>
+Default value: false</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_policy_to_synchronize_the_custom_user_information"><a class="anchor" href="#_policy_to_synchronize_the_custom_user_information"></a>Policy to synchronize the Custom User Information</h3>
+<div class="paragraph">
+<p>In Bonita, you can defined a set of Custom User Information attributes. Then, each user has
+a value for each attribute.
+A policy named  bonita_user_custominfo_policy gives the strategy to synchronize this
+information.
+All examples are based on</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Two Custom User Information exist in the Bonita database : <em>badgeId</em> and <em>room</em></p>
+</li>
+<li>
+<p>The mapper.properties contains</p>
+</li>
+</ol>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">custom_badgeId = ldapBadgeIdentification</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <em>room</em> is not declared in the mapper.properties.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>none</strong>:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita_user_custominfo_policy = none</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>no 'Custom User Information' is synchronized.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>partial</strong> :</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita_user_custominfo_policy = partial</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Synchronize only 'Custom User Information' declared in the mapper.properties.</p>
+</div>
+<div class="paragraph">
+<p>A 'Custom User Information' not declared in mapper.properties will not be modified. When the Ldap Object doesn&#8217;t have a property, it will not be modified.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Synchronization</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WalterBates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>ldapBadgeIdentification</em>== 'walterSid'</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(Synchronized) <em>badgeId</em>=='walterSid'</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HelenKelly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no property <em>ldapBadgeIdentification</em> defined</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(No synchronization)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>scope</strong>:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita_user_custominfo_policy = scope</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Same as partial, plus if the Ldap Object doesn&#8217;t have a property, it will be set to null
+  (all the scope is synchronized)</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Synchronization</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WalterBates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>ldapBadgeIdentification</em>== 'walterSid'</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(Synchronized) <em>badgeId</em>=='walterSid'</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HelenKelly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no property <em>ldapBadgeIdentification</em> defined</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(Set to null) <em>badgeId</em>==null</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>full</strong>:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">bonita_user_custominfo_policy = full</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Synchronize all 'Custom User Information'. If a 'Custom User Information' is not declared in mapper.properties, or the Ldap doesn&#8217;t have the property, it is set to null</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Synchronization</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WalterBates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>ldapBadgeIdentification</em>== 'walterSid'</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(Synchronized) <em>badgeId</em>=='walterSid' +<em>room</em>==null</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">null</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_ldap_watched_directory_object_properties_syntax"><a class="anchor" href="#_ldap_watched_directory_object_properties_syntax"></a>LDAP Watched directory object properties syntax</h3>
+<div class="paragraph">
+<p>A watched directory is defined by an id that is declared in the "ldap_watched_directories"
+list.
+This id provides access to the object properties with this syntax: object_id.property.</p>
+</div>
+<div class="paragraph">
+<p>Here are the available object properties:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap_search_dn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DN of the LDAP watched directory that will be used to get the list of the LDAP users.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap_search_filter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP user search filter (mandatory attribute, but can be a wide filter such as "cn=*").</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Example of a watched directory declaration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># Declare a list of LDAP watched directories
+ldap_watched_directories = dir1,dir2
+
+# Specify dir1 settings
+dir1.ldap_search_dn =   ou=People,dc=example,dc=com
+dir1.ldap_search_filter =   cn=*
+
+# Specify dir2 settings
+dir2.ldap_search_dn =   ou=OtherPeople,dc=example,dc=com
+dir2.ldap_search_filter =   cn=*</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ldap_group_object_properties_syntax"><a class="anchor" href="#_ldap_group_object_properties_syntax"></a>LDAP Group object properties syntax</h3>
+<div class="paragraph">
+<p>The tool will automatically detect the group class from LDAP. Here are the LDAP group classes supported by the LDAP
+Synchronizer:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>group</p>
+</li>
+<li>
+<p>groupOfURLs</p>
+</li>
+<li>
+<p>groupOfNames</p>
+</li>
+<li>
+<p>groupOfUniqueNames</p>
+</li>
+<li>
+<p>ds-virtual-static-group</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The tool can determine the list of users belonging to a group by looking these properties, depending on the group&#8217;s objectClass:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>member: group <code>objectclass</code></p>
+</li>
+<li>
+<p>memberURL: <code>groupOfURLs</code> objectclass</p>
+</li>
+<li>
+<p>member: <code>groupOfNames</code> objectclass</p>
+</li>
+<li>
+<p>uniqueMember: <code>groupOfUniqueNames</code> objectclass</p>
+</li>
+<li>
+<p>ds-target-group-dn: <code>ds-virtual-static-group</code> objectclass</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>There are two ways (they can be configured individually or at the same time) to synchronize groups</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>declare a list of groups</p>
+</li>
+<li>
+<p>perform a LDAP searches to find the list of groups to synchronize</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_synchronize_a_list_of_groups"><a class="anchor" href="#_synchronize_a_list_of_groups"></a>Synchronize a list of groups</h3>
+<div class="paragraph">
+<p>An LDAP group is defined by an id which is declared in the "ldap_groups" list. This id provides access to the object properties with this syntax: object_id.property.
+You can also specify groups with a search: all groups that match the search are synchronized.</p>
+</div>
+<div class="paragraph">
+<p>Groups will be synchronized based on the matching of their LDAP common name (CN) and their Bonita names.</p>
+</div>
+<div class="paragraph">
+<p>Groups can be declared individually in the configuration file with the following properties :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap_group_dn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mandatory attribute that specifies the DN of the LDAP group.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">forced_bonita_group_name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">optional attribute that renames the Bonita group instead of using the original LDAP group name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">force_add_non_existing_users</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">optional Boolean attribute (true by default) that defines whether group members (users in LDAP) that are not present in Bonita should be imported (created in Bonita). If false, these users are not created but group is created and existing users get associated with the group.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Example of group declarations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties"># List of groups to synchronize
+ldap_groups = group1, group2
+
+# Specify group1 settings
+group1.ldap_group_dn  =  cn=group1,ou=groups,dc=bonita,dc=com
+group1.forced_bonita_group_name  =  forced group1
+
+# Specify group2 settings:
+# sync the group with specified dn but not the users inside this group
+group2.ldap_group_dn  =  cn=group2,ou=groups,dc=bonita,dc=com
+group2.force_add_non_existing_users  =  false</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_synchronize_a_list_of_groups_retrieved_using_a_ldap_search"><a class="anchor" href="#_synchronize_a_list_of_groups_retrieved_using_a_ldap_search"></a>Synchronize a list of groups retrieved using a LDAP search</h3>
+<div class="paragraph">
+<p>In combination or as an alternative, groups can be declared using the result of an LDAP search that is defined in the configuration file with the following properties :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap_group_search_dn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DN of the LDAP watched directory that will be used to get the list of the LDAP groups.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ldap_group_search_filter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP group search filter (mandatory attribute, but can be a wide filter such as "cn=*").</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">force_add_non_existing_users</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">optional Boolean attribute (true by default) that defines whether group members (users in LDAP) that are not present in Bonita should be imported (created in Bonita). If false, these users are not created but group is created and existing users get associated with the group.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Example of group searches:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">#Specify search of groups
+ldap_search_filter_groups  =  search1,search2
+
+# Specify search1 settings:
+# sync all groups under ou=people,dc=bonita,dc=com with cn starting with "A_"
+search1.ldap_group_search_dn  =  ou=people,dc=bonita,dc=com
+search1.ldap_group_search_filter  =  cn=A_*
+
+# Specify search2 settings:
+# sync all groups under ou=people,dc=bonita,dc=com with cn starting with "B_"
+# but without importing new users inside these groups
+search2.ldap_group_search_dn  =  ou=people,dc=bonita,dc=com
+search2.ldap_group_search_filter  =  cn=B_*
+search2.force_add_non_existing_users  =  false</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="non-default-tenant"><a class="anchor" href="#non-default-tenant"></a>Using the LDAP synchronizer in a non-default tenant</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Installation:</strong> The LDAP Synchronizer is installed on the platform as described above.
+After installation, Check that the  <a href="profiles-overview.html" class="xref page">"User" profile</a> is defined for the tenant.
+The default tenant has a "User" profile by default, but it must be created manually when a tenant is created.
+The LDAP synchronizer will fail if this profile is not defined.</p>
+</div>
+<div class="paragraph">
+<p><strong>Configuration:</strong> To configure the LDAP Synchronizer for a tenant that is not the default tenant:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Create a new folder in <code>$BonitaSynchronizerFolder/conf</code> with the same name as the name of the tenant (not the id) that was set when the tenant was created.</p>
+</li>
+<li>
+<p>Copy the contents of the default folder from <code>$BonitaSynchronizerFolder/conf</code> to this new tenant-specific folder.</p>
+</li>
+<li>
+<p>Configure the LDAP synchronizer for the tenant by editing the configuration files in the tenant-specific folder, as described above.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Running:</strong> To run the LDAP Synchronizer on a tenant, give the name of the tenant as a parameter of the script.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ldapstls_activation"><a class="anchor" href="#_ldapstls_activation"></a>LDAPS(TLS) Activation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Required</strong> LDAP server should be configured with a valid certificate signed by Certification Authority or with the Auto signed certificate.</p>
+</div>
+<div class="paragraph">
+<p><strong>Configuration:</strong> To configure the LDAP synchronizer for using encrypted connection ( TLS ) :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Configure the LDAP synchronizer  by editing <code>ldap.properties</code> configuration file, as described above</p>
+<div class="ulist">
+<ul>
+<li>
+<p>host_url= ldaps://<code>ldapServerHostname:ldapsServerPort</code> ( most common <code>ldapsServerPort</code> is 636  )</p>
+</li>
+<li>
+<p>enforce_ssl = <code>true</code> <br>
+By default, the LDAP synchronizer uses the <code>default java trust Store</code>, but it is possible to use a custom one, by configuring the properties :</p>
+</li>
+<li>
+<p>truststore_path= <code>locationOfCustomTruststore</code></p>
+</li>
+<li>
+<p>truststore_password= <code>passwordOfCustomTruststore</code></p>
+</li>
+<li>
+<p>truststore_type= <code>customTruststoreType</code> ( default JKS)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In the following cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>when the server certificate is auto-signed (use of custom root certification) you might configure :</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the <code>public certificate</code> should be imported into the default java or custom trust Store.</p>
+</li>
+<li>
+<p>the endpoint authentication might be disabled <code>disable_endpoint_authentication=true</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1 troubleshooting-title">
+<h2 id="_troubleshooting"><a class="anchor" href="#_troubleshooting"></a>Troubleshooting</h2>
+<div class="sectionbody">
+<div class="openblock troubleshooting-section">
+<div class="content">
+<div class="paragraph symptom">
+<p>HttpResponseException: status code: 404 is generated when the LDAP Synchronizer is used</p>
+</div>
+<div class="paragraph symptom-description">
+<p>The following stacktrace appears in the log:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-log hljs" data-lang="log">Aug 12, 2021 9:01:35 AM com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository initialize
+INFO: Connecting to Bonita server using HTTP mode
+Aug 12, 2021 9:01:38 AM com.bonitasoft.ldapsynchronizer.LDAPSynchronizer run
+SEVERE: Synchronization failed
+java.lang.Exception: Failed to connect to Bonita server: HTTP: url[https://localhost:8080] application[bonita] login[install] password[install]
+	at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:177)
+	at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.&lt;init&gt;(BonitaUserRepository.java:105)
+	at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.run(LDAPSynchronizer.java:64)
+	at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.main(LDAPSynchronizer.java:237)
+Caused by: java.lang.reflect.UndeclaredThrowableException
+	at com.sun.proxy.$Proxy0.login(Unknown Source)
+	at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:157)
+	... 3 more
+Caused by: java.io.IOException: Error while executing POST request (http code: 404) &lt;POST https://localhost:8080/bonita/serverAPI/org.bonitasoft.engine.api.PlatformLoginAPI/login HTTP/1.1&gt;
+	at org.bonitasoft.engine.api.HTTPServerAPI.invokeMethod(HTTPServerAPI.java:144)
+	at org.bonitasoft.engine.api.impl.ClienInterceptor.invoke(ClientInterceptor.java:79)
+	at com.sun.proxy.$Proxy0.login(Unknown Source)
+	at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:157)
+	at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.&lt;init&gt;(BonitaUserRepository.java:105)
+	at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.run(LDAPSynchronizer.java:64)
+	at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.main(LDAPSynchronizer.java:237)
+	at 	&lt; ========== Beginning of the server stack trace ========== &gt;. ( )
+	at org.bonitasoft.engine.api.HTTPServerAPI.executeHttpPost(HTTPServerAPI.java:177)
+	at org.bonitasoft.engine.api.HTTPServerAPI.invokeMethod(HTTPServerAPI.java:139)
+	at org.bonitasoft.engine.api.impl.ClientInterceptor.invoke(ClientInterceptor.java:79)
+	... 5 more
+Caused by: org.apache.http.client.HttpResponseException: status code: 404
+	at org.apache.http.impl.client.AbstractResponseHandler.handleResponse(AbstractResponseHandler.java:70)
+	at org.apache.http.impl.client.BasicResponseHandler.handleResponse(BasicResponseHandler.java:66)
+	at org.apache.http.impl.client.BasicResponseHandler.handleResponse(BasicResponseHandler.java:52)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:223)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:165)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:140)
+	at org.bonitasoft.engine.api.HTTPServerAPI.executeHttpPost(HTTPServerAPI.java:169)
+	... 7 more</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="cause">Potential cause</span>
+The LDAP Synchronizer is using the Engine HTTP API of the product, but it&#8217;s not active in your configuration.</p>
+</div>
+<div class="paragraph">
+<p><span class="solution">Possible solution</span>
+<strong>On-premise solution</strong>: Configure the Bonita Tomcat bundle you have downloaded from the Bonitasoft Customer Service Center to activate
+the Engine HTTP API by:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>either add a Java system property <code>-Dhttp.api=true</code> to file <code>setEnv.[sh|bat]</code> inside tomcat bundle (in folder <code>setup/tomcat_templates/</code>)</p>
+</li>
+<li>
+<p>or set an environment variable <code>HTTP_API=true</code> before launching Bonita Tomcat bundle</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Docker image solution:</strong> Run the docker image with <strong>-e HTTP_API=true</strong>:<br>
+<code>docker run -e HTTP_API=true --name bonita -v ./bonita-lic/:/opt/bonita_lic/ -h localhost -d -p 8080:8080 quay.io/bonitasoft/bonita-subscription:2022.2</code></p>
+</div>
+<div class="paragraph">
+<p>See the page <a href="../runtime/bonita-docker-installation.html#_http_api" class="xref page">Deploy Bonita Runtime with Docker</a> for more information.</p>
+</div>
+</div>
+</div>
+<div class="openblock troubleshooting-section">
+<div class="content">
+<div class="paragraph symptom">
+<p>HttpResponseException: status code: 401 is generated when the LDAP Synchronizer is used</p>
+</div>
+<div class="paragraph symptom-description">
+<p>The following stacktrace appears in the log:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-log hljs" data-lang="log">Oct 06, 2022 3:51:55 PM com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository initializeConfiguration
+INFO: Connecting to Bonita server using HTTP mode
+Oct 06, 2022 3:51:55 PM com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository initializeTenantId
+INFO: Using tenant id specified in configuration: 1
+Oct 06, 2022 3:51:56 PM com.bonitasoft.ldapsynchronizer.LDAPSynchronizer run
+SEVERE: Synchronization failed
+java.lang.Exception: Failed to connect to Bonita server: HTTP: url[http://localhost:8080] application[bonita] login[BonitaTechUser] password[PRESENT]
+    at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:151)
+    at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.run(LDAPSynchronizer.java:65)
+    at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.main(LDAPSynchronizer.java:238)
+Caused by: java.lang.reflect.UndeclaredThrowableException
+    at com.sun.proxy.$Proxy3.login(Unknown Source)
+    at com.bonitasoft.engine.api.APIClient.login(APIClient.java:62)
+    at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:135)
+    ... 2 more
+Caused by: java.io.IOException: Error while executing POST request (http code: 401) &lt;POST http://localhost:8080/bonita/serverAPI/com.bonitasoft.engine.api.LoginAPI/login HTTP/1.1&gt;
+    at org.bonitasoft.engine.api.HTTPServerAPI.invokeMethod(HTTPServerAPI.java:144)
+    at org.bonitasoft.engine.api.impl.ClientInterceptor.invoke(ClientInterceptor.java:79)
+    at com.sun.proxy.$Proxy3.login(Unknown Source)
+    at com.bonitasoft.engine.api.APIClient.login(APIClient.java:62)
+    at com.bonitasoft.ldapsynchronizer.repository.BonitaUserRepository.initialize(BonitaUserRepository.java:135)
+    at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.run(LDAPSynchronizer.java:65)
+    at com.bonitasoft.ldapsynchronizer.LDAPSynchronizer.main(LDAPSynchronizer.java:238)
+    at     &lt; ========== Beginning of the server stack trace ========== &gt;. ( )
+    at org.bonitasoft.engine.api.HTTPServerAPI.executeHttpPost(HTTPServerAPI.java:177)
+    at org.bonitasoft.engine.api.HTTPServerAPI.invokeMethod(HTTPServerAPI.java:139)
+    at org.bonitasoft.engine.api.impl.ClientInterceptor.invoke(ClientInterceptor.java:79)
+    ... 5 more
+Caused by: org.apache.http.client.HttpResponseException: status code: 401
+    at org.apache.http.impl.client.AbstractResponseHandler.handleResponse(AbstractResponseHandler.java:70)
+    at org.apache.http.impl.client.BasicResponseHandler.handleResponse(BasicResponseHandler.java:66)
+    at org.apache.http.impl.client.BasicResponseHandler.handleResponse(BasicResponseHandler.java:52)
+    at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:223)
+    at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:165)
+    at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:140)
+    at org.bonitasoft.engine.api.HTTPServerAPI.executeHttpPost(HTTPServerAPI.java:169)
+    ... 7 more</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="cause">Potential cause</span>
+The LDAP Synchronizer is connecting to a Bonita engine of version 2022.1 or onwards, and:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>either the Basic Access Authentication parameters are not being passed (they are commented out in the <code>bonita.properties</code> file)</p>
+</li>
+<li>
+<p>or the credentials (<code>basicAuthentication.username</code>, <code>basicAuthentication.password</code>) being passed are not the right ones</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="solution">Possible solution</span></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Enable Basic Authentication in the <code>bonita.properties</code> file setting uncommenting and setting <code>basicAuthentication.active=true</code>.</p>
+</li>
+<li>
+<p>Uncomment the Basic Authentication credentials (<code>basicAuthentication.username</code>, <code>basicAuthentication.password</code>) in the <code>bonita.properties</code> and make sure the values match the ones in the targeted Bonita Tomcat&#8217;s file <code>&lt;BONITA&gt;/server/conf/tomcat-users.xml</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <a class="pagination-nav prev" href="active-directory-or-ldap-authentication.html">
+    <div class="pagination-nav__sublabel">Previous</div>
+    <div class="pagination-nav__label">Active Directory or LDAP authentication</div>
+  </a>
+  <a class="pagination-nav next" href="single-sign-on-with-cas.html">
+     <div class="pagination-nav__sublabel">Next</div>
+     <div class="pagination-nav__label">CAS</div>
+  </a>
+</nav>
+</article>
+<aside class="toc sidebar toc-with-message-block" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer>
+  <div class="footer-body">
+    <div class="footer-content">
+      <p>
+        Thanks to these technologies we built this great documentation site:
+      </p>
+      <p class="logos">
+        <a class="logo" href="https://antora.org" title="Site generation by Antora" target="_blank" rel="noopener"><img
+          src="../../../_/img/antora-logo.png"
+          alt="Antora logo" height="30"></a>
+        <a class="logo" href="https://asciidoctor.org" title="Text processing by Asciidoctor" target="_blank" rel="noopener"><img
+          src="../../../_/img/asciidoctor-logo.svg"
+          alt="Asciidoctor logo" height="30"></a>
+        <a class="logo" href="https://www.algolia.com/" title="Search by Algolia DocSearch" target="_blank" rel="noopener"><img
+          src="../../../_/img/algolia-logo.svg"
+          alt="Algolia logo" width="30"></a>
+        <a class="logo" href="https://netlify.com" title="Site hosting by Netlify" target="_blank" rel="noopener"><img
+          src="../../../_/img/netlify.svg"
+          alt="Netlify logo" height="30"></a>
+        <a class="logo" href="https://surge.sh" title="Web publishing preview by Surge" target="_blank" rel="noopener"><img
+          src="../../../_/img/surge-logo.svg"
+          alt="Surge logo" height="30"></a>
+      </p>
+    </div>
+    <div class="footer-content">
+      <p>
+        Bonitasoft fully supports digital operations and IT modernization with Bonita, an open-source and extensible
+        platform for automation and optimization of business processes.
+        The Bonita platform accelerates development and production with clear separation between capabilities for visual
+        programming and for coding.
+        Bonita integrates with existing information systems, orchestrates heterogeneous systems, and provides deep
+        visibility into processes across the organization.
+      </p>
+    </div>
+    <div class="social-links">
+      <ul>
+        <!-- Twitter image -->
+        <li class="social-icon">
+          <a href="https://x.com/bonitasoft" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-lrsllp r-vlxjld r-16y2uox r-8kz0gk">
+              <g>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </g>
+            </svg>
+          </a>
+        </li>
+        <!-- Facebook image -->
+        <li class="social-icon">
+          <a href="https://www.facebook.com/bonitasoftbpm" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Linkedin image -->
+        <li class="social-icon">
+          <a href="https://www.linkedin.com/company/bonitasoft/" target="_blank">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Github image -->
+        <li class="social-icon">
+          <a href="https://github.com/bonitasoft" target="_blank">
+            <svg enable-background="new 0 0 32 32" height="32px" id="Layer_1" version="1.0" viewBox="0 0 32 32"
+              width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <path clip-rule="evenodd"
+                d="M16.003,0C7.17,0,0.008,7.162,0.008,15.997  c0,7.067,4.582,13.063,10.94,15.179c0.8,0.146,1.052-0.328,1.052-0.752c0-0.38,0.008-1.442,0-2.777  c-4.449,0.967-5.371-2.107-5.371-2.107c-0.727-1.848-1.775-2.34-1.775-2.34c-1.452-0.992,0.109-0.973,0.109-0.973  c1.605,0.113,2.451,1.649,2.451,1.649c1.427,2.443,3.743,1.737,4.654,1.329c0.146-1.034,0.56-1.739,1.017-2.139  c-3.552-0.404-7.286-1.776-7.286-7.906c0-1.747,0.623-3.174,1.646-4.292C7.28,10.464,6.73,8.837,7.602,6.634  c0,0,1.343-0.43,4.398,1.641c1.276-0.355,2.645-0.532,4.005-0.538c1.359,0.006,2.727,0.183,4.005,0.538  c3.055-2.07,4.396-1.641,4.396-1.641c0.872,2.203,0.323,3.83,0.159,4.234c1.023,1.118,1.644,2.545,1.644,4.292  c0,6.146-3.74,7.498-7.304,7.893C19.479,23.548,20,24.508,20,26c0,2,0,3.902,0,4.428c0,0.428,0.258,0.901,1.07,0.746  C27.422,29.055,32,23.062,32,15.997C32,7.162,24.838,0,16.003,0z" />
+            </svg>
+          </a>
+        </li>
+        <!-- Youtube image -->
+        <li class="social-icon">
+          <a href="https://www.youtube.com/user/BonitaSoft" target="_blank">
+            <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="social-links">
+      <ul class="border-right">
+        <li><a href="https://community.bonitasoft.com/">Community</a></li>
+        <li><a href="https://www.bonitasoft.com">Bonitasoft</a></li>
+        <li><a href="https://www.bonitasoft.com/events">Events</a></li>
+        <li><a href="https://www.bonitasoft.com/bonitasoft-website-legal-terms-use">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="footer-footer">
+      <p>
+        &copy; Bonitasoft, S.A. All rights reserved.
+        <span>
+          <a href="https://www.bonitasoft.com/privacy">Privacy,</a>
+          <a href="https://www.bonitasoft.com/legal-notices">Legal notices</a>
+        </span>
+      </p>
+      <a class="footer-bonita-logo" href="https://www.bonitasoft.com"></a>
+    </div>
+  </div>
+</footer>
+<script>window.uiRootPath = '../../../_'</script>
+<script src="../../../_/js/vendor/highlight.min.js"></script>
+<script src="../../../_/js/vendor/libs.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/tabs.js" data-sync-storage-key="preferred-tab"></script>
+
+
+
+<script>
+  let asciinemaPlayers = document.querySelectorAll('asciinema-player');
+  asciinemaPlayers.forEach(htmlPlayer => {
+  let options = {fit: false};
+  htmlPlayer.getAttributeNames().forEach(key => options[key] = htmlPlayer.getAttribute(key));
+  AsciinemaPlayer.create(htmlPlayer.getAttribute('src'), htmlPlayer, options);
+});
+
+</script>
+    </body>
+</html>

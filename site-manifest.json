@@ -1,0 +1,4595 @@
+{
+  "$id": "https://schemas.antora.org/site-manifest/1-0-0/draft-01",
+  "generated": "2026-05-07T08:20:59.248Z",
+  "components": {
+    "bonita": {
+      "title": "Bonita",
+      "latest": "2022.2",
+      "versions": {
+        "2022.2": {
+          "url": "/bonita/latest/index.html",
+          "pages": [
+            {
+              "path": "index.adoc",
+              "url": "/bonita/latest/index.html",
+              "title": "Bonita Documentation"
+            },
+            {
+              "path": "about.adoc",
+              "url": "/bonita/latest/about.html",
+              "title": "About Bonita Applications"
+            },
+            {
+              "path": "active-directory-or-ldap-authentication.adoc",
+              "url": "/bonita/latest/active-directory-or-ldap-authentication.html",
+              "title": "LDAP authentication configuration",
+              "alias": {
+                "ref": "identity:active-directory-or-ldap-authentication.adoc",
+                "url": "/bonita/latest/identity/active-directory-or-ldap-authentication.html"
+              }
+            },
+            {
+              "path": "actor-filter-archetype.adoc",
+              "url": "/bonita/latest/actor-filter-archetype.html",
+              "title": "Bonita actor filter archetype",
+              "alias": {
+                "ref": "process:actor-filter-archetype.adoc",
+                "url": "/bonita/latest/process/actor-filter-archetype.html"
+              }
+            },
+            {
+              "path": "actor-filtering.adoc",
+              "url": "/bonita/latest/actor-filtering.html",
+              "title": "Actor filters",
+              "alias": {
+                "ref": "process:actor-filtering.adoc",
+                "url": "/bonita/latest/process/actor-filtering.html"
+              }
+            },
+            {
+              "path": "actors-index.adoc",
+              "url": "/bonita/latest/actors-index.html",
+              "title": "Actors",
+              "alias": {
+                "ref": "process:actors-index.adoc",
+                "url": "/bonita/latest/process/actors-index.html"
+              }
+            },
+            {
+              "path": "actors.adoc",
+              "url": "/bonita/latest/actors.html",
+              "title": "Actors of processes",
+              "alias": {
+                "ref": "process:actors.adoc",
+                "url": "/bonita/latest/process/actors.html"
+              }
+            },
+            {
+              "path": "admin-application-groups-list.adoc",
+              "url": "/bonita/latest/admin-application-groups-list.html",
+              "title": "Group list in Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-groups-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-groups-list.html"
+              }
+            },
+            {
+              "path": "admin-application-overview.adoc",
+              "url": "/bonita/latest/admin-application-overview.html",
+              "title": "Bonita Administrator Application overview",
+              "alias": {
+                "ref": "runtime:admin-application-overview.adoc",
+                "url": "/bonita/latest/runtime/admin-application-overview.html"
+              }
+            },
+            {
+              "path": "admin-application-process-list.adoc",
+              "url": "/bonita/latest/admin-application-process-list.html",
+              "title": "Process list in Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-process-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-process-list.html"
+              }
+            },
+            {
+              "path": "admin-application-profiles-list.adoc",
+              "url": "/bonita/latest/admin-application-profiles-list.html",
+              "title": "Profiles management in Bonita Administration Application",
+              "alias": {
+                "ref": "runtime:admin-application-profiles-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-profiles-list.html"
+              }
+            },
+            {
+              "path": "admin-application-resources-list.adoc",
+              "url": "/bonita/latest/admin-application-resources-list.html",
+              "title": "Resources list in the Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-resources-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-resources-list.html"
+              }
+            },
+            {
+              "path": "admin-application-roles-list.adoc",
+              "url": "/bonita/latest/admin-application-roles-list.html",
+              "title": "Role list in the Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-roles-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-roles-list.html"
+              }
+            },
+            {
+              "path": "admin-application-task-list.adoc",
+              "url": "/bonita/latest/admin-application-task-list.html",
+              "title": "Task list in Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-task-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-task-list.html"
+              }
+            },
+            {
+              "path": "admin-application-users-list.adoc",
+              "url": "/bonita/latest/admin-application-users-list.html",
+              "title": "User list in Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:admin-application-users-list.adoc",
+                "url": "/bonita/latest/runtime/admin-application-users-list.html"
+              }
+            },
+            {
+              "path": "administrator-application-index.adoc",
+              "url": "/bonita/latest/administrator-application-index.html",
+              "title": "Bonita Administrator Application",
+              "alias": {
+                "ref": "runtime:administrator-application-index.adoc",
+                "url": "/bonita/latest/runtime/administrator-application-index.html"
+              }
+            },
+            {
+              "path": "analytics.adoc",
+              "url": "/bonita/latest/analytics.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "api-extensions.adoc",
+              "url": "/bonita/latest/api-extensions.html",
+              "title": "REST API Extensions"
+            },
+            {
+              "path": "api-glossary.adoc",
+              "url": "/bonita/latest/api-glossary.html",
+              "title": "Bonita REST API glossary",
+              "alias": {
+                "ref": "api:api-glossary.adoc",
+                "url": "/bonita/latest/api/api-glossary.html"
+              }
+            },
+            {
+              "path": "api-index.adoc",
+              "url": "/bonita/latest/api-index.html",
+              "title": "Bonita API",
+              "alias": {
+                "ref": "api:api-index.adoc",
+                "url": "/bonita/latest/api/api-index.html"
+              }
+            },
+            {
+              "path": "appearance.adoc",
+              "url": "/bonita/latest/appearance.html",
+              "title": "Appearance of page and forms",
+              "alias": {
+                "ref": "applications:appearance.adoc",
+                "url": "/bonita/latest/applications/appearance.html"
+              }
+            },
+            {
+              "path": "application-creation.adoc",
+              "url": "/bonita/latest/application-creation.html",
+              "title": "Application descriptor",
+              "alias": {
+                "ref": "applications:application-creation.adoc",
+                "url": "/bonita/latest/applications/application-creation.html"
+              }
+            },
+            {
+              "path": "application-directory.adoc",
+              "url": "/bonita/latest/application-directory.html",
+              "title": "Bonita Application Directory",
+              "alias": {
+                "ref": "runtime:application-directory.adoc",
+                "url": "/bonita/latest/runtime/application-directory.html"
+              }
+            },
+            {
+              "path": "applicationCreation.adoc",
+              "url": "/bonita/latest/applicationCreation.html",
+              "title": "Application descriptor",
+              "alias": {
+                "ref": "applications:application-creation.adoc",
+                "url": "/bonita/latest/applications/application-creation.html"
+              }
+            },
+            {
+              "path": "applications.adoc",
+              "url": "/bonita/latest/applications.html",
+              "title": "Applications",
+              "alias": {
+                "ref": "runtime:applications.adoc",
+                "url": "/bonita/latest/runtime/applications.html"
+              }
+            },
+            {
+              "path": "approaches-to-managing-organizations-and-actor-mapping.adoc",
+              "url": "/bonita/latest/approaches-to-managing-organizations-and-actor-mapping.html",
+              "title": "Manage organization, actors and users within Bonita",
+              "alias": {
+                "ref": "identity:approaches-to-managing-organizations-and-actor-mapping.adoc",
+                "url": "/bonita/latest/identity/approaches-to-managing-organizations-and-actor-mapping.html"
+              }
+            },
+            {
+              "path": "assets.adoc",
+              "url": "/bonita/latest/assets.html",
+              "title": "Assets",
+              "alias": {
+                "ref": "pages-and-forms:assets.adoc",
+                "url": "/bonita/latest/pages-and-forms/assets.html"
+              }
+            },
+            {
+              "path": "back-up-bonita-bpm-platform.adoc",
+              "url": "/bonita/latest/back-up-bonita-bpm-platform.html",
+              "title": "Bonita Runtime backups",
+              "alias": {
+                "ref": "runtime:back-up-bonita-bpm-platform.adoc",
+                "url": "/bonita/latest/runtime/back-up-bonita-bpm-platform.html"
+              }
+            },
+            {
+              "path": "bdm-access-control.adoc",
+              "url": "/bonita/latest/bdm-access-control.html",
+              "title": "BDM access control",
+              "alias": {
+                "ref": "identity:bdm-access-control.adoc",
+                "url": "/bonita/latest/identity/bdm-access-control.html"
+              }
+            },
+            {
+              "path": "bdm-in-rest-api.adoc",
+              "url": "/bonita/latest/bdm-in-rest-api.html",
+              "title": "How to manage BDM in REST API extensions",
+              "alias": {
+                "ref": "api:bdm-in-rest-api.adoc",
+                "url": "/bonita/latest/api/bdm-in-rest-api.html"
+              }
+            },
+            {
+              "path": "bdm-management-in-bonita-applications.adoc",
+              "url": "/bonita/latest/bdm-management-in-bonita-applications.html",
+              "title": "Business Data Management",
+              "alias": {
+                "ref": "runtime:bdm-management-in-bonita-applications.adoc",
+                "url": "/bonita/latest/runtime/bdm-management-in-bonita-applications.html"
+              }
+            },
+            {
+              "path": "bdm-management-in-bonita-bpm-portal.adoc",
+              "url": "/bonita/latest/bdm-management-in-bonita-bpm-portal.html",
+              "title": "Business Data Management",
+              "alias": {
+                "ref": "runtime:bdm-management-in-bonita-applications.adoc",
+                "url": "/bonita/latest/runtime/bdm-management-in-bonita-applications.html"
+              }
+            },
+            {
+              "path": "bo-multiple-refs-tutorial.adoc",
+              "url": "/bonita/latest/bo-multiple-refs-tutorial.html",
+              "title": "How to manage multiple references in Business Objects",
+              "alias": {
+                "ref": "data:bo-multiple-refs-tutorial.adoc",
+                "url": "/bonita/latest/data/bo-multiple-refs-tutorial.html"
+              }
+            },
+            {
+              "path": "bonita-applications-deep-dive.adoc",
+              "url": "/bonita/latest/bonita-applications-deep-dive.html",
+              "title": "Applications deep dive",
+              "alias": {
+                "ref": "runtime:bonita-applications-deep-dive.adoc",
+                "url": "/bonita/latest/runtime/bonita-applications-deep-dive.html"
+              }
+            },
+            {
+              "path": "bonita-applications-interface-overview.adoc",
+              "url": "/bonita/latest/bonita-applications-interface-overview.html",
+              "title": "Bonita Applications overview",
+              "alias": {
+                "ref": "runtime:bonita-applications-interface-overview.adoc",
+                "url": "/bonita/latest/runtime/bonita-applications-interface-overview.html"
+              }
+            },
+            {
+              "path": "bonita-as-windows-service.adoc",
+              "url": "/bonita/latest/bonita-as-windows-service.html",
+              "title": "How to install Bonita as a service on Windows",
+              "alias": {
+                "ref": "runtime:bonita-as-windows-service.adoc",
+                "url": "/bonita/latest/runtime/bonita-as-windows-service.html"
+              }
+            },
+            {
+              "path": "bonita-bpm-applications-urls.adoc",
+              "url": "/bonita/latest/bonita-bpm-applications-urls.html",
+              "title": "Bonita Applications URLs"
+            },
+            {
+              "path": "bonita-bpm-overview.adoc",
+              "url": "/bonita/latest/bonita-bpm-overview.html",
+              "title": "Bonita components",
+              "alias": {
+                "ref": "bonita-overview:bonita-bpm-overview.adoc",
+                "url": "/bonita/latest/bonita-overview/bonita-bpm-overview.html"
+              }
+            },
+            {
+              "path": "bonita-bpm-platform-setup.adoc",
+              "url": "/bonita/latest/bonita-bpm-platform-setup.html",
+              "title": "Bonita Runtime Setup Tool",
+              "alias": {
+                "ref": "runtime:bonita-platform-setup.adoc",
+                "url": "/bonita/latest/runtime/bonita-platform-setup.html"
+              }
+            },
+            {
+              "path": "bonita-bpm-portal-interface-overview.adoc",
+              "url": "/bonita/latest/bonita-bpm-portal-interface-overview.html",
+              "title": "Bonita Applications overview",
+              "alias": {
+                "ref": "runtime:bonita-applications-interface-overview.adoc",
+                "url": "/bonita/latest/runtime/bonita-applications-interface-overview.html"
+              }
+            },
+            {
+              "path": "bonita-bpm-studio-installation.adoc",
+              "url": "/bonita/latest/bonita-bpm-studio-installation.html",
+              "title": "Bonita Studio installation",
+              "alias": {
+                "ref": "bonita-studio-download-installation.adoc",
+                "url": "/bonita/latest/bonita-studio-download-installation.html"
+              }
+            },
+            {
+              "path": "bonita-bpm-studio-preferences.adoc",
+              "url": "/bonita/latest/bonita-bpm-studio-preferences.html",
+              "title": "Bonita Studio preferences and configuration",
+              "alias": {
+                "ref": "setup-dev-environment:bonita-bpm-studio-preferences.adoc",
+                "url": "/bonita/latest/setup-dev-environment/bonita-bpm-studio-preferences.html"
+              }
+            },
+            {
+              "path": "bonita-data-repository-dependencies.adoc",
+              "url": "/bonita/latest/bonita-data-repository-dependencies.html",
+              "title": "Dependencies for bonita-data-repository 7.15.6"
+            },
+            {
+              "path": "bonita-docker-installation.adoc",
+              "url": "/bonita/latest/bonita-docker-installation.html",
+              "title": "Deploy Bonita Runtime with Docker",
+              "alias": {
+                "ref": "runtime:bonita-docker-installation.adoc",
+                "url": "/bonita/latest/runtime/bonita-docker-installation.html"
+              }
+            },
+            {
+              "path": "bonita-engine-dependencies.adoc",
+              "url": "/bonita/latest/bonita-engine-dependencies.html",
+              "title": "Bonita engine dependencies (7.15.10)"
+            },
+            {
+              "path": "bonita-layout.adoc",
+              "url": "/bonita/latest/bonita-layout.html",
+              "title": "Bonita Layout",
+              "alias": {
+                "ref": "applications:bonita-layout.adoc",
+                "url": "/bonita/latest/applications/bonita-layout.html"
+              }
+            },
+            {
+              "path": "bonita-platform-setup.adoc",
+              "url": "/bonita/latest/bonita-platform-setup.html",
+              "title": "Bonita Runtime Setup Tool",
+              "alias": {
+                "ref": "runtime:bonita-platform-setup.adoc",
+                "url": "/bonita/latest/runtime/bonita-platform-setup.html"
+              }
+            },
+            {
+              "path": "bonita-purpose.adoc",
+              "url": "/bonita/latest/bonita-purpose.html",
+              "title": "Bonita&#8217;s purpose",
+              "alias": {
+                "ref": "bonita-overview:bonita-purpose.adoc",
+                "url": "/bonita/latest/bonita-overview/bonita-purpose.html"
+              }
+            },
+            {
+              "path": "bonita-repository-access.adoc",
+              "url": "/bonita/latest/bonita-repository-access.html",
+              "title": "Access to Bonita Artifact Repository (Subscription editions only)",
+              "alias": {
+                "ref": "software-extensibility:bonita-repository-access.adoc",
+                "url": "/bonita/latest/software-extensibility/bonita-repository-access.html"
+              }
+            },
+            {
+              "path": "bonita-studio-download-installation.adoc",
+              "url": "/bonita/latest/bonita-studio-download-installation.html",
+              "title": "Bonita Studio installation"
+            },
+            {
+              "path": "bonita-studio.adoc",
+              "url": "/bonita/latest/bonita-studio.html",
+              "title": "Bonita Studio",
+              "alias": {
+                "ref": "bonita-overview:bonita-studio.adoc",
+                "url": "/bonita/latest/bonita-overview/bonita-studio.html"
+              }
+            },
+            {
+              "path": "bonita-ui-designer-dependencies.adoc",
+              "url": "/bonita/latest/bonita-ui-designer-dependencies.html",
+              "title": "Bonita-ui-designer 1.15.19 dependencies for Bonita 2022.2"
+            },
+            {
+              "path": "bonita-version-update-index.adoc",
+              "url": "/bonita/latest/bonita-version-update-index.html",
+              "title": "Bonita update and upgrade",
+              "alias": {
+                "ref": "version-update:bonita-version-update-index.adoc",
+                "url": "/bonita/latest/version-update/bonita-version-update-index.html"
+              }
+            },
+            {
+              "path": "bonita-web-dependencies.adoc",
+              "url": "/bonita/latest/bonita-web-dependencies.html",
+              "title": "Bonita web dependencies"
+            },
+            {
+              "path": "BonitaBPM_platform_setup.adoc",
+              "url": "/bonita/latest/BonitaBPM_platform_setup.html",
+              "title": "Bonita Runtime Setup Tool",
+              "alias": {
+                "ref": "runtime:bonita-platform-setup.adoc",
+                "url": "/bonita/latest/runtime/bonita-platform-setup.html"
+              }
+            },
+            {
+              "path": "build-a-process-for-deployment.adoc",
+              "url": "/bonita/latest/build-a-process-for-deployment.html",
+              "title": "Build a process for deployment"
+            },
+            {
+              "path": "build-and-deploy-index.adoc",
+              "url": "/bonita/latest/build-and-deploy-index.html",
+              "title": "Build and deploy"
+            },
+            {
+              "path": "building-community-edition-from-source.adoc",
+              "url": "/bonita/latest/building-community-edition-from-source.html",
+              "title": "Build Bonita Community edition from the source",
+              "alias": {
+                "ref": "contributing:building-community-edition-from-source.adoc",
+                "url": "/bonita/latest/contributing/building-community-edition-from-source.html"
+              }
+            },
+            {
+              "path": "cache-configuration-and-policy.adoc",
+              "url": "/bonita/latest/cache-configuration-and-policy.html",
+              "title": "Cache configuration and policy",
+              "alias": {
+                "ref": "runtime:cache-configuration-and-policy.adoc",
+                "url": "/bonita/latest/runtime/cache-configuration-and-policy.html"
+              }
+            },
+            {
+              "path": "called-processes.adoc",
+              "url": "/bonita/latest/called-processes.html",
+              "title": "Called processes",
+              "alias": {
+                "ref": "process:called-processes.adoc",
+                "url": "/bonita/latest/process/called-processes.html"
+              }
+            },
+            {
+              "path": "cases.adoc",
+              "url": "/bonita/latest/cases.html",
+              "title": "Administrator Case list",
+              "alias": {
+                "ref": "runtime:cases.adoc",
+                "url": "/bonita/latest/runtime/cases.html"
+              }
+            },
+            {
+              "path": "cluster-administration.adoc",
+              "url": "/bonita/latest/cluster-administration.html",
+              "title": "Cluster administration",
+              "alias": {
+                "ref": "runtime:cluster-administration.adoc",
+                "url": "/bonita/latest/runtime/cluster-administration.html"
+              }
+            },
+            {
+              "path": "cmis.adoc",
+              "url": "/bonita/latest/cmis.html",
+              "title": "CMIS connectors",
+              "alias": {
+                "ref": "process:cmis.adoc",
+                "url": "/bonita/latest/process/cmis.html"
+              }
+            },
+            {
+              "path": "comparison-of-7-x-and-6-x.adoc",
+              "url": "/bonita/latest/comparison-of-7-x-and-6-x.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "configurable-archive.adoc",
+              "url": "/bonita/latest/configurable-archive.html",
+              "title": "Configure the archiving of BPM elements",
+              "alias": {
+                "ref": "runtime:configurable-archive.adoc",
+                "url": "/bonita/latest/runtime/configurable-archive.html"
+              }
+            },
+            {
+              "path": "configure-client-of-bonita-bpm-engine.adoc",
+              "url": "/bonita/latest/configure-client-of-bonita-bpm-engine.html",
+              "title": "Configure connection to Bonita Engine",
+              "alias": {
+                "ref": "api:configure-client-of-bonita-bpm-engine.adoc",
+                "url": "/bonita/latest/api/configure-client-of-bonita-bpm-engine.html"
+              }
+            },
+            {
+              "path": "configure-email-connector.adoc",
+              "url": "/bonita/latest/configure-email-connector.html",
+              "title": "Configure an email connector",
+              "alias": {
+                "ref": "getting-started:configure-email-connector.adoc",
+                "url": "/bonita/latest/getting-started/configure-email-connector.html"
+              }
+            },
+            {
+              "path": "configure-maven.adoc",
+              "url": "/bonita/latest/configure-maven.html",
+              "title": "Configure Maven from Bonita Studio",
+              "alias": {
+                "ref": "setup-dev-environment:configure-maven.adoc",
+                "url": "/bonita/latest/setup-dev-environment/configure-maven.html"
+              }
+            },
+            {
+              "path": "configuring-a-process.adoc",
+              "url": "/bonita/latest/configuring-a-process.html",
+              "title": "Configure a process",
+              "alias": {
+                "ref": "process:configuring-a-process.adoc",
+                "url": "/bonita/latest/process/configuring-a-process.html"
+              }
+            },
+            {
+              "path": "connectivity-overview.adoc",
+              "url": "/bonita/latest/connectivity-overview.html",
+              "title": "Connecting to external systems from processes",
+              "alias": {
+                "ref": "process:connectivity-overview.adoc",
+                "url": "/bonita/latest/process/connectivity-overview.html"
+              }
+            },
+            {
+              "path": "connector-archetype-tutorial.adoc",
+              "url": "/bonita/latest/connector-archetype-tutorial.html",
+              "title": "Example: Create a connector, publish it on GitHub packages and install it as an extension",
+              "alias": {
+                "ref": "process:connector-archetype-tutorial.adoc",
+                "url": "/bonita/latest/process/connector-archetype-tutorial.html"
+              }
+            },
+            {
+              "path": "connector-archetype.adoc",
+              "url": "/bonita/latest/connector-archetype.html",
+              "title": "Create a connector using the connector maven archetype",
+              "alias": {
+                "ref": "process:connector-archetype.adoc",
+                "url": "/bonita/latest/process/connector-archetype.html"
+              }
+            },
+            {
+              "path": "connector-development-toolkit.adoc",
+              "url": "/bonita/latest/connector-development-toolkit.html",
+              "title": "Connector&#8217;s development toolkit"
+            },
+            {
+              "path": "connector-migration.adoc",
+              "url": "/bonita/latest/connector-migration.html",
+              "title": "Migrate a connector created with Bonita Studio to a dedicated project",
+              "alias": {
+                "ref": "process:connector-migration.adoc",
+                "url": "/bonita/latest/process/connector-migration.html"
+              }
+            },
+            {
+              "path": "connectors-execution.adoc",
+              "url": "/bonita/latest/connectors-execution.html",
+              "title": "Connectors execution",
+              "alias": {
+                "ref": "runtime:connectors-execution.adoc",
+                "url": "/bonita/latest/runtime/connectors-execution.html"
+              }
+            },
+            {
+              "path": "connectors-index.adoc",
+              "url": "/bonita/latest/connectors-index.html",
+              "title": "Connectors",
+              "alias": {
+                "ref": "process:connectors-index.adoc",
+                "url": "/bonita/latest/process/connectors-index.html"
+              }
+            },
+            {
+              "path": "connectors-overview.adoc",
+              "url": "/bonita/latest/connectors-overview.html",
+              "title": "Connecting to external systems from processes",
+              "alias": {
+                "ref": "process:connectivity-overview.adoc",
+                "url": "/bonita/latest/process/connectivity-overview.html"
+              }
+            },
+            {
+              "path": "contracts-and-contexts.adoc",
+              "url": "/bonita/latest/contracts-and-contexts.html",
+              "title": "Contracts and contexts",
+              "alias": {
+                "ref": "data:contracts-and-contexts.adoc",
+                "url": "/bonita/latest/data/contracts-and-contexts.html"
+              }
+            },
+            {
+              "path": "convert-wildfly-into-tomcat.adoc",
+              "url": "/bonita/latest/convert-wildfly-into-tomcat.html",
+              "title": "Convert a Bonita WildFly installation into a Bonita Tomcat installation",
+              "alias": {
+                "ref": "runtime:convert-wildfly-into-tomcat.adoc",
+                "url": "/bonita/latest/runtime/convert-wildfly-into-tomcat.html"
+              }
+            },
+            {
+              "path": "create-a-report.adoc",
+              "url": "/bonita/latest/create-a-report.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "create-administration-tools.adoc",
+              "url": "/bonita/latest/create-administration-tools.html",
+              "title": "Create administration tools",
+              "alias": {
+                "ref": "api:create-administration-tools.adoc",
+                "url": "/bonita/latest/api/create-administration-tools.html"
+              }
+            },
+            {
+              "path": "create-application.adoc",
+              "url": "/bonita/latest/create-application.html",
+              "title": "Create an application",
+              "alias": {
+                "ref": "getting-started:create-application.adoc",
+                "url": "/bonita/latest/getting-started/create-application.html"
+              }
+            },
+            {
+              "path": "create-or-modify-a-page.adoc",
+              "url": "/bonita/latest/create-or-modify-a-page.html",
+              "title": "Create or modify UI elements",
+              "alias": {
+                "ref": "pages-and-forms:create-or-modify-a-page.adoc",
+                "url": "/bonita/latest/pages-and-forms/create-or-modify-a-page.html"
+              }
+            },
+            {
+              "path": "create-web-user-interfaces.adoc",
+              "url": "/bonita/latest/create-web-user-interfaces.html",
+              "title": "Create web user interfaces (forms)",
+              "alias": {
+                "ref": "getting-started:create-web-user-interfaces.adoc",
+                "url": "/bonita/latest/getting-started/create-web-user-interfaces.html"
+              }
+            },
+            {
+              "path": "create-your-first-project-with-the-engine-apis-and-maven.adoc",
+              "url": "/bonita/latest/create-your-first-project-with-the-engine-apis-and-maven.html",
+              "title": "Create your first application with Bonita Java APIs",
+              "alias": {
+                "ref": "api:create-your-first-project-with-the-engine-apis-and-maven.adoc",
+                "url": "/bonita/latest/api/create-your-first-project-with-the-engine-apis-and-maven.html"
+              }
+            },
+            {
+              "path": "creating-a-new-look-feel.adoc",
+              "url": "/bonita/latest/creating-a-new-look-feel.html",
+              "title": "Create a new Look &amp; Feel"
+            },
+            {
+              "path": "csrf-security.adoc",
+              "url": "/bonita/latest/csrf-security.html",
+              "title": "CSRF security",
+              "alias": {
+                "ref": "security:csrf-security.adoc",
+                "url": "/bonita/latest/security/csrf-security.html"
+              }
+            },
+            {
+              "path": "custom-applications-index.adoc",
+              "url": "/bonita/latest/custom-applications-index.html",
+              "title": "Applications",
+              "alias": {
+                "ref": "applications:custom-applications-index.adoc",
+                "url": "/bonita/latest/applications/custom-applications-index.html"
+              }
+            },
+            {
+              "path": "custom-authorization-rule-mapping.adoc",
+              "url": "/bonita/latest/custom-authorization-rule-mapping.html",
+              "title": "How to map authorization rules",
+              "alias": {
+                "ref": "identity:custom-authorization-rule-mapping.adoc",
+                "url": "/bonita/latest/identity/custom-authorization-rule-mapping.html"
+              }
+            },
+            {
+              "path": "custom-deployment.adoc",
+              "url": "/bonita/latest/custom-deployment.html",
+              "title": "Custom Tomcat installation",
+              "alias": {
+                "ref": "runtime:custom-deployment.adoc",
+                "url": "/bonita/latest/runtime/custom-deployment.html"
+              }
+            },
+            {
+              "path": "custom-library-development.adoc",
+              "url": "/bonita/latest/custom-library-development.html",
+              "title": "Develop a custom library",
+              "alias": {
+                "ref": "software-extensibility:custom-library-development.adoc",
+                "url": "/bonita/latest/software-extensibility/custom-library-development.html"
+              }
+            },
+            {
+              "path": "custom-user-information-in-bonita-applications.adoc",
+              "url": "/bonita/latest/custom-user-information-in-bonita-applications.html",
+              "title": "Custom User Information Management",
+              "alias": {
+                "ref": "runtime:custom-user-information-in-bonita-applications.adoc",
+                "url": "/bonita/latest/runtime/custom-user-information-in-bonita-applications.html"
+              }
+            },
+            {
+              "path": "custom-user-information-in-bonita-bpm-portal.adoc",
+              "url": "/bonita/latest/custom-user-information-in-bonita-bpm-portal.html",
+              "title": "Custom User Information Management",
+              "alias": {
+                "ref": "runtime:custom-user-information-in-bonita-applications.adoc",
+                "url": "/bonita/latest/runtime/custom-user-information-in-bonita-applications.html"
+              }
+            },
+            {
+              "path": "custom-user-information-in-bonita-bpm-studio.adoc",
+              "url": "/bonita/latest/custom-user-information-in-bonita-bpm-studio.html",
+              "title": "Custom User Information in Bonita Studio",
+              "alias": {
+                "ref": "identity:custom-user-information-in-bonita-bpm-studio.adoc",
+                "url": "/bonita/latest/identity/custom-user-information-in-bonita-bpm-studio.html"
+              }
+            },
+            {
+              "path": "custom-widgets.adoc",
+              "url": "/bonita/latest/custom-widgets.html",
+              "title": "UI Designer Custom widgets",
+              "alias": {
+                "ref": "pages-and-forms:custom-widgets.adoc",
+                "url": "/bonita/latest/pages-and-forms/custom-widgets.html"
+              }
+            },
+            {
+              "path": "customize-display-process-monitoring.adoc",
+              "url": "/bonita/latest/customize-display-process-monitoring.html",
+              "title": "How to customize the display of process execution monitoring",
+              "alias": {
+                "ref": "pages-and-forms:customize-display-process-monitoring.adoc",
+                "url": "/bonita/latest/pages-and-forms/customize-display-process-monitoring.html"
+              }
+            },
+            {
+              "path": "customize-layouts.adoc",
+              "url": "/bonita/latest/customize-layouts.html",
+              "title": "Customize layouts",
+              "alias": {
+                "ref": "applications:customize-layouts.adoc",
+                "url": "/bonita/latest/applications/customize-layouts.html"
+              }
+            },
+            {
+              "path": "customize-living-application-theme.adoc",
+              "url": "/bonita/latest/customize-living-application-theme.html",
+              "title": "Customize the living application theme",
+              "alias": {
+                "ref": "applications:customize-living-application-theme.adoc",
+                "url": "/bonita/latest/applications/customize-living-application-theme.html"
+              }
+            },
+            {
+              "path": "data-handling-overview.adoc",
+              "url": "/bonita/latest/data-handling-overview.html",
+              "title": "Data handling overview"
+            },
+            {
+              "path": "data-management.adoc",
+              "url": "/bonita/latest/data-management.html",
+              "title": "Data Management in the UI Designer",
+              "alias": {
+                "ref": "data:data-management.adoc",
+                "url": "/bonita/latest/data/data-management.html"
+              }
+            },
+            {
+              "path": "database-configuration.adoc",
+              "url": "/bonita/latest/database-configuration.html",
+              "title": "Database configuration",
+              "alias": {
+                "ref": "runtime:database-configuration.adoc",
+                "url": "/bonita/latest/runtime/database-configuration.html"
+              }
+            },
+            {
+              "path": "database-connector-configuration.adoc",
+              "url": "/bonita/latest/database-connector-configuration.html",
+              "title": "Default database connector configuration",
+              "alias": {
+                "ref": "process:database-connector-configuration.adoc",
+                "url": "/bonita/latest/process/database-connector-configuration.html"
+              }
+            },
+            {
+              "path": "database-connectors-index.adoc",
+              "url": "/bonita/latest/database-connectors-index.html",
+              "title": "Database connectors",
+              "alias": {
+                "ref": "process:database-connectors-index.adoc",
+                "url": "/bonita/latest/process/database-connectors-index.html"
+              }
+            },
+            {
+              "path": "datetimes-management-tutorial.adoc",
+              "url": "/bonita/latest/datetimes-management-tutorial.html",
+              "title": "How to manage dates and times in BDM and User Interfaces",
+              "alias": {
+                "ref": "pages-and-forms:datetimes-management-tutorial.adoc",
+                "url": "/bonita/latest/pages-and-forms/datetimes-management-tutorial.html"
+              }
+            },
+            {
+              "path": "deactivate-a-user.adoc",
+              "url": "/bonita/latest/deactivate-a-user.html",
+              "title": "Administrator User activation / deactivation in Bonita Applications"
+            },
+            {
+              "path": "declare-business-variables.adoc",
+              "url": "/bonita/latest/declare-business-variables.html",
+              "title": "Declare business variables",
+              "alias": {
+                "ref": "getting-started:declare-business-variables.adoc",
+                "url": "/bonita/latest/getting-started/declare-business-variables.html"
+              }
+            },
+            {
+              "path": "declare-contracts.adoc",
+              "url": "/bonita/latest/declare-contracts.html",
+              "title": "Declare contracts",
+              "alias": {
+                "ref": "getting-started:declare-contracts.adoc",
+                "url": "/bonita/latest/getting-started/declare-contracts.html"
+              }
+            },
+            {
+              "path": "define-a-search-index.adoc",
+              "url": "/bonita/latest/define-a-search-index.html",
+              "title": "Search keys",
+              "alias": {
+                "ref": "data:define-a-search-index.adoc",
+                "url": "/bonita/latest/data/define-a-search-index.html"
+              }
+            },
+            {
+              "path": "define-and-deploy-the-bdm.adoc",
+              "url": "/bonita/latest/define-and-deploy-the-bdm.html",
+              "title": "Define and deploy the Business Data Model (BDM)",
+              "alias": {
+                "ref": "data:define-and-deploy-the-bdm.adoc",
+                "url": "/bonita/latest/data/define-and-deploy-the-bdm.html"
+              }
+            },
+            {
+              "path": "define-business-data-model.adoc",
+              "url": "/bonita/latest/define-business-data-model.html",
+              "title": "Define business data model (BDM)",
+              "alias": {
+                "ref": "getting-started:define-business-data-model.adoc",
+                "url": "/bonita/latest/getting-started/define-business-data-model.html"
+              }
+            },
+            {
+              "path": "define-who-can-do-what.adoc",
+              "url": "/bonita/latest/define-who-can-do-what.html",
+              "title": "Define who can do what",
+              "alias": {
+                "ref": "getting-started:define-who-can-do-what.adoc",
+                "url": "/bonita/latest/getting-started/define-who-can-do-what.html"
+              }
+            },
+            {
+              "path": "dependencies-index.adoc",
+              "url": "/bonita/latest/dependencies-index.html",
+              "title": "Dependencies",
+              "alias": {
+                "ref": "dependencies:index.adoc",
+                "url": "/bonita/latest/dependencies/index.html"
+              }
+            },
+            {
+              "path": "design-application-page.adoc",
+              "url": "/bonita/latest/design-application-page.html",
+              "title": "Design an application page",
+              "alias": {
+                "ref": "getting-started:design-application-page.adoc",
+                "url": "/bonita/latest/getting-started/design-application-page.html"
+              }
+            },
+            {
+              "path": "design-methodology.adoc",
+              "url": "/bonita/latest/design-methodology.html",
+              "title": "Project phases",
+              "alias": {
+                "ref": "best-practices:design-methodology.adoc",
+                "url": "/bonita/latest/best-practices/design-methodology.html"
+              }
+            },
+            {
+              "path": "diagram-overview.adoc",
+              "url": "/bonita/latest/diagram-overview.html",
+              "title": "Process Diagram overview",
+              "alias": {
+                "ref": "process:diagram-overview.adoc",
+                "url": "/bonita/latest/process/diagram-overview.html"
+              }
+            },
+            {
+              "path": "diagram-tasks.adoc",
+              "url": "/bonita/latest/diagram-tasks.html",
+              "title": "Tasks",
+              "alias": {
+                "ref": "process:diagram-tasks.adoc",
+                "url": "/bonita/latest/process/diagram-tasks.html"
+              }
+            },
+            {
+              "path": "diagrams-index.adoc",
+              "url": "/bonita/latest/diagrams-index.html",
+              "title": "Process diagrams",
+              "alias": {
+                "ref": "process:diagrams-index.adoc",
+                "url": "/bonita/latest/process/diagrams-index.html"
+              }
+            },
+            {
+              "path": "documents-index.adoc",
+              "url": "/bonita/latest/documents-index.html",
+              "title": "Documents",
+              "alias": {
+                "ref": "data:documents-index.adoc",
+                "url": "/bonita/latest/data/documents-index.html"
+              }
+            },
+            {
+              "path": "documents.adoc",
+              "url": "/bonita/latest/documents.html",
+              "title": "Documents",
+              "alias": {
+                "ref": "data:documents.adoc",
+                "url": "/bonita/latest/data/documents.html"
+              }
+            },
+            {
+              "path": "draw-bpmn-diagram.adoc",
+              "url": "/bonita/latest/draw-bpmn-diagram.html",
+              "title": "Start building an application: draw a BPMN process diagram",
+              "alias": {
+                "ref": "getting-started:draw-bpmn-diagram.adoc",
+                "url": "/bonita/latest/getting-started/draw-bpmn-diagram.html"
+              }
+            },
+            {
+              "path": "embed-engine.adoc",
+              "url": "/bonita/latest/embed-engine.html",
+              "title": "Embed Bonita Engine in your application",
+              "alias": {
+                "ref": "runtime:embed-engine.adoc",
+                "url": "/bonita/latest/runtime/embed-engine.html"
+              }
+            },
+            {
+              "path": "enable-cors-in-tomcat-bundle.adoc",
+              "url": "/bonita/latest/enable-cors-in-tomcat-bundle.html",
+              "title": "Enable CORS in Tomcat bundle",
+              "alias": {
+                "ref": "security:enable-cors-in-tomcat-bundle.adoc",
+                "url": "/bonita/latest/security/enable-cors-in-tomcat-bundle.html"
+              }
+            },
+            {
+              "path": "enforce-password-policy.adoc",
+              "url": "/bonita/latest/enforce-password-policy.html",
+              "title": "Enforce Password Policy",
+              "alias": {
+                "ref": "identity:enforce-password-policy.adoc",
+                "url": "/bonita/latest/identity/enforce-password-policy.html"
+              }
+            },
+            {
+              "path": "engine-api-overview.adoc",
+              "url": "/bonita/latest/engine-api-overview.html",
+              "title": "Bonita Engine API overview",
+              "alias": {
+                "ref": "api:engine-api-overview.adoc",
+                "url": "/bonita/latest/api/engine-api-overview.html"
+              }
+            },
+            {
+              "path": "engine-architecture-overview.adoc",
+              "url": "/bonita/latest/engine-architecture-overview.html",
+              "title": "Bonita Engine architecture",
+              "alias": {
+                "ref": "runtime:engine-architecture-overview.adoc",
+                "url": "/bonita/latest/runtime/engine-architecture-overview.html"
+              }
+            },
+            {
+              "path": "engine-flow-node-states.adoc",
+              "url": "/bonita/latest/engine-flow-node-states.html",
+              "title": "BPM execution sequence, states, and transactions",
+              "alias": {
+                "ref": "runtime:execution-sequence-states-and-transactions.adoc",
+                "url": "/bonita/latest/runtime/execution-sequence-states-and-transactions.html"
+              }
+            },
+            {
+              "path": "environments.adoc",
+              "url": "/bonita/latest/environments.html",
+              "title": "Environment management",
+              "alias": {
+                "ref": "process:environments.adoc",
+                "url": "/bonita/latest/process/environments.html"
+              }
+            },
+            {
+              "path": "event-handlers.adoc",
+              "url": "/bonita/latest/event-handlers.html",
+              "title": "Bonita Engine Event handlers",
+              "alias": {
+                "ref": "integration:event-handlers.adoc",
+                "url": "/bonita/latest/integration/event-handlers.html"
+              }
+            },
+            {
+              "path": "event-subprocesses.adoc",
+              "url": "/bonita/latest/event-subprocesses.html",
+              "title": "Event subprocesses",
+              "alias": {
+                "ref": "process:event-subprocesses.adoc",
+                "url": "/bonita/latest/process/event-subprocesses.html"
+              }
+            },
+            {
+              "path": "events.adoc",
+              "url": "/bonita/latest/events.html",
+              "title": "Events",
+              "alias": {
+                "ref": "process:events.adoc",
+                "url": "/bonita/latest/process/events.html"
+              }
+            },
+            {
+              "path": "execution-sequence-states-and-transactions.adoc",
+              "url": "/bonita/latest/execution-sequence-states-and-transactions.html",
+              "title": "BPM execution sequence, states, and transactions",
+              "alias": {
+                "ref": "runtime:execution-sequence-states-and-transactions.adoc",
+                "url": "/bonita/latest/runtime/execution-sequence-states-and-transactions.html"
+              }
+            },
+            {
+              "path": "expressions-and-scripts.adoc",
+              "url": "/bonita/latest/expressions-and-scripts.html",
+              "title": "Process Expressions and scripts",
+              "alias": {
+                "ref": "process:expressions-and-scripts.adoc",
+                "url": "/bonita/latest/process/expressions-and-scripts.html"
+              }
+            },
+            {
+              "path": "extensions-index.adoc",
+              "url": "/bonita/latest/extensions-index.html",
+              "title": "Extension development in Bonita"
+            },
+            {
+              "path": "fault-tolerance.adoc",
+              "url": "/bonita/latest/fault-tolerance.html",
+              "title": "Fault tolerance mechanisms",
+              "alias": {
+                "ref": "runtime:fault-tolerance.adoc",
+                "url": "/bonita/latest/runtime/fault-tolerance.html"
+              }
+            },
+            {
+              "path": "first-steps-after-setup.adoc",
+              "url": "/bonita/latest/first-steps-after-setup.html",
+              "title": "Post-installation recommendations",
+              "alias": {
+                "ref": "runtime:first-steps-after-setup.adoc",
+                "url": "/bonita/latest/runtime/first-steps-after-setup.html"
+              }
+            },
+            {
+              "path": "forms-development.adoc",
+              "url": "/bonita/latest/forms-development.html",
+              "title": "Forms development",
+              "alias": {
+                "ref": "pages-and-forms:forms-development.adoc",
+                "url": "/bonita/latest/pages-and-forms/forms-development.html"
+              }
+            },
+            {
+              "path": "forms.adoc",
+              "url": "/bonita/latest/forms.html",
+              "title": "Forms",
+              "alias": {
+                "ref": "pages-and-forms:forms.adoc",
+                "url": "/bonita/latest/pages-and-forms/forms.html"
+              }
+            },
+            {
+              "path": "fragments.adoc",
+              "url": "/bonita/latest/fragments.html",
+              "title": "Fragments",
+              "alias": {
+                "ref": "pages-and-forms:fragments.adoc",
+                "url": "/bonita/latest/pages-and-forms/fragments.html"
+              }
+            },
+            {
+              "path": "gateways.adoc",
+              "url": "/bonita/latest/gateways.html",
+              "title": "Process Gateways",
+              "alias": {
+                "ref": "process:gateways.adoc",
+                "url": "/bonita/latest/process/gateways.html"
+              }
+            },
+            {
+              "path": "generate-pdf-from-an-office-document.adoc",
+              "url": "/bonita/latest/generate-pdf-from-an-office-document.html",
+              "title": "Generate a PDF from an Office document",
+              "alias": {
+                "ref": "process:generate-pdf-from-an-office-document.adoc",
+                "url": "/bonita/latest/process/generate-pdf-from-an-office-document.html"
+              }
+            },
+            {
+              "path": "getting-started-index.adoc",
+              "url": "/bonita/latest/getting-started-index.html",
+              "title": "Getting Started Tutorial",
+              "alias": {
+                "ref": "getting-started:getting-started-index.adoc",
+                "url": "/bonita/latest/getting-started/getting-started-index.html"
+              }
+            },
+            {
+              "path": "google-calendar.adoc",
+              "url": "/bonita/latest/google-calendar.html",
+              "title": "Google Calendar connectors",
+              "alias": {
+                "ref": "process:google-calendar.adoc",
+                "url": "/bonita/latest/process/google-calendar.html"
+              }
+            },
+            {
+              "path": "graphical-query-builder.adoc",
+              "url": "/bonita/latest/graphical-query-builder.html",
+              "title": "Graphical query builder",
+              "alias": {
+                "ref": "process:graphical-query-builder.adoc",
+                "url": "/bonita/latest/process/graphical-query-builder.html"
+              }
+            },
+            {
+              "path": "groovy-in-bonita.adoc",
+              "url": "/bonita/latest/groovy-in-bonita.html",
+              "title": "Groovy script language in Bonita",
+              "alias": {
+                "ref": "process:groovy-in-bonita.adoc",
+                "url": "/bonita/latest/process/groovy-in-bonita.html"
+              }
+            },
+            {
+              "path": "group.adoc",
+              "url": "/bonita/latest/group.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "guest-user.adoc",
+              "url": "/bonita/latest/guest-user.html",
+              "title": "Guest user access",
+              "alias": {
+                "ref": "identity:guest-user.adoc",
+                "url": "/bonita/latest/identity/guest-user.html"
+              }
+            },
+            {
+              "path": "handle-a-failed-activity.adoc",
+              "url": "/bonita/latest/handle-a-failed-activity.html",
+              "title": "Task errors management",
+              "alias": {
+                "ref": "api:handle-a-failed-activity.adoc",
+                "url": "/bonita/latest/api/handle-a-failed-activity.html"
+              }
+            },
+            {
+              "path": "handling-documents.adoc",
+              "url": "/bonita/latest/handling-documents.html",
+              "title": "Manage documents with code examples using Java APIs",
+              "alias": {
+                "ref": "api:handling-documents.adoc",
+                "url": "/bonita/latest/api/handling-documents.html"
+              }
+            },
+            {
+              "path": "hardware-and-software-requirements.adoc",
+              "url": "/bonita/latest/hardware-and-software-requirements.html",
+              "title": "Hardware and software requirements",
+              "alias": {
+                "ref": "runtime:hardware-and-software-requirements.adoc",
+                "url": "/bonita/latest/runtime/hardware-and-software-requirements.html"
+              }
+            },
+            {
+              "path": "how-a-bdm-is-deployed.adoc",
+              "url": "/bonita/latest/how-a-bdm-is-deployed.html",
+              "title": "Business Data Model technical handling",
+              "alias": {
+                "ref": "runtime:how-a-bdm-is-deployed.adoc",
+                "url": "/bonita/latest/runtime/how-a-bdm-is-deployed.html"
+              }
+            },
+            {
+              "path": "how-a-call-activity-is-executed.adoc",
+              "url": "/bonita/latest/how-a-call-activity-is-executed.html",
+              "title": "Call activity execution",
+              "alias": {
+                "ref": "runtime:how-a-call-activity-is-executed.adoc",
+                "url": "/bonita/latest/runtime/how-a-call-activity-is-executed.html"
+              }
+            },
+            {
+              "path": "how-a-flownode-is-completed.adoc",
+              "url": "/bonita/latest/how-a-flownode-is-completed.html",
+              "title": "Flow node execution and completion",
+              "alias": {
+                "ref": "runtime:how-a-flownode-is-executed.adoc",
+                "url": "/bonita/latest/runtime/how-a-flownode-is-executed.html"
+              }
+            },
+            {
+              "path": "how-a-flownode-is-executed.adoc",
+              "url": "/bonita/latest/how-a-flownode-is-executed.html",
+              "title": "Flow node execution and completion",
+              "alias": {
+                "ref": "runtime:how-a-flownode-is-executed.adoc",
+                "url": "/bonita/latest/runtime/how-a-flownode-is-executed.html"
+              }
+            },
+            {
+              "path": "how-a-process-is-completed.adoc",
+              "url": "/bonita/latest/how-a-process-is-completed.html",
+              "title": "Process completion procedure",
+              "alias": {
+                "ref": "runtime:how-a-process-is-completed.adoc",
+                "url": "/bonita/latest/runtime/how-a-process-is-completed.html"
+              }
+            },
+            {
+              "path": "how-an-event-is-executed.adoc",
+              "url": "/bonita/latest/how-an-event-is-executed.html",
+              "title": "Events execution",
+              "alias": {
+                "ref": "runtime:how-an-event-is-executed.adoc",
+                "url": "/bonita/latest/runtime/how-an-event-is-executed.html"
+              }
+            },
+            {
+              "path": "how-tos-index.adoc",
+              "url": "/bonita/latest/how-tos-index.html",
+              "title": "Bonita Documentation",
+              "alias": {
+                "ref": "index.adoc",
+                "url": "/bonita/latest/index.html"
+              }
+            },
+            {
+              "path": "import-and-export-a-process.adoc",
+              "url": "/bonita/latest/import-and-export-a-process.html",
+              "title": "Import and export a process",
+              "alias": {
+                "ref": "runtime:import-and-export-a-process.adoc",
+                "url": "/bonita/latest/runtime/import-and-export-a-process.html"
+              }
+            },
+            {
+              "path": "import-export-an-organization.adoc",
+              "url": "/bonita/latest/import-export-an-organization.html",
+              "title": "Install/export an organization",
+              "alias": {
+                "ref": "runtime:import-export-an-organization.adoc",
+                "url": "/bonita/latest/runtime/import-export-an-organization.html"
+              }
+            },
+            {
+              "path": "initialize-a-variable-from-a-database-without-scripting-or-java-code.adoc",
+              "url": "/bonita/latest/initialize-a-variable-from-a-database-without-scripting-or-java-code.html",
+              "title": "Initialize a variable from a database without scripting or Java code",
+              "alias": {
+                "ref": "process:initialize-a-variable-from-a-database-without-scripting-or-java-code.adoc",
+                "url": "/bonita/latest/process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html"
+              }
+            },
+            {
+              "path": "insert-data-in-a-docx-odt-template.adoc",
+              "url": "/bonita/latest/insert-data-in-a-docx-odt-template.html",
+              "title": "Insert data in a .docx/.odt template connector",
+              "alias": {
+                "ref": "process:insert-data-in-a-docx-odt-template.adoc",
+                "url": "/bonita/latest/process/insert-data-in-a-docx-odt-template.html"
+              }
+            },
+            {
+              "path": "install-a-bonita-bpm-cluster.adoc",
+              "url": "/bonita/latest/install-a-bonita-bpm-cluster.html",
+              "title": "Bonita cluster installation and configuration",
+              "alias": {
+                "ref": "runtime:install-a-bonita-bpm-cluster.adoc",
+                "url": "/bonita/latest/runtime/install-a-bonita-bpm-cluster.html"
+              }
+            },
+            {
+              "path": "iteration.adoc",
+              "url": "/bonita/latest/iteration.html",
+              "title": "Iteration",
+              "alias": {
+                "ref": "process:iteration.adoc",
+                "url": "/bonita/latest/process/iteration.html"
+              }
+            },
+            {
+              "path": "key-concepts.adoc",
+              "url": "/bonita/latest/key-concepts.html",
+              "title": "Bonita key concepts"
+            },
+            {
+              "path": "languages.adoc",
+              "url": "/bonita/latest/languages.html",
+              "title": "Bonita is available in different languages",
+              "alias": {
+                "ref": "applications:languages.adoc",
+                "url": "/bonita/latest/applications/languages.html"
+              }
+            },
+            {
+              "path": "layout-development.adoc",
+              "url": "/bonita/latest/layout-development.html",
+              "title": "Develop a layout",
+              "alias": {
+                "ref": "applications:layout-development.adoc",
+                "url": "/bonita/latest/applications/layout-development.html"
+              }
+            },
+            {
+              "path": "layouts.adoc",
+              "url": "/bonita/latest/layouts.html",
+              "title": "Layouts"
+            },
+            {
+              "path": "ldap-synchronizer.adoc",
+              "url": "/bonita/latest/ldap-synchronizer.html",
+              "title": "LDAP synchronizer",
+              "alias": {
+                "ref": "identity:ldap-synchronizer.adoc",
+                "url": "/bonita/latest/identity/ldap-synchronizer.html"
+              }
+            },
+            {
+              "path": "ldap.adoc",
+              "url": "/bonita/latest/ldap.html",
+              "title": "LDAP Connector",
+              "alias": {
+                "ref": "process:ldap.adoc",
+                "url": "/bonita/latest/process/ldap.html"
+              }
+            },
+            {
+              "path": "licenses.adoc",
+              "url": "/bonita/latest/licenses.html",
+              "title": "Licenses",
+              "alias": {
+                "ref": "runtime:licenses.adoc",
+                "url": "/bonita/latest/runtime/licenses.html"
+              }
+            },
+            {
+              "path": "list-of-database-connectors.adoc",
+              "url": "/bonita/latest/list-of-database-connectors.html",
+              "title": "List of default relational database connectors",
+              "alias": {
+                "ref": "process:list-of-database-connectors.adoc",
+                "url": "/bonita/latest/process/list-of-database-connectors.html"
+              }
+            },
+            {
+              "path": "list-of-documents.adoc",
+              "url": "/bonita/latest/list-of-documents.html",
+              "title": "Manage a list of documents",
+              "alias": {
+                "ref": "data:list-of-documents.adoc",
+                "url": "/bonita/latest/data/list-of-documents.html"
+              }
+            },
+            {
+              "path": "live-update.adoc",
+              "url": "/bonita/latest/live-update.html",
+              "title": "Live update",
+              "alias": {
+                "ref": "runtime:live-update.adoc",
+                "url": "/bonita/latest/runtime/live-update.html"
+              }
+            },
+            {
+              "path": "living-application-layout.adoc",
+              "url": "/bonita/latest/living-application-layout.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "log-files.adoc",
+              "url": "/bonita/latest/log-files.html",
+              "title": "Log files",
+              "alias": {
+                "ref": "setup-dev-environment:log-files.adoc",
+                "url": "/bonita/latest/setup-dev-environment/log-files.html"
+              }
+            },
+            {
+              "path": "log-in-and-log-out.adoc",
+              "url": "/bonita/latest/log-in-and-log-out.html",
+              "title": "Log in and log out",
+              "alias": {
+                "ref": "runtime:log-in-and-log-out.adoc",
+                "url": "/bonita/latest/runtime/log-in-and-log-out.html"
+              }
+            },
+            {
+              "path": "log-in-with-cas.adoc",
+              "url": "/bonita/latest/log-in-with-cas.html",
+              "title": "SSO Log in with CAS",
+              "alias": {
+                "ref": "identity:log-in-with-cas.adoc",
+                "url": "/bonita/latest/identity/log-in-with-cas.html"
+              }
+            },
+            {
+              "path": "logging.adoc",
+              "url": "/bonita/latest/logging.html",
+              "title": "Logging in Bonita components",
+              "alias": {
+                "ref": "setup-dev-environment:logging.adoc",
+                "url": "/bonita/latest/setup-dev-environment/logging.html"
+              }
+            },
+            {
+              "path": "maintenance-operation.adoc",
+              "url": "/bonita/latest/maintenance-operation.html",
+              "title": "Bonita Runtime Maintenance Operation",
+              "alias": {
+                "ref": "runtime:maintenance-operation.adoc",
+                "url": "/bonita/latest/runtime/maintenance-operation.html"
+              }
+            },
+            {
+              "path": "manage-a-process.adoc",
+              "url": "/bonita/latest/manage-a-process.html",
+              "title": "Manage a process",
+              "alias": {
+                "ref": "api:manage-a-process.adoc",
+                "url": "/bonita/latest/api/manage-a-process.html"
+              }
+            },
+            {
+              "path": "manage-a-user.adoc",
+              "url": "/bonita/latest/manage-a-user.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "manage-an-organization.adoc",
+              "url": "/bonita/latest/manage-an-organization.html",
+              "title": "Manage an organization",
+              "alias": {
+                "ref": "api:manage-an-organization.adoc",
+                "url": "/bonita/latest/api/manage-an-organization.html"
+              }
+            },
+            {
+              "path": "manage-control-in-forms.adoc",
+              "url": "/bonita/latest/manage-control-in-forms.html",
+              "title": "How to control and validate forms in the UI Designer",
+              "alias": {
+                "ref": "pages-and-forms:manage-control-in-forms.adoc",
+                "url": "/bonita/latest/pages-and-forms/manage-control-in-forms.html"
+              }
+            },
+            {
+              "path": "manage-the-platform.adoc",
+              "url": "/bonita/latest/manage-the-platform.html",
+              "title": "Manage the platform",
+              "alias": {
+                "ref": "api:manage-the-platform.adoc",
+                "url": "/bonita/latest/api/manage-the-platform.html"
+              }
+            },
+            {
+              "path": "manage-users.adoc",
+              "url": "/bonita/latest/manage-users.html",
+              "title": "Manage users",
+              "alias": {
+                "ref": "api:manage-users.adoc",
+                "url": "/bonita/latest/api/manage-users.html"
+              }
+            },
+            {
+              "path": "managing-dependencies.adoc",
+              "url": "/bonita/latest/managing-dependencies.html",
+              "title": "Manage process dependencies",
+              "alias": {
+                "ref": "process:managing-dependencies.adoc",
+                "url": "/bonita/latest/process/managing-dependencies.html"
+              }
+            },
+            {
+              "path": "managing-look-feel.adoc",
+              "url": "/bonita/latest/managing-look-feel.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "messaging.adoc",
+              "url": "/bonita/latest/messaging.html",
+              "title": "Email connector",
+              "alias": {
+                "ref": "process:messaging.adoc",
+                "url": "/bonita/latest/process/messaging.html"
+              }
+            },
+            {
+              "path": "migrate-a-form-from-6-x.adoc",
+              "url": "/bonita/latest/migrate-a-form-from-6-x.html",
+              "title": "Migrate a form from 6.x",
+              "alias": {
+                "ref": "version-update:migrate-a-form-from-6-x.adoc",
+                "url": "/bonita/latest/version-update/migrate-a-form-from-6-x.html"
+              }
+            },
+            {
+              "path": "migrate-a-svn-repository-to-github.adoc",
+              "url": "/bonita/latest/migrate-a-svn-repository-to-github.html",
+              "title": "How to migrate a SVN repository to Github",
+              "alias": {
+                "ref": "setup-dev-environment:migrate-a-svn-repository-to-github.adoc",
+                "url": "/bonita/latest/setup-dev-environment/migrate-a-svn-repository-to-github.html"
+              }
+            },
+            {
+              "path": "migrate-from-an-earlier-version-of-bonita-bpm.adoc",
+              "url": "/bonita/latest/migrate-from-an-earlier-version-of-bonita-bpm.html",
+              "title": "Update overview",
+              "alias": {
+                "ref": "version-update:update-overview.adoc",
+                "url": "/bonita/latest/version-update/update-overview.html"
+              }
+            },
+            {
+              "path": "migrate-from-an-earlier-version-of-bonita.adoc",
+              "url": "/bonita/latest/migrate-from-an-earlier-version-of-bonita.html",
+              "title": "Update overview",
+              "alias": {
+                "ref": "version-update:update-overview.adoc",
+                "url": "/bonita/latest/version-update/update-overview.html"
+              }
+            },
+            {
+              "path": "migration-overview.adoc",
+              "url": "/bonita/latest/migration-overview.html",
+              "title": "Update overview",
+              "alias": {
+                "ref": "version-update:update-overview.adoc",
+                "url": "/bonita/latest/version-update/update-overview.html"
+              }
+            },
+            {
+              "path": "migration-tool.adoc",
+              "url": "/bonita/latest/migration-tool.html",
+              "title": "Bonita Migration and Bonita Update tool changelog",
+              "alias": {
+                "ref": "version-update:update-tools-changelog.adoc",
+                "url": "/bonita/latest/version-update/update-tools-changelog.html"
+              }
+            },
+            {
+              "path": "mobile-portal.adoc",
+              "url": "/bonita/latest/mobile-portal.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "monitoring.adoc",
+              "url": "/bonita/latest/monitoring.html",
+              "title": "Monitor open cases",
+              "alias": {
+                "ref": "runtime:monitoring.adoc",
+                "url": "/bonita/latest/runtime/monitoring.html"
+              }
+            },
+            {
+              "path": "multi-language-applications.adoc",
+              "url": "/bonita/latest/multi-language-applications.html",
+              "title": "Multi-language applications",
+              "alias": {
+                "ref": "applications:multi-language-applications.adoc",
+                "url": "/bonita/latest/applications/multi-language-applications.html"
+              }
+            },
+            {
+              "path": "multi-language-pages.adoc",
+              "url": "/bonita/latest/multi-language-pages.html",
+              "title": "Multi-language pages",
+              "alias": {
+                "ref": "applications:multi-language-pages.adoc",
+                "url": "/bonita/latest/applications/multi-language-pages.html"
+              }
+            },
+            {
+              "path": "multi-tenancy-and-tenant-configuration.adoc",
+              "url": "/bonita/latest/multi-tenancy-and-tenant-configuration.html",
+              "title": "Multi-tenant configuration for a Bonita platform"
+            },
+            {
+              "path": "naming-conventions.adoc",
+              "url": "/bonita/latest/naming-conventions.html",
+              "title": "Bonita naming conventions"
+            },
+            {
+              "path": "navigation.adoc",
+              "url": "/bonita/latest/navigation.html",
+              "title": "Navigation between User Interfaces",
+              "alias": {
+                "ref": "applications:navigation.adoc",
+                "url": "/bonita/latest/applications/navigation.html"
+              }
+            },
+            {
+              "path": "operations.adoc",
+              "url": "/bonita/latest/operations.html",
+              "title": "Operations to update variables value",
+              "alias": {
+                "ref": "process:operations.adoc",
+                "url": "/bonita/latest/process/operations.html"
+              }
+            },
+            {
+              "path": "optimize-user-tasklist.adoc",
+              "url": "/bonita/latest/optimize-user-tasklist.html",
+              "title": "How to have unique task names in the task list",
+              "alias": {
+                "ref": "process:optimize-user-tasklist.adoc",
+                "url": "/bonita/latest/process/optimize-user-tasklist.html"
+              }
+            },
+            {
+              "path": "organization-index.adoc",
+              "url": "/bonita/latest/organization-index.html",
+              "title": "Organization Management at runtime",
+              "alias": {
+                "ref": "runtime:organization-index.adoc",
+                "url": "/bonita/latest/runtime/organization-index.html"
+              }
+            },
+            {
+              "path": "organization-management-in-bonita-bpm-studio.adoc",
+              "url": "/bonita/latest/organization-management-in-bonita-bpm-studio.html",
+              "title": "Organization management in Bonita Studio",
+              "alias": {
+                "ref": "identity:organization-management-in-bonita-bpm-studio.adoc",
+                "url": "/bonita/latest/identity/organization-management-in-bonita-bpm-studio.html"
+              }
+            },
+            {
+              "path": "organization-overview.adoc",
+              "url": "/bonita/latest/organization-overview.html",
+              "title": "Organization overview",
+              "alias": {
+                "ref": "identity:organization-overview.adoc",
+                "url": "/bonita/latest/identity/organization-overview.html"
+              }
+            },
+            {
+              "path": "overview-of-bonita-bpm-in-a-cluster.adoc",
+              "url": "/bonita/latest/overview-of-bonita-bpm-in-a-cluster.html",
+              "title": "Overview of Bonita Platform in cluster",
+              "alias": {
+                "ref": "runtime:overview-of-bonita-bpm-in-a-cluster.adoc",
+                "url": "/bonita/latest/runtime/overview-of-bonita-bpm-in-a-cluster.html"
+              }
+            },
+            {
+              "path": "pages-and-forms.adoc",
+              "url": "/bonita/latest/pages-and-forms.html",
+              "title": "Pages, forms, and all other UI elements",
+              "alias": {
+                "ref": "pages-and-forms:pages-and-forms.adoc",
+                "url": "/bonita/latest/pages-and-forms/pages-and-forms.html"
+              }
+            },
+            {
+              "path": "pages-development.adoc",
+              "url": "/bonita/latest/pages-development.html",
+              "title": "Pages development",
+              "alias": {
+                "ref": "pages-and-forms:pages-development.adoc",
+                "url": "/bonita/latest/pages-and-forms/pages-development.html"
+              }
+            },
+            {
+              "path": "pages.adoc",
+              "url": "/bonita/latest/pages.html",
+              "title": "Pages",
+              "alias": {
+                "ref": "pages-and-forms:pages.adoc",
+                "url": "/bonita/latest/pages-and-forms/pages.html"
+              }
+            },
+            {
+              "path": "parameters.adoc",
+              "url": "/bonita/latest/parameters.html",
+              "title": "Process Parameters",
+              "alias": {
+                "ref": "data:parameters.adoc",
+                "url": "/bonita/latest/data/parameters.html"
+              }
+            },
+            {
+              "path": "pause-and-resume-bpm-services.adoc",
+              "url": "/bonita/latest/pause-and-resume-bpm-services.html",
+              "title": "Put Runtime in maintenance mode",
+              "alias": {
+                "ref": "runtime:pause-and-resume-bpm-services.adoc",
+                "url": "/bonita/latest/runtime/pause-and-resume-bpm-services.html"
+              }
+            },
+            {
+              "path": "performance-troubleshooting.adoc",
+              "url": "/bonita/latest/performance-troubleshooting.html",
+              "title": "Performance troubleshooting",
+              "alias": {
+                "ref": "runtime:performance-troubleshooting.adoc",
+                "url": "/bonita/latest/runtime/performance-troubleshooting.html"
+              }
+            },
+            {
+              "path": "performance-tuning.adoc",
+              "url": "/bonita/latest/performance-tuning.html",
+              "title": "Performance tuning",
+              "alias": {
+                "ref": "runtime:performance-tuning.adoc",
+                "url": "/bonita/latest/runtime/performance-tuning.html"
+              }
+            },
+            {
+              "path": "pools-and-lanes.adoc",
+              "url": "/bonita/latest/pools-and-lanes.html",
+              "title": "Pools and lanes",
+              "alias": {
+                "ref": "process:pools-and-lanes.adoc",
+                "url": "/bonita/latest/process/pools-and-lanes.html"
+              }
+            },
+            {
+              "path": "portal-js-dependencies.adoc",
+              "url": "/bonita/latest/portal-js-dependencies.html",
+              "title": "Dependencies for Bonita Portal-JS 7.15.10"
+            },
+            {
+              "path": "portal-removal.adoc",
+              "url": "/bonita/latest/portal-removal.html",
+              "title": "Portal removal in 2021.2"
+            },
+            {
+              "path": "portal-user-case-list.adoc",
+              "url": "/bonita/latest/portal-user-case-list.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "process-configuration-index.adoc",
+              "url": "/bonita/latest/process-configuration-index.html",
+              "title": "Process configuration",
+              "alias": {
+                "ref": "process:process-configuration-index.adoc",
+                "url": "/bonita/latest/process/process-configuration-index.html"
+              }
+            },
+            {
+              "path": "process-management-index.adoc",
+              "url": "/bonita/latest/process-management-index.html",
+              "title": "Process Management",
+              "alias": {
+                "ref": "runtime:process-management-index.adoc",
+                "url": "/bonita/latest/runtime/process-management-index.html"
+              }
+            },
+            {
+              "path": "process-testing-index.adoc",
+              "url": "/bonita/latest/process-testing-index.html",
+              "title": "Process testing",
+              "alias": {
+                "ref": "process:process-testing-index.adoc",
+                "url": "/bonita/latest/process/process-testing-index.html"
+              }
+            },
+            {
+              "path": "processes.adoc",
+              "url": "/bonita/latest/processes.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "product-versioning.adoc",
+              "url": "/bonita/latest/product-versioning.html",
+              "title": "Bonita Versions",
+              "alias": {
+                "ref": "version-update:product-versioning.adoc",
+                "url": "/bonita/latest/version-update/product-versioning.html"
+              }
+            },
+            {
+              "path": "profile-creation.adoc",
+              "url": "/bonita/latest/profile-creation.html",
+              "title": "Profile Editor",
+              "alias": {
+                "ref": "identity:profile-creation.adoc",
+                "url": "/bonita/latest/identity/profile-creation.html"
+              }
+            },
+            {
+              "path": "profile-list-portal.adoc",
+              "url": "/bonita/latest/profile-list-portal.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "profileCreation.adoc",
+              "url": "/bonita/latest/profileCreation.html",
+              "title": "Profile Editor",
+              "alias": {
+                "ref": "identity:profile-creation.adoc",
+                "url": "/bonita/latest/identity/profile-creation.html"
+              }
+            },
+            {
+              "path": "profiles-applications-overview.adoc",
+              "url": "/bonita/latest/profiles-applications-overview.html",
+              "title": "Profiles overview in Bonita User Interfaces",
+              "alias": {
+                "ref": "runtime:profiles-applications-overview.adoc",
+                "url": "/bonita/latest/runtime/profiles-applications-overview.html"
+              }
+            },
+            {
+              "path": "profiles-overview.adoc",
+              "url": "/bonita/latest/profiles-overview.html",
+              "title": "Profiles overview",
+              "alias": {
+                "ref": "identity:profiles-overview.adoc",
+                "url": "/bonita/latest/identity/profiles-overview.html"
+              }
+            },
+            {
+              "path": "profiles-portal-overview.adoc",
+              "url": "/bonita/latest/profiles-portal-overview.html",
+              "title": "Profiles overview in Bonita User Interfaces",
+              "alias": {
+                "ref": "runtime:profiles-applications-overview.adoc",
+                "url": "/bonita/latest/runtime/profiles-applications-overview.html"
+              }
+            },
+            {
+              "path": "project_deploy_in_dev_suite.adoc",
+              "url": "/bonita/latest/project_deploy_in_dev_suite.html",
+              "title": "Project deployment in a Studio",
+              "alias": {
+                "ref": "process:project-deploy-in-dev-suite.adoc",
+                "url": "/bonita/latest/process/project-deploy-in-dev-suite.html"
+              }
+            },
+            {
+              "path": "project-best-practices-index.adoc",
+              "url": "/bonita/latest/project-best-practices-index.html",
+              "title": "Project best practices",
+              "alias": {
+                "ref": "best-practices:project-best-practices-index.adoc",
+                "url": "/bonita/latest/best-practices/project-best-practices-index.html"
+              }
+            },
+            {
+              "path": "project-deploy-in-dev-suite.adoc",
+              "url": "/bonita/latest/project-deploy-in-dev-suite.html",
+              "title": "Project deployment in a Studio",
+              "alias": {
+                "ref": "process:project-deploy-in-dev-suite.adoc",
+                "url": "/bonita/latest/process/project-deploy-in-dev-suite.html"
+              }
+            },
+            {
+              "path": "project-documentation-generation.adoc",
+              "url": "/bonita/latest/project-documentation-generation.html",
+              "title": "Collaborative work: project documentation",
+              "alias": {
+                "ref": "best-practices:project-documentation-generation.adoc",
+                "url": "/bonita/latest/best-practices/project-documentation-generation.html"
+              }
+            },
+            {
+              "path": "project-structure.adoc",
+              "url": "/bonita/latest/project-structure.html",
+              "title": "Project structure",
+              "alias": {
+                "ref": "bonita-overview:project-structure.adoc",
+                "url": "/bonita/latest/bonita-overview/project-structure.html"
+              }
+            },
+            {
+              "path": "purge-tool-changelog.adoc",
+              "url": "/bonita/latest/purge-tool-changelog.html",
+              "title": "Purge Tool change log",
+              "alias": {
+                "ref": "runtime:purge-tool-changelog.adoc",
+                "url": "/bonita/latest/runtime/purge-tool-changelog.html"
+              }
+            },
+            {
+              "path": "purge-tool-deletion-volume-testing.adoc",
+              "url": "/bonita/latest/purge-tool-deletion-volume-testing.html",
+              "title": "Purge Tool",
+              "alias": {
+                "ref": "runtime:purge-tool.adoc",
+                "url": "/bonita/latest/runtime/purge-tool.html"
+              }
+            },
+            {
+              "path": "purge-tool.adoc",
+              "url": "/bonita/latest/purge-tool.html",
+              "title": "Purge Tool",
+              "alias": {
+                "ref": "runtime:purge-tool.adoc",
+                "url": "/bonita/latest/runtime/purge-tool.html"
+              }
+            },
+            {
+              "path": "queriable-logging.adoc",
+              "url": "/bonita/latest/queriable-logging.html",
+              "title": "Bonita Engine Queriable logger",
+              "alias": {
+                "ref": "api:queriable-logging.adoc",
+                "url": "/bonita/latest/api/queriable-logging.html"
+              }
+            },
+            {
+              "path": "react-page-dependencies.adoc",
+              "url": "/bonita/latest/react-page-dependencies.html",
+              "title": "React page dependencies"
+            },
+            {
+              "path": "refactoring.adoc",
+              "url": "/bonita/latest/refactoring.html",
+              "title": "Process Refactoring",
+              "alias": {
+                "ref": "process:refactoring.adoc",
+                "url": "/bonita/latest/process/refactoring.html"
+              }
+            },
+            {
+              "path": "release-notes.adoc",
+              "url": "/bonita/latest/release-notes.html",
+              "title": "Release notes"
+            },
+            {
+              "path": "repeat-a-container-for-a-collection-of-data.adoc",
+              "url": "/bonita/latest/repeat-a-container-for-a-collection-of-data.html",
+              "title": "Repeat a container for a collection of data",
+              "alias": {
+                "ref": "pages-and-forms:repeat-a-container-for-a-collection-of-data.adoc",
+                "url": "/bonita/latest/pages-and-forms/repeat-a-container-for-a-collection-of-data.html"
+              }
+            },
+            {
+              "path": "reporting-overview.adoc",
+              "url": "/bonita/latest/reporting-overview.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "resource-management.adoc",
+              "url": "/bonita/latest/resource-management.html",
+              "title": "Resources management"
+            },
+            {
+              "path": "rest-api-authorization.adoc",
+              "url": "/bonita/latest/rest-api-authorization.html",
+              "title": "REST API authorizations",
+              "alias": {
+                "ref": "identity:rest-api-authorization.adoc",
+                "url": "/bonita/latest/identity/rest-api-authorization.html"
+              }
+            },
+            {
+              "path": "rest-api-extension-archetype.adoc",
+              "url": "/bonita/latest/rest-api-extension-archetype.html",
+              "title": "Bonita Rest API Extension archetype",
+              "alias": {
+                "ref": "api:rest-api-extension-archetype.adoc",
+                "url": "/bonita/latest/api/rest-api-extension-archetype.html"
+              }
+            },
+            {
+              "path": "rest-api-extensions.adoc",
+              "url": "/bonita/latest/rest-api-extensions.html",
+              "title": "REST API extensions",
+              "alias": {
+                "ref": "api:rest-api-extensions.adoc",
+                "url": "/bonita/latest/api/rest-api-extensions.html"
+              }
+            },
+            {
+              "path": "rest-api-overview.adoc",
+              "url": "/bonita/latest/rest-api-overview.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "api:rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "path": "restore-default-look-feel.adoc",
+              "url": "/bonita/latest/restore-default-look-feel.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "reverse-proxy-configuration.adoc",
+              "url": "/bonita/latest/reverse-proxy-configuration.html",
+              "title": "Bonita behind a reverse-proxy",
+              "alias": {
+                "ref": "runtime:reverse-proxy-configuration.adoc",
+                "url": "/bonita/latest/runtime/reverse-proxy-configuration.html"
+              }
+            },
+            {
+              "path": "role.adoc",
+              "url": "/bonita/latest/role.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "rta-mail-template.adoc",
+              "url": "/bonita/latest/rta-mail-template.html",
+              "title": "How to use the rich textarea widget in a mail template",
+              "alias": {
+                "ref": "pages-and-forms:rta-mail-template.adoc",
+                "url": "/bonita/latest/pages-and-forms/rta-mail-template.html"
+              }
+            },
+            {
+              "path": "runtime-configuration-index.adoc",
+              "url": "/bonita/latest/runtime-configuration-index.html",
+              "title": "Runtime Configuration",
+              "alias": {
+                "ref": "runtime:runtime-configuration-index.adoc",
+                "url": "/bonita/latest/runtime/runtime-configuration-index.html"
+              }
+            },
+            {
+              "path": "runtime-index.adoc",
+              "url": "/bonita/latest/runtime-index.html",
+              "title": "Runtime",
+              "alias": {
+                "ref": "runtime:runtime-index.adoc",
+                "url": "/bonita/latest/runtime/runtime-index.html"
+              }
+            },
+            {
+              "path": "runtime-installation-index.adoc",
+              "url": "/bonita/latest/runtime-installation-index.html",
+              "title": "Runtime installation",
+              "alias": {
+                "ref": "runtime:runtime-installation-index.adoc",
+                "url": "/bonita/latest/runtime/runtime-installation-index.html"
+              }
+            },
+            {
+              "path": "runtime-monitoring.adoc",
+              "url": "/bonita/latest/runtime-monitoring.html",
+              "title": "Bonita Runtime Monitoring",
+              "alias": {
+                "ref": "runtime:runtime-monitoring.adoc",
+                "url": "/bonita/latest/runtime/runtime-monitoring.html"
+              }
+            },
+            {
+              "path": "runtime-optimization-index.adoc",
+              "url": "/bonita/latest/runtime-optimization-index.html",
+              "title": "Runtime optimization",
+              "alias": {
+                "ref": "runtime:runtime-optimization-index.adoc",
+                "url": "/bonita/latest/runtime/runtime-optimization-index.html"
+              }
+            },
+            {
+              "path": "salesforce.adoc",
+              "url": "/bonita/latest/salesforce.html",
+              "title": "Using SaleForce with Bonita",
+              "alias": {
+                "ref": "process:salesforce.adoc",
+                "url": "/bonita/latest/process/salesforce.html"
+              }
+            },
+            {
+              "path": "sap-jco-3.adoc",
+              "url": "/bonita/latest/sap-jco-3.html",
+              "title": "SAP JCo 3 Connector",
+              "alias": {
+                "ref": "process:sap-jco-3.adoc",
+                "url": "/bonita/latest/process/sap-jco-3.html"
+              }
+            },
+            {
+              "path": "script.adoc",
+              "url": "/bonita/latest/script.html",
+              "title": "Script connectors",
+              "alias": {
+                "ref": "process:script.adoc",
+                "url": "/bonita/latest/process/script.html"
+              }
+            },
+            {
+              "path": "search-index.adoc",
+              "url": "/bonita/latest/search-index.html",
+              "title": "Search keys",
+              "alias": {
+                "ref": "data:define-a-search-index.adoc",
+                "url": "/bonita/latest/data/define-a-search-index.html"
+              }
+            },
+            {
+              "path": "set-log-and-archive-levels.adoc",
+              "url": "/bonita/latest/set-log-and-archive-levels.html",
+              "title": "Set recording levels",
+              "alias": {
+                "ref": "runtime:set-log-and-archive-levels.adoc",
+                "url": "/bonita/latest/runtime/set-log-and-archive-levels.html"
+              }
+            },
+            {
+              "path": "set-up-a-reporting-database.adoc",
+              "url": "/bonita/latest/set-up-a-reporting-database.html",
+              "title": "Set up a reporting database"
+            },
+            {
+              "path": "set-up-kpis.adoc",
+              "url": "/bonita/latest/set-up-kpis.html",
+              "title": "KPI (Key Performance Indicator) configuration"
+            },
+            {
+              "path": "setup-dev-environment-index.adoc",
+              "url": "/bonita/latest/setup-dev-environment-index.html",
+              "title": "Set up the Development Environment",
+              "alias": {
+                "ref": "setup-dev-environment:setup-dev-environment-index.adoc",
+                "url": "/bonita/latest/setup-dev-environment/setup-dev-environment-index.html"
+              }
+            },
+            {
+              "path": "share-a-repository-on-github.adoc",
+              "url": "/bonita/latest/share-a-repository-on-github.html",
+              "title": "How to share a project on Github"
+            },
+            {
+              "path": "shared-project.adoc",
+              "url": "/bonita/latest/shared-project.html",
+              "title": "Share a Bonita project with Git",
+              "alias": {
+                "ref": "setup-dev-environment:shared-project.adoc",
+                "url": "/bonita/latest/setup-dev-environment/shared-project.html"
+              }
+            },
+            {
+              "path": "single-sign-on-with-cas.adoc",
+              "url": "/bonita/latest/single-sign-on-with-cas.html",
+              "title": "CAS SSO configuration",
+              "alias": {
+                "ref": "identity:single-sign-on-with-cas.adoc",
+                "url": "/bonita/latest/identity/single-sign-on-with-cas.html"
+              }
+            },
+            {
+              "path": "single-sign-on-with-kerberos.adoc",
+              "url": "/bonita/latest/single-sign-on-with-kerberos.html",
+              "title": "Single Sign-On with Kerberos",
+              "alias": {
+                "ref": "identity:single-sign-on-with-kerberos.adoc",
+                "url": "/bonita/latest/identity/single-sign-on-with-kerberos.html"
+              }
+            },
+            {
+              "path": "single-sign-on-with-oidc.adoc",
+              "url": "/bonita/latest/single-sign-on-with-oidc.html",
+              "title": "OpenID Connect SSO configuration",
+              "alias": {
+                "ref": "identity:single-sign-on-with-oidc.adoc",
+                "url": "/bonita/latest/identity/single-sign-on-with-oidc.html"
+              }
+            },
+            {
+              "path": "single-sign-on-with-saml.adoc",
+              "url": "/bonita/latest/single-sign-on-with-saml.html",
+              "title": "SAML SSO configuration",
+              "alias": {
+                "ref": "identity:single-sign-on-with-saml.adoc",
+                "url": "/bonita/latest/identity/single-sign-on-with-saml.html"
+              }
+            },
+            {
+              "path": "software-extensibility.adoc",
+              "url": "/bonita/latest/software-extensibility.html",
+              "title": "Platform extensibility",
+              "alias": {
+                "ref": "software-extensibility:software-extensibility.adoc",
+                "url": "/bonita/latest/software-extensibility/software-extensibility.html"
+              }
+            },
+            {
+              "path": "special-users.adoc",
+              "url": "/bonita/latest/special-users.html",
+              "title": "Special users",
+              "alias": {
+                "ref": "identity:special-users.adoc",
+                "url": "/bonita/latest/identity/special-users.html"
+              }
+            },
+            {
+              "path": "specify-data-in-a-process-definition.adoc",
+              "url": "/bonita/latest/specify-data-in-a-process-definition.html",
+              "title": "Specify data in a process definition",
+              "alias": {
+                "ref": "data:specify-data-in-a-process-definition.adoc",
+                "url": "/bonita/latest/data/specify-data-in-a-process-definition.html"
+              }
+            },
+            {
+              "path": "ssl.adoc",
+              "url": "/bonita/latest/ssl.html",
+              "title": "SSL configuration",
+              "alias": {
+                "ref": "identity:ssl.adoc",
+                "url": "/bonita/latest/identity/ssl.html"
+              }
+            },
+            {
+              "path": "super-administrator-application-index.adoc",
+              "url": "/bonita/latest/super-administrator-application-index.html",
+              "title": "Bonita Super Administrator Application",
+              "alias": {
+                "ref": "runtime:super-administrator-application-index.adoc",
+                "url": "/bonita/latest/runtime/super-administrator-application-index.html"
+              }
+            },
+            {
+              "path": "super-administrator-application-overview.adoc",
+              "url": "/bonita/latest/super-administrator-application-overview.html",
+              "title": "Bonita Super Administrator Application overview",
+              "alias": {
+                "ref": "runtime:super-administrator-application-overview.adoc",
+                "url": "/bonita/latest/runtime/super-administrator-application-overview.html"
+              }
+            },
+            {
+              "path": "tasks.adoc",
+              "url": "/bonita/latest/tasks.html",
+              "title": "Portal removal in 2021.2",
+              "alias": {
+                "ref": "portal-removal.adoc",
+                "url": "/bonita/latest/portal-removal.html"
+              }
+            },
+            {
+              "path": "tenant_admin_credentials.adoc",
+              "url": "/bonita/latest/tenant_admin_credentials.html",
+              "title": "Tenant administrator credentials",
+              "alias": {
+                "ref": "identity:tenant-admin-credentials.adoc",
+                "url": "/bonita/latest/identity/tenant-admin-credentials.html"
+              }
+            },
+            {
+              "path": "tenant-admin-credentials.adoc",
+              "url": "/bonita/latest/tenant-admin-credentials.html",
+              "title": "Tenant administrator credentials",
+              "alias": {
+                "ref": "identity:tenant-admin-credentials.adoc",
+                "url": "/bonita/latest/identity/tenant-admin-credentials.html"
+              }
+            },
+            {
+              "path": "text-annotations.adoc",
+              "url": "/bonita/latest/text-annotations.html",
+              "title": "Text annotations",
+              "alias": {
+                "ref": "process:text-annotations.adoc",
+                "url": "/bonita/latest/process/text-annotations.html"
+              }
+            },
+            {
+              "path": "theme-development.adoc",
+              "url": "/bonita/latest/theme-development.html",
+              "title": "Themes",
+              "alias": {
+                "ref": "applications:themes.adoc",
+                "url": "/bonita/latest/applications/themes.html"
+              }
+            },
+            {
+              "path": "themes.adoc",
+              "url": "/bonita/latest/themes.html",
+              "title": "Themes",
+              "alias": {
+                "ref": "applications:themes.adoc",
+                "url": "/bonita/latest/applications/themes.html"
+              }
+            },
+            {
+              "path": "timers-execution.adoc",
+              "url": "/bonita/latest/timers-execution.html",
+              "title": "Timers execution",
+              "alias": {
+                "ref": "runtime:timers-execution.adoc",
+                "url": "/bonita/latest/runtime/timers-execution.html"
+              }
+            },
+            {
+              "path": "tomcat-bundle.adoc",
+              "url": "/bonita/latest/tomcat-bundle.html",
+              "title": "Bonita Tomcat bundle",
+              "alias": {
+                "ref": "runtime:tomcat-bundle.adoc",
+                "url": "/bonita/latest/runtime/tomcat-bundle.html"
+              }
+            },
+            {
+              "path": "transitions.adoc",
+              "url": "/bonita/latest/transitions.html",
+              "title": "Transitions",
+              "alias": {
+                "ref": "process:transitions.adoc",
+                "url": "/bonita/latest/process/transitions.html"
+              }
+            },
+            {
+              "path": "tutorial-overview.adoc",
+              "url": "/bonita/latest/tutorial-overview.html",
+              "title": "Getting Started Tutorial",
+              "alias": {
+                "ref": "getting-started:getting-started-index.adoc",
+                "url": "/bonita/latest/getting-started/getting-started-index.html"
+              }
+            },
+            {
+              "path": "twitter.adoc",
+              "url": "/bonita/latest/twitter.html",
+              "title": "Twitter connector",
+              "alias": {
+                "ref": "process:twitter.adoc",
+                "url": "/bonita/latest/process/twitter.html"
+              }
+            },
+            {
+              "path": "ui-designer-overview.adoc",
+              "url": "/bonita/latest/ui-designer-overview.html",
+              "title": "UI Designer overview",
+              "alias": {
+                "ref": "bonita-overview:ui-designer-overview.adoc",
+                "url": "/bonita/latest/bonita-overview/ui-designer-overview.html"
+              }
+            },
+            {
+              "path": "uid-case-overview-tutorial.adoc",
+              "url": "/bonita/latest/uid-case-overview-tutorial.html",
+              "title": "Create a case overview page using the UI Designer",
+              "alias": {
+                "ref": "pages-and-forms:uid-case-overview-tutorial.adoc",
+                "url": "/bonita/latest/pages-and-forms/uid-case-overview-tutorial.html"
+              }
+            },
+            {
+              "path": "uid-vertical-tabs-container-tutorial.adoc",
+              "url": "/bonita/latest/uid-vertical-tabs-container-tutorial.html",
+              "title": "How to display a vertical tabs container on all devices",
+              "alias": {
+                "ref": "applications:uid-vertical-tabs-container-tutorial.adoc",
+                "url": "/bonita/latest/applications/uid-vertical-tabs-container-tutorial.html"
+              }
+            },
+            {
+              "path": "uipath.adoc",
+              "url": "/bonita/latest/uipath.html",
+              "title": "UiPath",
+              "alias": {
+                "ref": "process:uipath.adoc",
+                "url": "/bonita/latest/process/uipath.html"
+              }
+            },
+            {
+              "path": "update-overview.adoc",
+              "url": "/bonita/latest/update-overview.html",
+              "title": "Update overview",
+              "alias": {
+                "ref": "version-update:update-overview.adoc",
+                "url": "/bonita/latest/version-update/update-overview.html"
+              }
+            },
+            {
+              "path": "update-studio.adoc",
+              "url": "/bonita/latest/update-studio.html",
+              "title": "Updating Bonita Studio",
+              "alias": {
+                "ref": "version-update:update-studio.adoc",
+                "url": "/bonita/latest/version-update/update-studio.html"
+              }
+            },
+            {
+              "path": "update-with-migration-tool.adoc",
+              "url": "/bonita/latest/update-with-migration-tool.html",
+              "title": "Updating Bonita Runtime with Bonita Migration Tool",
+              "alias": {
+                "ref": "version-update:update-with-migration-tool.adoc",
+                "url": "/bonita/latest/version-update/update-with-migration-tool.html"
+              }
+            },
+            {
+              "path": "upgrade-from-community-to-a-subscription-edition.adoc",
+              "url": "/bonita/latest/upgrade-from-community-to-a-subscription-edition.html",
+              "title": "Upgrading from Community to Enterprise",
+              "alias": {
+                "ref": "version-update:upgrade-from-community-to-a-subscription-edition.adoc",
+                "url": "/bonita/latest/version-update/upgrade-from-community-to-a-subscription-edition.html"
+              }
+            },
+            {
+              "path": "use-bonita-acm.adoc",
+              "url": "/bonita/latest/use-bonita-acm.html",
+              "title": "How to implement Adaptive Case Management (ACM) with Bonita",
+              "alias": {
+                "ref": "applications:use-bonita-acm.adoc",
+                "url": "/bonita/latest/applications/use-bonita-acm.html"
+              }
+            },
+            {
+              "path": "use-gzip-compression.adoc",
+              "url": "/bonita/latest/use-gzip-compression.html",
+              "title": "Tomcat gzip compression",
+              "alias": {
+                "ref": "runtime:use-gzip-compression.adoc",
+                "url": "/bonita/latest/runtime/use-gzip-compression.html"
+              }
+            },
+            {
+              "path": "user-application-case-list.adoc",
+              "url": "/bonita/latest/user-application-case-list.html",
+              "title": "User Case list in Bonita Application",
+              "alias": {
+                "ref": "runtime:user-application-case-list.adoc",
+                "url": "/bonita/latest/runtime/user-application-case-list.html"
+              }
+            },
+            {
+              "path": "user-application-index.adoc",
+              "url": "/bonita/latest/user-application-index.html",
+              "title": "Bonita User Application",
+              "alias": {
+                "ref": "runtime:user-application-index.adoc",
+                "url": "/bonita/latest/runtime/user-application-index.html"
+              }
+            },
+            {
+              "path": "user-application-overview.adoc",
+              "url": "/bonita/latest/user-application-overview.html",
+              "title": "Bonita User Application",
+              "alias": {
+                "ref": "runtime:user-application-overview.adoc",
+                "url": "/bonita/latest/runtime/user-application-overview.html"
+              }
+            },
+            {
+              "path": "user-authentication-overview.adoc",
+              "url": "/bonita/latest/user-authentication-overview.html",
+              "title": "User authentication overview",
+              "alias": {
+                "ref": "identity:user-authentication-overview.adoc",
+                "url": "/bonita/latest/identity/user-authentication-overview.html"
+              }
+            },
+            {
+              "path": "user-process-list.adoc",
+              "url": "/bonita/latest/user-process-list.html",
+              "title": "User process list",
+              "alias": {
+                "ref": "runtime:user-process-list.adoc",
+                "url": "/bonita/latest/runtime/user-process-list.html"
+              }
+            },
+            {
+              "path": "user-task-list.adoc",
+              "url": "/bonita/latest/user-task-list.html",
+              "title": "User task list",
+              "alias": {
+                "ref": "runtime:user-task-list.adoc",
+                "url": "/bonita/latest/runtime/user-task-list.html"
+              }
+            },
+            {
+              "path": "using-Bonita-Studio.adoc",
+              "url": "/bonita/latest/using-Bonita-Studio.html",
+              "title": "Using Bonita Studio",
+              "alias": {
+                "ref": "bonita-overview:using-bonita-studio.adoc",
+                "url": "/bonita/latest/bonita-overview/using-bonita-studio.html"
+              }
+            },
+            {
+              "path": "using-list-and-search-methods.adoc",
+              "url": "/bonita/latest/using-list-and-search-methods.html",
+              "title": "Search and list elements of Bonita Engine",
+              "alias": {
+                "ref": "api:using-list-and-search-methods.adoc",
+                "url": "/bonita/latest/api/using-list-and-search-methods.html"
+              }
+            },
+            {
+              "path": "variables.adoc",
+              "url": "/bonita/latest/variables.html",
+              "title": "Variables in the UI Designer",
+              "alias": {
+                "ref": "pages-and-forms:variables.adoc",
+                "url": "/bonita/latest/pages-and-forms/variables.html"
+              }
+            },
+            {
+              "path": "web-service-connector-overview.adoc",
+              "url": "/bonita/latest/web-service-connector-overview.html",
+              "title": "Web service connector",
+              "alias": {
+                "ref": "process:web-service-connector-overview.adoc",
+                "url": "/bonita/latest/process/web-service-connector-overview.html"
+              }
+            },
+            {
+              "path": "what-is-bonita-index.adoc",
+              "url": "/bonita/latest/what-is-bonita-index.html",
+              "title": "What is Bonita?",
+              "alias": {
+                "ref": "bonita-overview:what-is-bonita-index.adoc",
+                "url": "/bonita/latest/bonita-overview/what-is-bonita-index.html"
+              }
+            },
+            {
+              "path": "what-is-bonita.adoc",
+              "url": "/bonita/latest/what-is-bonita.html",
+              "title": "What is Bonita?",
+              "alias": {
+                "ref": "bonita-overview:what-is-bonita-index.adoc",
+                "url": "/bonita/latest/bonita-overview/what-is-bonita-index.html"
+              }
+            },
+            {
+              "path": "widget-properties.adoc",
+              "url": "/bonita/latest/widget-properties.html",
+              "title": "Widget properties",
+              "alias": {
+                "ref": "pages-and-forms:widget-properties.adoc",
+                "url": "/bonita/latest/pages-and-forms/widget-properties.html"
+              }
+            },
+            {
+              "path": "widgets.adoc",
+              "url": "/bonita/latest/widgets.html",
+              "title": "UI Designer Embedded widgets",
+              "alias": {
+                "ref": "pages-and-forms:widgets.adoc",
+                "url": "/bonita/latest/pages-and-forms/widgets.html"
+              }
+            },
+            {
+              "path": "work-execution-audit.adoc",
+              "url": "/bonita/latest/work-execution-audit.html",
+              "title": "Work execution audit",
+              "alias": {
+                "ref": "runtime:work-execution-audit.adoc",
+                "url": "/bonita/latest/runtime/work-execution-audit.html"
+              }
+            },
+            {
+              "path": "work-execution.adoc",
+              "url": "/bonita/latest/work-execution.html",
+              "title": "Work execution",
+              "alias": {
+                "ref": "runtime:work-execution.adoc",
+                "url": "/bonita/latest/runtime/work-execution.html"
+              }
+            },
+            {
+              "path": "work-locking.adoc",
+              "url": "/bonita/latest/work-locking.html",
+              "title": "Work locking",
+              "alias": {
+                "ref": "runtime:work-locking.adoc",
+                "url": "/bonita/latest/runtime/work-locking.html"
+              }
+            },
+            {
+              "path": "workspaces-and-repositories.adoc",
+              "url": "/bonita/latest/workspaces-and-repositories.html",
+              "title": "Workspaces and projects",
+              "alias": {
+                "ref": "setup-dev-environment:workspaces-and-repositories.adoc",
+                "url": "/bonita/latest/setup-dev-environment/workspaces-and-repositories.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "access-control-api.adoc",
+              "url": "/bonita/latest/api/access-control-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "activities-tasks-flow-nodes-api.adoc",
+              "url": "/bonita/latest/api/activities-tasks-flow-nodes-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "actors-process-connectors-api.adoc",
+              "url": "/bonita/latest/api/actors-process-connectors-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "api-glossary.adoc",
+              "url": "/bonita/latest/api/api-glossary.html",
+              "title": "Bonita REST API glossary"
+            },
+            {
+              "module": "api",
+              "path": "api-index.adoc",
+              "url": "/bonita/latest/api/api-index.html",
+              "title": "Bonita API"
+            },
+            {
+              "module": "api",
+              "path": "application-api.adoc",
+              "url": "/bonita/latest/api/application-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "bdm-api.adoc",
+              "url": "/bonita/latest/api/bdm-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "bdm-in-rest-api.adoc",
+              "url": "/bonita/latest/api/bdm-in-rest-api.html",
+              "title": "How to manage BDM in REST API extensions"
+            },
+            {
+              "module": "api",
+              "path": "bpm-api.adoc",
+              "url": "/bonita/latest/api/bpm-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "cases-process-instance-api.adoc",
+              "url": "/bonita/latest/api/cases-process-instance-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "configure-client-of-bonita-bpm-engine.adoc",
+              "url": "/bonita/latest/api/configure-client-of-bonita-bpm-engine.html",
+              "title": "Configure connection to Bonita Engine"
+            },
+            {
+              "module": "api",
+              "path": "create-administration-tools.adoc",
+              "url": "/bonita/latest/api/create-administration-tools.html",
+              "title": "Create administration tools"
+            },
+            {
+              "module": "api",
+              "path": "create-your-first-project-with-the-engine-apis-and-maven.adoc",
+              "url": "/bonita/latest/api/create-your-first-project-with-the-engine-apis-and-maven.html",
+              "title": "Create your first application with Bonita Java APIs"
+            },
+            {
+              "module": "api",
+              "path": "customuserinfo-api.adoc",
+              "url": "/bonita/latest/api/customuserinfo-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "data-documents-api.adoc",
+              "url": "/bonita/latest/api/data-documents-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "engine-api-overview.adoc",
+              "url": "/bonita/latest/api/engine-api-overview.html",
+              "title": "Bonita Engine API overview"
+            },
+            {
+              "module": "api",
+              "path": "form-api.adoc",
+              "url": "/bonita/latest/api/form-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "handle-a-failed-activity.adoc",
+              "url": "/bonita/latest/api/handle-a-failed-activity.html",
+              "title": "Task errors management"
+            },
+            {
+              "module": "api",
+              "path": "handling-documents.adoc",
+              "url": "/bonita/latest/api/handling-documents.html",
+              "title": "Manage documents with code examples using Java APIs"
+            },
+            {
+              "module": "api",
+              "path": "identity-api.adoc",
+              "url": "/bonita/latest/api/identity-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "manage-a-process.adoc",
+              "url": "/bonita/latest/api/manage-a-process.html",
+              "title": "Manage a process"
+            },
+            {
+              "module": "api",
+              "path": "manage-an-organization.adoc",
+              "url": "/bonita/latest/api/manage-an-organization.html",
+              "title": "Manage an organization"
+            },
+            {
+              "module": "api",
+              "path": "manage-files-using-upload-servlet-and-rest-api.adoc",
+              "url": "/bonita/latest/api/manage-files-using-upload-servlet-and-rest-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "manage-the-platform.adoc",
+              "url": "/bonita/latest/api/manage-the-platform.html",
+              "title": "Manage the platform"
+            },
+            {
+              "module": "api",
+              "path": "manage-users.adoc",
+              "url": "/bonita/latest/api/manage-users.html",
+              "title": "Manage users"
+            },
+            {
+              "module": "api",
+              "path": "platform-api.adoc",
+              "url": "/bonita/latest/api/platform-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "portal-api.adoc",
+              "url": "/bonita/latest/api/portal-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "queriable-logging.adoc",
+              "url": "/bonita/latest/api/queriable-logging.html",
+              "title": "Bonita Engine Queriable logger"
+            },
+            {
+              "module": "api",
+              "path": "rest-api-authentication.adoc",
+              "url": "/bonita/latest/api/rest-api-authentication.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "rest-api-extension-archetype.adoc",
+              "url": "/bonita/latest/api/rest-api-extension-archetype.html",
+              "title": "Bonita Rest API Extension archetype"
+            },
+            {
+              "module": "api",
+              "path": "rest-api-extensions.adoc",
+              "url": "/bonita/latest/api/rest-api-extensions.html",
+              "title": "REST API extensions"
+            },
+            {
+              "module": "api",
+              "path": "rest-api-overview.adoc",
+              "url": "/bonita/latest/api/rest-api-overview.html",
+              "title": "REST API Overview with a Getting started example"
+            },
+            {
+              "module": "api",
+              "path": "system-api.adoc",
+              "url": "/bonita/latest/api/system-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "tenant-api.adoc",
+              "url": "/bonita/latest/api/tenant-api.html",
+              "title": "REST API Overview with a Getting started example",
+              "alias": {
+                "ref": "rest-api-overview.adoc",
+                "url": "/bonita/latest/api/rest-api-overview.html"
+              }
+            },
+            {
+              "module": "api",
+              "path": "using-list-and-search-methods.adoc",
+              "url": "/bonita/latest/api/using-list-and-search-methods.html",
+              "title": "Search and list elements of Bonita Engine"
+            },
+            {
+              "module": "applications",
+              "path": "appearance.adoc",
+              "url": "/bonita/latest/applications/appearance.html",
+              "title": "Appearance of page and forms"
+            },
+            {
+              "module": "applications",
+              "path": "application-creation.adoc",
+              "url": "/bonita/latest/applications/application-creation.html",
+              "title": "Application descriptor"
+            },
+            {
+              "module": "applications",
+              "path": "bonita-layout.adoc",
+              "url": "/bonita/latest/applications/bonita-layout.html",
+              "title": "Bonita Layout"
+            },
+            {
+              "module": "applications",
+              "path": "custom-applications-index.adoc",
+              "url": "/bonita/latest/applications/custom-applications-index.html",
+              "title": "Applications"
+            },
+            {
+              "module": "applications",
+              "path": "customize-layouts.adoc",
+              "url": "/bonita/latest/applications/customize-layouts.html",
+              "title": "Customize layouts"
+            },
+            {
+              "module": "applications",
+              "path": "customize-living-application-theme.adoc",
+              "url": "/bonita/latest/applications/customize-living-application-theme.html",
+              "title": "Customize the living application theme"
+            },
+            {
+              "module": "applications",
+              "path": "languages.adoc",
+              "url": "/bonita/latest/applications/languages.html",
+              "title": "Bonita is available in different languages"
+            },
+            {
+              "module": "applications",
+              "path": "layout-development.adoc",
+              "url": "/bonita/latest/applications/layout-development.html",
+              "title": "Develop a layout"
+            },
+            {
+              "module": "applications",
+              "path": "multi-language-applications.adoc",
+              "url": "/bonita/latest/applications/multi-language-applications.html",
+              "title": "Multi-language applications"
+            },
+            {
+              "module": "applications",
+              "path": "multi-language-pages.adoc",
+              "url": "/bonita/latest/applications/multi-language-pages.html",
+              "title": "Multi-language pages"
+            },
+            {
+              "module": "applications",
+              "path": "navigation.adoc",
+              "url": "/bonita/latest/applications/navigation.html",
+              "title": "Navigation between User Interfaces"
+            },
+            {
+              "module": "applications",
+              "path": "themes.adoc",
+              "url": "/bonita/latest/applications/themes.html",
+              "title": "Themes"
+            },
+            {
+              "module": "applications",
+              "path": "uid-vertical-tabs-container-tutorial.adoc",
+              "url": "/bonita/latest/applications/uid-vertical-tabs-container-tutorial.html",
+              "title": "How to display a vertical tabs container on all devices"
+            },
+            {
+              "module": "applications",
+              "path": "use-bonita-acm.adoc",
+              "url": "/bonita/latest/applications/use-bonita-acm.html",
+              "title": "How to implement Adaptive Case Management (ACM) with Bonita"
+            },
+            {
+              "module": "best-practices",
+              "path": "design-methodology.adoc",
+              "url": "/bonita/latest/best-practices/design-methodology.html",
+              "title": "Project phases"
+            },
+            {
+              "module": "best-practices",
+              "path": "project-best-practices-index.adoc",
+              "url": "/bonita/latest/best-practices/project-best-practices-index.html",
+              "title": "Project best practices"
+            },
+            {
+              "module": "best-practices",
+              "path": "project-documentation-generation.adoc",
+              "url": "/bonita/latest/best-practices/project-documentation-generation.html",
+              "title": "Collaborative work: project documentation"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "bonita-bpm-overview.adoc",
+              "url": "/bonita/latest/bonita-overview/bonita-bpm-overview.html",
+              "title": "Bonita components"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "bonita-purpose.adoc",
+              "url": "/bonita/latest/bonita-overview/bonita-purpose.html",
+              "title": "Bonita&#8217;s purpose"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "bonita-studio.adoc",
+              "url": "/bonita/latest/bonita-overview/bonita-studio.html",
+              "title": "Bonita Studio"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "engine-architecture-overview.adoc",
+              "url": "/bonita/latest/bonita-overview/engine-architecture-overview.html",
+              "title": "Bonita Engine architecture",
+              "alias": {
+                "ref": "runtime:engine-architecture-overview.adoc",
+                "url": "/bonita/latest/runtime/engine-architecture-overview.html"
+              }
+            },
+            {
+              "module": "bonita-overview",
+              "path": "managing-extension-studio.adoc",
+              "url": "/bonita/latest/bonita-overview/managing-extension-studio.html",
+              "title": "Managing Extensions in the Studio"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "project-structure.adoc",
+              "url": "/bonita/latest/bonita-overview/project-structure.html",
+              "title": "Project structure"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "ui-designer-overview.adoc",
+              "url": "/bonita/latest/bonita-overview/ui-designer-overview.html",
+              "title": "UI Designer overview"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "using-bonita-studio.adoc",
+              "url": "/bonita/latest/bonita-overview/using-bonita-studio.html",
+              "title": "Using Bonita Studio"
+            },
+            {
+              "module": "bonita-overview",
+              "path": "using-Bonita-Studio.adoc",
+              "url": "/bonita/latest/bonita-overview/using-Bonita-Studio.html",
+              "title": "Using Bonita Studio",
+              "alias": {
+                "ref": "using-bonita-studio.adoc",
+                "url": "/bonita/latest/bonita-overview/using-bonita-studio.html"
+              }
+            },
+            {
+              "module": "bonita-overview",
+              "path": "what-is-bonita-index.adoc",
+              "url": "/bonita/latest/bonita-overview/what-is-bonita-index.html",
+              "title": "What is Bonita?"
+            },
+            {
+              "module": "contributing",
+              "path": "building-community-edition-from-source.adoc",
+              "url": "/bonita/latest/contributing/building-community-edition-from-source.html",
+              "title": "Build Bonita Community edition from the source"
+            },
+            {
+              "module": "contributing",
+              "path": "vulnerability-reporting-policy.adoc",
+              "url": "/bonita/latest/contributing/vulnerability-reporting-policy.html",
+              "title": "Vulnerability Reporting Policy"
+            },
+            {
+              "module": "data",
+              "path": "bo-multiple-refs-tutorial.adoc",
+              "url": "/bonita/latest/data/bo-multiple-refs-tutorial.html",
+              "title": "How to manage multiple references in Business Objects"
+            },
+            {
+              "module": "data",
+              "path": "contracts-and-contexts.adoc",
+              "url": "/bonita/latest/data/contracts-and-contexts.html",
+              "title": "Contracts and contexts"
+            },
+            {
+              "module": "data",
+              "path": "data-management.adoc",
+              "url": "/bonita/latest/data/data-management.html",
+              "title": "Data Management in the UI Designer"
+            },
+            {
+              "module": "data",
+              "path": "define-a-search-index.adoc",
+              "url": "/bonita/latest/data/define-a-search-index.html",
+              "title": "Search keys"
+            },
+            {
+              "module": "data",
+              "path": "define-and-deploy-the-bdm.adoc",
+              "url": "/bonita/latest/data/define-and-deploy-the-bdm.html",
+              "title": "Define and deploy the Business Data Model (BDM)"
+            },
+            {
+              "module": "data",
+              "path": "documents-index.adoc",
+              "url": "/bonita/latest/data/documents-index.html",
+              "title": "Documents"
+            },
+            {
+              "module": "data",
+              "path": "documents.adoc",
+              "url": "/bonita/latest/data/documents.html",
+              "title": "Documents"
+            },
+            {
+              "module": "data",
+              "path": "list-of-documents.adoc",
+              "url": "/bonita/latest/data/list-of-documents.html",
+              "title": "Manage a list of documents"
+            },
+            {
+              "module": "data",
+              "path": "parameters.adoc",
+              "url": "/bonita/latest/data/parameters.html",
+              "title": "Process Parameters"
+            },
+            {
+              "module": "data",
+              "path": "specify-data-in-a-process-definition.adoc",
+              "url": "/bonita/latest/data/specify-data-in-a-process-definition.html",
+              "title": "Specify data in a process definition"
+            },
+            {
+              "module": "dependencies",
+              "path": "index.adoc",
+              "url": "/bonita/latest/dependencies/index.html",
+              "title": "Dependencies"
+            },
+            {
+              "module": "getting-started",
+              "path": "configure-email-connector.adoc",
+              "url": "/bonita/latest/getting-started/configure-email-connector.html",
+              "title": "Configure an email connector"
+            },
+            {
+              "module": "getting-started",
+              "path": "create-application.adoc",
+              "url": "/bonita/latest/getting-started/create-application.html",
+              "title": "Create an application"
+            },
+            {
+              "module": "getting-started",
+              "path": "create-web-user-interfaces.adoc",
+              "url": "/bonita/latest/getting-started/create-web-user-interfaces.html",
+              "title": "Create web user interfaces (forms)"
+            },
+            {
+              "module": "getting-started",
+              "path": "declare-business-variables.adoc",
+              "url": "/bonita/latest/getting-started/declare-business-variables.html",
+              "title": "Declare business variables"
+            },
+            {
+              "module": "getting-started",
+              "path": "declare-contracts.adoc",
+              "url": "/bonita/latest/getting-started/declare-contracts.html",
+              "title": "Declare contracts"
+            },
+            {
+              "module": "getting-started",
+              "path": "define-business-data-model.adoc",
+              "url": "/bonita/latest/getting-started/define-business-data-model.html",
+              "title": "Define business data model (BDM)"
+            },
+            {
+              "module": "getting-started",
+              "path": "define-who-can-do-what.adoc",
+              "url": "/bonita/latest/getting-started/define-who-can-do-what.html",
+              "title": "Define who can do what"
+            },
+            {
+              "module": "getting-started",
+              "path": "design-application-page.adoc",
+              "url": "/bonita/latest/getting-started/design-application-page.html",
+              "title": "Design an application page"
+            },
+            {
+              "module": "getting-started",
+              "path": "draw-bpmn-diagram.adoc",
+              "url": "/bonita/latest/getting-started/draw-bpmn-diagram.html",
+              "title": "Start building an application: draw a BPMN process diagram"
+            },
+            {
+              "module": "getting-started",
+              "path": "getting-started-index.adoc",
+              "url": "/bonita/latest/getting-started/getting-started-index.html",
+              "title": "Getting Started Tutorial"
+            },
+            {
+              "module": "identity",
+              "path": "active-directory-or-ldap-authentication.adoc",
+              "url": "/bonita/latest/identity/active-directory-or-ldap-authentication.html",
+              "title": "LDAP authentication configuration"
+            },
+            {
+              "module": "identity",
+              "path": "admin-api-permissions.adoc",
+              "url": "/bonita/latest/identity/admin-api-permissions.html",
+              "title": "Administrator profile REST API permissions"
+            },
+            {
+              "module": "identity",
+              "path": "all-api-permissions.adoc",
+              "url": "/bonita/latest/identity/all-api-permissions.html",
+              "title": "All profiles REST API permissions"
+            },
+            {
+              "module": "identity",
+              "path": "api-permissions-overview.adoc",
+              "url": "/bonita/latest/identity/api-permissions-overview.html",
+              "title": "Default API Call permissions"
+            },
+            {
+              "module": "identity",
+              "path": "approaches-to-managing-organizations-and-actor-mapping.adoc",
+              "url": "/bonita/latest/identity/approaches-to-managing-organizations-and-actor-mapping.html",
+              "title": "Manage organization, actors and users within Bonita"
+            },
+            {
+              "module": "identity",
+              "path": "bdm-access-control.adoc",
+              "url": "/bonita/latest/identity/bdm-access-control.html",
+              "title": "BDM access control"
+            },
+            {
+              "module": "identity",
+              "path": "custom-authorization-rule-mapping.adoc",
+              "url": "/bonita/latest/identity/custom-authorization-rule-mapping.html",
+              "title": "How to map authorization rules"
+            },
+            {
+              "module": "identity",
+              "path": "custom-user-information-in-bonita-bpm-studio.adoc",
+              "url": "/bonita/latest/identity/custom-user-information-in-bonita-bpm-studio.html",
+              "title": "Custom User Information in Bonita Studio"
+            },
+            {
+              "module": "identity",
+              "path": "enforce-password-policy.adoc",
+              "url": "/bonita/latest/identity/enforce-password-policy.html",
+              "title": "Enforce Password Policy"
+            },
+            {
+              "module": "identity",
+              "path": "guest-user.adoc",
+              "url": "/bonita/latest/identity/guest-user.html",
+              "title": "Guest user access"
+            },
+            {
+              "module": "identity",
+              "path": "ldap-synchronizer.adoc",
+              "url": "/bonita/latest/identity/ldap-synchronizer.html",
+              "title": "LDAP synchronizer"
+            },
+            {
+              "module": "identity",
+              "path": "log-in-with-cas.adoc",
+              "url": "/bonita/latest/identity/log-in-with-cas.html",
+              "title": "SSO Log in with CAS"
+            },
+            {
+              "module": "identity",
+              "path": "organization-management-in-bonita-bpm-studio.adoc",
+              "url": "/bonita/latest/identity/organization-management-in-bonita-bpm-studio.html",
+              "title": "Organization management in Bonita Studio"
+            },
+            {
+              "module": "identity",
+              "path": "organization-overview.adoc",
+              "url": "/bonita/latest/identity/organization-overview.html",
+              "title": "Organization overview"
+            },
+            {
+              "module": "identity",
+              "path": "profile-creation.adoc",
+              "url": "/bonita/latest/identity/profile-creation.html",
+              "title": "Profile Editor"
+            },
+            {
+              "module": "identity",
+              "path": "profiles-overview.adoc",
+              "url": "/bonita/latest/identity/profiles-overview.html",
+              "title": "Profiles overview"
+            },
+            {
+              "module": "identity",
+              "path": "rest-api-authorization.adoc",
+              "url": "/bonita/latest/identity/rest-api-authorization.html",
+              "title": "REST API authorizations"
+            },
+            {
+              "module": "identity",
+              "path": "single-sign-on-with-cas.adoc",
+              "url": "/bonita/latest/identity/single-sign-on-with-cas.html",
+              "title": "CAS SSO configuration"
+            },
+            {
+              "module": "identity",
+              "path": "single-sign-on-with-kerberos.adoc",
+              "url": "/bonita/latest/identity/single-sign-on-with-kerberos.html",
+              "title": "Single Sign-On with Kerberos"
+            },
+            {
+              "module": "identity",
+              "path": "single-sign-on-with-oidc.adoc",
+              "url": "/bonita/latest/identity/single-sign-on-with-oidc.html",
+              "title": "OpenID Connect SSO configuration"
+            },
+            {
+              "module": "identity",
+              "path": "single-sign-on-with-saml.adoc",
+              "url": "/bonita/latest/identity/single-sign-on-with-saml.html",
+              "title": "SAML SSO configuration"
+            },
+            {
+              "module": "identity",
+              "path": "special-users.adoc",
+              "url": "/bonita/latest/identity/special-users.html",
+              "title": "Special users"
+            },
+            {
+              "module": "identity",
+              "path": "ssl.adoc",
+              "url": "/bonita/latest/identity/ssl.html",
+              "title": "SSL configuration"
+            },
+            {
+              "module": "identity",
+              "path": "super-admin-api-permissions.adoc",
+              "url": "/bonita/latest/identity/super-admin-api-permissions.html",
+              "title": "Super Administrator user REST API permissions"
+            },
+            {
+              "module": "identity",
+              "path": "tenant-admin-credentials.adoc",
+              "url": "/bonita/latest/identity/tenant-admin-credentials.html",
+              "title": "Tenant administrator credentials"
+            },
+            {
+              "module": "identity",
+              "path": "user-api-permissions.adoc",
+              "url": "/bonita/latest/identity/user-api-permissions.html",
+              "title": "User profile REST API permissions"
+            },
+            {
+              "module": "identity",
+              "path": "user-authentication-overview.adoc",
+              "url": "/bonita/latest/identity/user-authentication-overview.html",
+              "title": "User authentication overview"
+            },
+            {
+              "module": "integration",
+              "path": "event-handlers.adoc",
+              "url": "/bonita/latest/integration/event-handlers.html",
+              "title": "Bonita Engine Event handlers"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "assets.adoc",
+              "url": "/bonita/latest/pages-and-forms/assets.html",
+              "title": "Assets"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "create-or-modify-a-page.adoc",
+              "url": "/bonita/latest/pages-and-forms/create-or-modify-a-page.html",
+              "title": "Create or modify UI elements"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "custom-widgets.adoc",
+              "url": "/bonita/latest/pages-and-forms/custom-widgets.html",
+              "title": "UI Designer Custom widgets"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "customize-display-process-monitoring.adoc",
+              "url": "/bonita/latest/pages-and-forms/customize-display-process-monitoring.html",
+              "title": "How to customize the display of process execution monitoring"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "datetimes-management-tutorial.adoc",
+              "url": "/bonita/latest/pages-and-forms/datetimes-management-tutorial.html",
+              "title": "How to manage dates and times in BDM and User Interfaces"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "forms-development.adoc",
+              "url": "/bonita/latest/pages-and-forms/forms-development.html",
+              "title": "Forms development"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "forms.adoc",
+              "url": "/bonita/latest/pages-and-forms/forms.html",
+              "title": "Forms"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "fragments.adoc",
+              "url": "/bonita/latest/pages-and-forms/fragments.html",
+              "title": "Fragments"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "manage-control-in-forms.adoc",
+              "url": "/bonita/latest/pages-and-forms/manage-control-in-forms.html",
+              "title": "How to control and validate forms in the UI Designer"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "pages-and-forms.adoc",
+              "url": "/bonita/latest/pages-and-forms/pages-and-forms.html",
+              "title": "Pages, forms, and all other UI elements"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "pages-development.adoc",
+              "url": "/bonita/latest/pages-and-forms/pages-development.html",
+              "title": "Pages development"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "pages.adoc",
+              "url": "/bonita/latest/pages-and-forms/pages.html",
+              "title": "Pages"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "repeat-a-container-for-a-collection-of-data.adoc",
+              "url": "/bonita/latest/pages-and-forms/repeat-a-container-for-a-collection-of-data.html",
+              "title": "Repeat a container for a collection of data"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "rta-mail-template.adoc",
+              "url": "/bonita/latest/pages-and-forms/rta-mail-template.html",
+              "title": "How to use the rich textarea widget in a mail template"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "uid-case-overview-tutorial.adoc",
+              "url": "/bonita/latest/pages-and-forms/uid-case-overview-tutorial.html",
+              "title": "Create a case overview page using the UI Designer"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "variables.adoc",
+              "url": "/bonita/latest/pages-and-forms/variables.html",
+              "title": "Variables in the UI Designer"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "widget-properties.adoc",
+              "url": "/bonita/latest/pages-and-forms/widget-properties.html",
+              "title": "Widget properties"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "widgets-containers.adoc",
+              "url": "/bonita/latest/pages-and-forms/widgets-containers.html"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "widgets-displays.adoc",
+              "url": "/bonita/latest/pages-and-forms/widgets-displays.html"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "widgets-inputs.adoc",
+              "url": "/bonita/latest/pages-and-forms/widgets-inputs.html"
+            },
+            {
+              "module": "pages-and-forms",
+              "path": "widgets.adoc",
+              "url": "/bonita/latest/pages-and-forms/widgets.html",
+              "title": "UI Designer Embedded widgets"
+            },
+            {
+              "module": "process",
+              "path": "actor-filter-archetype.adoc",
+              "url": "/bonita/latest/process/actor-filter-archetype.html",
+              "title": "Bonita actor filter archetype"
+            },
+            {
+              "module": "process",
+              "path": "actor-filtering.adoc",
+              "url": "/bonita/latest/process/actor-filtering.html",
+              "title": "Actor filters"
+            },
+            {
+              "module": "process",
+              "path": "actors-index.adoc",
+              "url": "/bonita/latest/process/actors-index.html",
+              "title": "Actors"
+            },
+            {
+              "module": "process",
+              "path": "actors.adoc",
+              "url": "/bonita/latest/process/actors.html",
+              "title": "Actors of processes"
+            },
+            {
+              "module": "process",
+              "path": "called-processes.adoc",
+              "url": "/bonita/latest/process/called-processes.html",
+              "title": "Called processes"
+            },
+            {
+              "module": "process",
+              "path": "cmis.adoc",
+              "url": "/bonita/latest/process/cmis.html",
+              "title": "CMIS connectors"
+            },
+            {
+              "module": "process",
+              "path": "configuring-a-process.adoc",
+              "url": "/bonita/latest/process/configuring-a-process.html",
+              "title": "Configure a process"
+            },
+            {
+              "module": "process",
+              "path": "connectivity-overview.adoc",
+              "url": "/bonita/latest/process/connectivity-overview.html",
+              "title": "Connecting to external systems from processes"
+            },
+            {
+              "module": "process",
+              "path": "connector-archetype-tutorial.adoc",
+              "url": "/bonita/latest/process/connector-archetype-tutorial.html",
+              "title": "Example: Create a connector, publish it on GitHub packages and install it as an extension"
+            },
+            {
+              "module": "process",
+              "path": "connector-archetype.adoc",
+              "url": "/bonita/latest/process/connector-archetype.html",
+              "title": "Create a connector using the connector maven archetype"
+            },
+            {
+              "module": "process",
+              "path": "connector-migration.adoc",
+              "url": "/bonita/latest/process/connector-migration.html",
+              "title": "Migrate a connector created with Bonita Studio to a dedicated project"
+            },
+            {
+              "module": "process",
+              "path": "connectors-index.adoc",
+              "url": "/bonita/latest/process/connectors-index.html",
+              "title": "Connectors"
+            },
+            {
+              "module": "process",
+              "path": "database-connector-configuration.adoc",
+              "url": "/bonita/latest/process/database-connector-configuration.html",
+              "title": "Default database connector configuration"
+            },
+            {
+              "module": "process",
+              "path": "database-connectors-index.adoc",
+              "url": "/bonita/latest/process/database-connectors-index.html",
+              "title": "Database connectors"
+            },
+            {
+              "module": "process",
+              "path": "diagram-overview.adoc",
+              "url": "/bonita/latest/process/diagram-overview.html",
+              "title": "Process Diagram overview"
+            },
+            {
+              "module": "process",
+              "path": "diagram-tasks.adoc",
+              "url": "/bonita/latest/process/diagram-tasks.html",
+              "title": "Tasks"
+            },
+            {
+              "module": "process",
+              "path": "diagrams-index.adoc",
+              "url": "/bonita/latest/process/diagrams-index.html",
+              "title": "Process diagrams"
+            },
+            {
+              "module": "process",
+              "path": "environments.adoc",
+              "url": "/bonita/latest/process/environments.html",
+              "title": "Environment management"
+            },
+            {
+              "module": "process",
+              "path": "event-subprocesses.adoc",
+              "url": "/bonita/latest/process/event-subprocesses.html",
+              "title": "Event subprocesses"
+            },
+            {
+              "module": "process",
+              "path": "events.adoc",
+              "url": "/bonita/latest/process/events.html",
+              "title": "Events"
+            },
+            {
+              "module": "process",
+              "path": "expressions-and-scripts.adoc",
+              "url": "/bonita/latest/process/expressions-and-scripts.html",
+              "title": "Process Expressions and scripts"
+            },
+            {
+              "module": "process",
+              "path": "gateways.adoc",
+              "url": "/bonita/latest/process/gateways.html",
+              "title": "Process Gateways"
+            },
+            {
+              "module": "process",
+              "path": "generate-pdf-from-an-office-document.adoc",
+              "url": "/bonita/latest/process/generate-pdf-from-an-office-document.html",
+              "title": "Generate a PDF from an Office document"
+            },
+            {
+              "module": "process",
+              "path": "google-calendar.adoc",
+              "url": "/bonita/latest/process/google-calendar.html",
+              "title": "Google Calendar connectors"
+            },
+            {
+              "module": "process",
+              "path": "graphical-query-builder.adoc",
+              "url": "/bonita/latest/process/graphical-query-builder.html",
+              "title": "Graphical query builder"
+            },
+            {
+              "module": "process",
+              "path": "groovy-in-bonita.adoc",
+              "url": "/bonita/latest/process/groovy-in-bonita.html",
+              "title": "Groovy script language in Bonita"
+            },
+            {
+              "module": "process",
+              "path": "initialize-a-variable-from-a-database-without-scripting-or-java-code.adoc",
+              "url": "/bonita/latest/process/initialize-a-variable-from-a-database-without-scripting-or-java-code.html",
+              "title": "Initialize a variable from a database without scripting or Java code"
+            },
+            {
+              "module": "process",
+              "path": "insert-data-in-a-docx-odt-template.adoc",
+              "url": "/bonita/latest/process/insert-data-in-a-docx-odt-template.html",
+              "title": "Insert data in a .docx/.odt template connector"
+            },
+            {
+              "module": "process",
+              "path": "iteration.adoc",
+              "url": "/bonita/latest/process/iteration.html",
+              "title": "Iteration"
+            },
+            {
+              "module": "process",
+              "path": "ldap.adoc",
+              "url": "/bonita/latest/process/ldap.html",
+              "title": "LDAP Connector"
+            },
+            {
+              "module": "process",
+              "path": "list-of-database-connectors.adoc",
+              "url": "/bonita/latest/process/list-of-database-connectors.html",
+              "title": "List of default relational database connectors"
+            },
+            {
+              "module": "process",
+              "path": "log-files.adoc",
+              "url": "/bonita/latest/process/log-files.html",
+              "title": "Log files",
+              "alias": {
+                "ref": "setup-dev-environment:log-files.adoc",
+                "url": "/bonita/latest/setup-dev-environment/log-files.html"
+              }
+            },
+            {
+              "module": "process",
+              "path": "logging.adoc",
+              "url": "/bonita/latest/process/logging.html",
+              "title": "Logging in Bonita components",
+              "alias": {
+                "ref": "setup-dev-environment:logging.adoc",
+                "url": "/bonita/latest/setup-dev-environment/logging.html"
+              }
+            },
+            {
+              "module": "process",
+              "path": "managing-dependencies.adoc",
+              "url": "/bonita/latest/process/managing-dependencies.html",
+              "title": "Manage process dependencies"
+            },
+            {
+              "module": "process",
+              "path": "messaging.adoc",
+              "url": "/bonita/latest/process/messaging.html",
+              "title": "Email connector"
+            },
+            {
+              "module": "process",
+              "path": "operations.adoc",
+              "url": "/bonita/latest/process/operations.html",
+              "title": "Operations to update variables value"
+            },
+            {
+              "module": "process",
+              "path": "optimize-user-tasklist.adoc",
+              "url": "/bonita/latest/process/optimize-user-tasklist.html",
+              "title": "How to have unique task names in the task list"
+            },
+            {
+              "module": "process",
+              "path": "pools-and-lanes.adoc",
+              "url": "/bonita/latest/process/pools-and-lanes.html",
+              "title": "Pools and lanes"
+            },
+            {
+              "module": "process",
+              "path": "process-configuration-index.adoc",
+              "url": "/bonita/latest/process/process-configuration-index.html",
+              "title": "Process configuration"
+            },
+            {
+              "module": "process",
+              "path": "process-testing-index.adoc",
+              "url": "/bonita/latest/process/process-testing-index.html",
+              "title": "Process testing"
+            },
+            {
+              "module": "process",
+              "path": "project-deploy-in-dev-suite.adoc",
+              "url": "/bonita/latest/process/project-deploy-in-dev-suite.html",
+              "title": "Project deployment in a Studio"
+            },
+            {
+              "module": "process",
+              "path": "refactoring.adoc",
+              "url": "/bonita/latest/process/refactoring.html",
+              "title": "Process Refactoring"
+            },
+            {
+              "module": "process",
+              "path": "rest-connector.adoc",
+              "url": "/bonita/latest/process/rest-connector.html",
+              "title": "REST connectors"
+            },
+            {
+              "module": "process",
+              "path": "salesforce.adoc",
+              "url": "/bonita/latest/process/salesforce.html",
+              "title": "Using SaleForce with Bonita"
+            },
+            {
+              "module": "process",
+              "path": "sap-jco-3.adoc",
+              "url": "/bonita/latest/process/sap-jco-3.html",
+              "title": "SAP JCo 3 Connector"
+            },
+            {
+              "module": "process",
+              "path": "script.adoc",
+              "url": "/bonita/latest/process/script.html",
+              "title": "Script connectors"
+            },
+            {
+              "module": "process",
+              "path": "sharepointexample.adoc",
+              "url": "/bonita/latest/process/sharepointexample.html",
+              "title": "Sharepoint integration example"
+            },
+            {
+              "module": "process",
+              "path": "text-annotations.adoc",
+              "url": "/bonita/latest/process/text-annotations.html",
+              "title": "Text annotations"
+            },
+            {
+              "module": "process",
+              "path": "transitions.adoc",
+              "url": "/bonita/latest/process/transitions.html",
+              "title": "Transitions"
+            },
+            {
+              "module": "process",
+              "path": "twitter.adoc",
+              "url": "/bonita/latest/process/twitter.html",
+              "title": "Twitter connector"
+            },
+            {
+              "module": "process",
+              "path": "uipath.adoc",
+              "url": "/bonita/latest/process/uipath.html",
+              "title": "UiPath"
+            },
+            {
+              "module": "process",
+              "path": "web-service-connector-overview.adoc",
+              "url": "/bonita/latest/process/web-service-connector-overview.html",
+              "title": "Web service connector"
+            },
+            {
+              "module": "process",
+              "path": "web-service-tutorial.adoc",
+              "url": "/bonita/latest/process/web-service-tutorial.html",
+              "title": "Web service connector tutorial"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-groups-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-groups-list.html",
+              "title": "Group list in Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-overview.adoc",
+              "url": "/bonita/latest/runtime/admin-application-overview.html",
+              "title": "Bonita Administrator Application overview"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-process-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-process-list.html",
+              "title": "Process list in Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-profiles-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-profiles-list.html",
+              "title": "Profiles management in Bonita Administration Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-resources-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-resources-list.html",
+              "title": "Resources list in the Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-roles-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-roles-list.html",
+              "title": "Role list in the Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-task-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-task-list.html",
+              "title": "Task list in Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "admin-application-users-list.adoc",
+              "url": "/bonita/latest/runtime/admin-application-users-list.html",
+              "title": "User list in Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "administration-index.adoc",
+              "url": "/bonita/latest/runtime/administration-index.html",
+              "title": "Administration"
+            },
+            {
+              "module": "runtime",
+              "path": "administrator-application-index.adoc",
+              "url": "/bonita/latest/runtime/administrator-application-index.html",
+              "title": "Bonita Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "application-directory.adoc",
+              "url": "/bonita/latest/runtime/application-directory.html",
+              "title": "Bonita Application Directory"
+            },
+            {
+              "module": "runtime",
+              "path": "applications.adoc",
+              "url": "/bonita/latest/runtime/applications.html",
+              "title": "Applications"
+            },
+            {
+              "module": "runtime",
+              "path": "back-up-bonita-bpm-platform.adoc",
+              "url": "/bonita/latest/runtime/back-up-bonita-bpm-platform.html",
+              "title": "Bonita Runtime backups"
+            },
+            {
+              "module": "runtime",
+              "path": "bdm-management-in-bonita-applications.adoc",
+              "url": "/bonita/latest/runtime/bdm-management-in-bonita-applications.html",
+              "title": "Business Data Management"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-applications-deep-dive.adoc",
+              "url": "/bonita/latest/runtime/bonita-applications-deep-dive.html",
+              "title": "Applications deep dive"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-applications-interface-overview.adoc",
+              "url": "/bonita/latest/runtime/bonita-applications-interface-overview.html",
+              "title": "Bonita Applications overview"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-as-windows-service.adoc",
+              "url": "/bonita/latest/runtime/bonita-as-windows-service.html",
+              "title": "How to install Bonita as a service on Windows"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-docker-installation.adoc",
+              "url": "/bonita/latest/runtime/bonita-docker-installation.html",
+              "title": "Deploy Bonita Runtime with Docker"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-on-kubernetes.adoc",
+              "url": "/bonita/latest/runtime/bonita-on-kubernetes.html",
+              "title": "Bonita on Kubernetes"
+            },
+            {
+              "module": "runtime",
+              "path": "bonita-platform-setup.adoc",
+              "url": "/bonita/latest/runtime/bonita-platform-setup.html",
+              "title": "Bonita Runtime Setup Tool"
+            },
+            {
+              "module": "runtime",
+              "path": "cache-configuration-and-policy.adoc",
+              "url": "/bonita/latest/runtime/cache-configuration-and-policy.html",
+              "title": "Cache configuration and policy"
+            },
+            {
+              "module": "runtime",
+              "path": "cases.adoc",
+              "url": "/bonita/latest/runtime/cases.html",
+              "title": "Administrator Case list"
+            },
+            {
+              "module": "runtime",
+              "path": "cluster-administration.adoc",
+              "url": "/bonita/latest/runtime/cluster-administration.html",
+              "title": "Cluster administration"
+            },
+            {
+              "module": "runtime",
+              "path": "configurable-archive.adoc",
+              "url": "/bonita/latest/runtime/configurable-archive.html",
+              "title": "Configure the archiving of BPM elements"
+            },
+            {
+              "module": "runtime",
+              "path": "connectors-execution.adoc",
+              "url": "/bonita/latest/runtime/connectors-execution.html",
+              "title": "Connectors execution"
+            },
+            {
+              "module": "runtime",
+              "path": "convert-wildfly-into-tomcat.adoc",
+              "url": "/bonita/latest/runtime/convert-wildfly-into-tomcat.html",
+              "title": "Convert a Bonita WildFly installation into a Bonita Tomcat installation"
+            },
+            {
+              "module": "runtime",
+              "path": "custom-deployment.adoc",
+              "url": "/bonita/latest/runtime/custom-deployment.html",
+              "title": "Custom Tomcat installation"
+            },
+            {
+              "module": "runtime",
+              "path": "custom-user-information-in-bonita-applications.adoc",
+              "url": "/bonita/latest/runtime/custom-user-information-in-bonita-applications.html",
+              "title": "Custom User Information Management"
+            },
+            {
+              "module": "runtime",
+              "path": "database-configuration.adoc",
+              "url": "/bonita/latest/runtime/database-configuration.html",
+              "title": "Database configuration"
+            },
+            {
+              "module": "runtime",
+              "path": "docker-deep-dive.adoc",
+              "url": "/bonita/latest/runtime/docker-deep-dive.html",
+              "title": "Docker image",
+              "alias": {
+                "ref": "docker-index.adoc",
+                "url": "/bonita/latest/runtime/docker-index.html"
+              }
+            },
+            {
+              "module": "runtime",
+              "path": "docker-index.adoc",
+              "url": "/bonita/latest/runtime/docker-index.html",
+              "title": "Docker image"
+            },
+            {
+              "module": "runtime",
+              "path": "embed-engine.adoc",
+              "url": "/bonita/latest/runtime/embed-engine.html",
+              "title": "Embed Bonita Engine in your application"
+            },
+            {
+              "module": "runtime",
+              "path": "engine-architecture-overview.adoc",
+              "url": "/bonita/latest/runtime/engine-architecture-overview.html",
+              "title": "Bonita Engine architecture"
+            },
+            {
+              "module": "runtime",
+              "path": "engine-deep-dive-index.adoc",
+              "url": "/bonita/latest/runtime/engine-deep-dive-index.html",
+              "title": "Bonita Engine deep dive"
+            },
+            {
+              "module": "runtime",
+              "path": "execution-sequence-states-and-transactions.adoc",
+              "url": "/bonita/latest/runtime/execution-sequence-states-and-transactions.html",
+              "title": "BPM execution sequence, states, and transactions"
+            },
+            {
+              "module": "runtime",
+              "path": "fault-tolerance.adoc",
+              "url": "/bonita/latest/runtime/fault-tolerance.html",
+              "title": "Fault tolerance mechanisms"
+            },
+            {
+              "module": "runtime",
+              "path": "first-steps-after-setup.adoc",
+              "url": "/bonita/latest/runtime/first-steps-after-setup.html",
+              "title": "Post-installation recommendations"
+            },
+            {
+              "module": "runtime",
+              "path": "hardware-and-software-requirements.adoc",
+              "url": "/bonita/latest/runtime/hardware-and-software-requirements.html",
+              "title": "Hardware and software requirements"
+            },
+            {
+              "module": "runtime",
+              "path": "healthcheck-mechanism.adoc",
+              "url": "/bonita/latest/runtime/healthcheck-mechanism.html",
+              "title": "Docker Healthcheck mechanism"
+            },
+            {
+              "module": "runtime",
+              "path": "how-a-bdm-is-deployed.adoc",
+              "url": "/bonita/latest/runtime/how-a-bdm-is-deployed.html",
+              "title": "Business Data Model technical handling"
+            },
+            {
+              "module": "runtime",
+              "path": "how-a-call-activity-is-executed.adoc",
+              "url": "/bonita/latest/runtime/how-a-call-activity-is-executed.html",
+              "title": "Call activity execution"
+            },
+            {
+              "module": "runtime",
+              "path": "how-a-flownode-is-executed.adoc",
+              "url": "/bonita/latest/runtime/how-a-flownode-is-executed.html",
+              "title": "Flow node execution and completion"
+            },
+            {
+              "module": "runtime",
+              "path": "how-a-process-is-completed.adoc",
+              "url": "/bonita/latest/runtime/how-a-process-is-completed.html",
+              "title": "Process completion procedure"
+            },
+            {
+              "module": "runtime",
+              "path": "how-an-event-is-executed.adoc",
+              "url": "/bonita/latest/runtime/how-an-event-is-executed.html",
+              "title": "Events execution"
+            },
+            {
+              "module": "runtime",
+              "path": "import-and-export-a-process.adoc",
+              "url": "/bonita/latest/runtime/import-and-export-a-process.html",
+              "title": "Import and export a process"
+            },
+            {
+              "module": "runtime",
+              "path": "import-export-an-organization.adoc",
+              "url": "/bonita/latest/runtime/import-export-an-organization.html",
+              "title": "Install/export an organization"
+            },
+            {
+              "module": "runtime",
+              "path": "install-a-bonita-bpm-cluster.adoc",
+              "url": "/bonita/latest/runtime/install-a-bonita-bpm-cluster.html",
+              "title": "Bonita cluster installation and configuration"
+            },
+            {
+              "module": "runtime",
+              "path": "licenses.adoc",
+              "url": "/bonita/latest/runtime/licenses.html",
+              "title": "Licenses"
+            },
+            {
+              "module": "runtime",
+              "path": "live-update.adoc",
+              "url": "/bonita/latest/runtime/live-update.html",
+              "title": "Live update"
+            },
+            {
+              "module": "runtime",
+              "path": "log-in-and-log-out.adoc",
+              "url": "/bonita/latest/runtime/log-in-and-log-out.html",
+              "title": "Log in and log out"
+            },
+            {
+              "module": "runtime",
+              "path": "maintenance-operation.adoc",
+              "url": "/bonita/latest/runtime/maintenance-operation.html",
+              "title": "Bonita Runtime Maintenance Operation"
+            },
+            {
+              "module": "runtime",
+              "path": "monitoring.adoc",
+              "url": "/bonita/latest/runtime/monitoring.html",
+              "title": "Monitor open cases"
+            },
+            {
+              "module": "runtime",
+              "path": "organization-index.adoc",
+              "url": "/bonita/latest/runtime/organization-index.html",
+              "title": "Organization Management at runtime"
+            },
+            {
+              "module": "runtime",
+              "path": "overview-of-bonita-bpm-in-a-cluster.adoc",
+              "url": "/bonita/latest/runtime/overview-of-bonita-bpm-in-a-cluster.html",
+              "title": "Overview of Bonita Platform in cluster"
+            },
+            {
+              "module": "runtime",
+              "path": "pause-and-resume-bpm-services.adoc",
+              "url": "/bonita/latest/runtime/pause-and-resume-bpm-services.html",
+              "title": "Put Runtime in maintenance mode"
+            },
+            {
+              "module": "runtime",
+              "path": "performance-troubleshooting.adoc",
+              "url": "/bonita/latest/runtime/performance-troubleshooting.html",
+              "title": "Performance troubleshooting"
+            },
+            {
+              "module": "runtime",
+              "path": "performance-tuning.adoc",
+              "url": "/bonita/latest/runtime/performance-tuning.html",
+              "title": "Performance tuning"
+            },
+            {
+              "module": "runtime",
+              "path": "process-management-index.adoc",
+              "url": "/bonita/latest/runtime/process-management-index.html",
+              "title": "Process Management"
+            },
+            {
+              "module": "runtime",
+              "path": "process-manager-application.adoc",
+              "url": "/bonita/latest/runtime/process-manager-application.html",
+              "title": "Create a process manager application"
+            },
+            {
+              "module": "runtime",
+              "path": "profiles-applications-overview.adoc",
+              "url": "/bonita/latest/runtime/profiles-applications-overview.html",
+              "title": "Profiles overview in Bonita User Interfaces"
+            },
+            {
+              "module": "runtime",
+              "path": "purge-tool-changelog.adoc",
+              "url": "/bonita/latest/runtime/purge-tool-changelog.html",
+              "title": "Purge Tool change log"
+            },
+            {
+              "module": "runtime",
+              "path": "purge-tool.adoc",
+              "url": "/bonita/latest/runtime/purge-tool.html",
+              "title": "Purge Tool"
+            },
+            {
+              "module": "runtime",
+              "path": "reporting-app.adoc",
+              "url": "/bonita/latest/runtime/reporting-app.html",
+              "title": "Bonita Reporting Application"
+            },
+            {
+              "module": "runtime",
+              "path": "reverse-proxy-configuration.adoc",
+              "url": "/bonita/latest/runtime/reverse-proxy-configuration.html",
+              "title": "Bonita behind a reverse-proxy"
+            },
+            {
+              "module": "runtime",
+              "path": "runtime-configuration-index.adoc",
+              "url": "/bonita/latest/runtime/runtime-configuration-index.html",
+              "title": "Runtime Configuration"
+            },
+            {
+              "module": "runtime",
+              "path": "runtime-index.adoc",
+              "url": "/bonita/latest/runtime/runtime-index.html",
+              "title": "Runtime"
+            },
+            {
+              "module": "runtime",
+              "path": "runtime-installation-index.adoc",
+              "url": "/bonita/latest/runtime/runtime-installation-index.html",
+              "title": "Runtime installation"
+            },
+            {
+              "module": "runtime",
+              "path": "runtime-monitoring.adoc",
+              "url": "/bonita/latest/runtime/runtime-monitoring.html",
+              "title": "Bonita Runtime Monitoring"
+            },
+            {
+              "module": "runtime",
+              "path": "runtime-optimization-index.adoc",
+              "url": "/bonita/latest/runtime/runtime-optimization-index.html",
+              "title": "Runtime optimization"
+            },
+            {
+              "module": "runtime",
+              "path": "set-log-and-archive-levels.adoc",
+              "url": "/bonita/latest/runtime/set-log-and-archive-levels.html",
+              "title": "Set recording levels"
+            },
+            {
+              "module": "runtime",
+              "path": "super-administrator-application-index.adoc",
+              "url": "/bonita/latest/runtime/super-administrator-application-index.html",
+              "title": "Bonita Super Administrator Application"
+            },
+            {
+              "module": "runtime",
+              "path": "super-administrator-application-overview.adoc",
+              "url": "/bonita/latest/runtime/super-administrator-application-overview.html",
+              "title": "Bonita Super Administrator Application overview"
+            },
+            {
+              "module": "runtime",
+              "path": "timers-execution.adoc",
+              "url": "/bonita/latest/runtime/timers-execution.html",
+              "title": "Timers execution"
+            },
+            {
+              "module": "runtime",
+              "path": "tomcat-bundle.adoc",
+              "url": "/bonita/latest/runtime/tomcat-bundle.html",
+              "title": "Bonita Tomcat bundle"
+            },
+            {
+              "module": "runtime",
+              "path": "use-gzip-compression.adoc",
+              "url": "/bonita/latest/runtime/use-gzip-compression.html",
+              "title": "Tomcat gzip compression"
+            },
+            {
+              "module": "runtime",
+              "path": "user-application-case-list.adoc",
+              "url": "/bonita/latest/runtime/user-application-case-list.html",
+              "title": "User Case list in Bonita Application"
+            },
+            {
+              "module": "runtime",
+              "path": "user-application-index.adoc",
+              "url": "/bonita/latest/runtime/user-application-index.html",
+              "title": "Bonita User Application"
+            },
+            {
+              "module": "runtime",
+              "path": "user-application-overview.adoc",
+              "url": "/bonita/latest/runtime/user-application-overview.html",
+              "title": "Bonita User Application"
+            },
+            {
+              "module": "runtime",
+              "path": "user-process-list.adoc",
+              "url": "/bonita/latest/runtime/user-process-list.html",
+              "title": "User process list"
+            },
+            {
+              "module": "runtime",
+              "path": "user-task-list.adoc",
+              "url": "/bonita/latest/runtime/user-task-list.html",
+              "title": "User task list"
+            },
+            {
+              "module": "runtime",
+              "path": "work-execution-audit.adoc",
+              "url": "/bonita/latest/runtime/work-execution-audit.html",
+              "title": "Work execution audit"
+            },
+            {
+              "module": "runtime",
+              "path": "work-execution.adoc",
+              "url": "/bonita/latest/runtime/work-execution.html",
+              "title": "Work execution"
+            },
+            {
+              "module": "runtime",
+              "path": "work-locking.adoc",
+              "url": "/bonita/latest/runtime/work-locking.html",
+              "title": "Work locking"
+            },
+            {
+              "module": "security",
+              "path": "csrf-security.adoc",
+              "url": "/bonita/latest/security/csrf-security.html",
+              "title": "CSRF security"
+            },
+            {
+              "module": "security",
+              "path": "enable-cors-in-tomcat-bundle.adoc",
+              "url": "/bonita/latest/security/enable-cors-in-tomcat-bundle.html",
+              "title": "Enable CORS in Tomcat bundle"
+            },
+            {
+              "module": "security",
+              "path": "sanitizer-security.adoc",
+              "url": "/bonita/latest/security/sanitizer-security.html",
+              "title": "Input Validation (Requests Sanitizer)"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "bonita-bpm-studio-preferences.adoc",
+              "url": "/bonita/latest/setup-dev-environment/bonita-bpm-studio-preferences.html",
+              "title": "Bonita Studio preferences and configuration"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "configure-maven.adoc",
+              "url": "/bonita/latest/setup-dev-environment/configure-maven.html",
+              "title": "Configure Maven from Bonita Studio"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "log-files.adoc",
+              "url": "/bonita/latest/setup-dev-environment/log-files.html",
+              "title": "Log files"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "logging.adoc",
+              "url": "/bonita/latest/setup-dev-environment/logging.html",
+              "title": "Logging in Bonita components"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "migrate-a-svn-repository-to-github.adoc",
+              "url": "/bonita/latest/setup-dev-environment/migrate-a-svn-repository-to-github.html",
+              "title": "How to migrate a SVN repository to Github"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "setup-dev-environment-index.adoc",
+              "url": "/bonita/latest/setup-dev-environment/setup-dev-environment-index.html",
+              "title": "Set up the Development Environment"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "shared-project.adoc",
+              "url": "/bonita/latest/setup-dev-environment/shared-project.html",
+              "title": "Share a Bonita project with Git"
+            },
+            {
+              "module": "setup-dev-environment",
+              "path": "workspaces-and-repositories.adoc",
+              "url": "/bonita/latest/setup-dev-environment/workspaces-and-repositories.html",
+              "title": "Workspaces and projects"
+            },
+            {
+              "module": "software-extensibility",
+              "path": "bonita-repository-access.adoc",
+              "url": "/bonita/latest/software-extensibility/bonita-repository-access.html",
+              "title": "Access to Bonita Artifact Repository (Subscription editions only)"
+            },
+            {
+              "module": "software-extensibility",
+              "path": "custom-library-development.adoc",
+              "url": "/bonita/latest/software-extensibility/custom-library-development.html",
+              "title": "Develop a custom library"
+            },
+            {
+              "module": "software-extensibility",
+              "path": "extensions-sdk.adoc",
+              "url": "/bonita/latest/software-extensibility/extensions-sdk.html",
+              "title": "Extensions Source Development Kits(SDK)"
+            },
+            {
+              "module": "software-extensibility",
+              "path": "software-extensibility.adoc",
+              "url": "/bonita/latest/software-extensibility/software-extensibility.html",
+              "title": "Platform extensibility"
+            },
+            {
+              "module": "version-update",
+              "path": "bonita-version-update-index.adoc",
+              "url": "/bonita/latest/version-update/bonita-version-update-index.html",
+              "title": "Bonita update and upgrade"
+            },
+            {
+              "module": "version-update",
+              "path": "migrate-a-form-from-6-x.adoc",
+              "url": "/bonita/latest/version-update/migrate-a-form-from-6-x.html",
+              "title": "Migrate a form from 6.x"
+            },
+            {
+              "module": "version-update",
+              "path": "mtmr-tool.adoc",
+              "url": "/bonita/latest/version-update/mtmr-tool.html",
+              "title": "Bonita Multi-Tenant to Multi-Runtime conversion tool"
+            },
+            {
+              "module": "version-update",
+              "path": "product-versioning.adoc",
+              "url": "/bonita/latest/version-update/product-versioning.html",
+              "title": "Bonita Versions"
+            },
+            {
+              "module": "version-update",
+              "path": "update-overview.adoc",
+              "url": "/bonita/latest/version-update/update-overview.html",
+              "title": "Update overview"
+            },
+            {
+              "module": "version-update",
+              "path": "update-studio.adoc",
+              "url": "/bonita/latest/version-update/update-studio.html",
+              "title": "Updating Bonita Studio"
+            },
+            {
+              "module": "version-update",
+              "path": "update-tools-changelog.adoc",
+              "url": "/bonita/latest/version-update/update-tools-changelog.html",
+              "title": "Bonita Migration and Bonita Update tool changelog"
+            },
+            {
+              "module": "version-update",
+              "path": "update-with-migration-tool.adoc",
+              "url": "/bonita/latest/version-update/update-with-migration-tool.html",
+              "title": "Updating Bonita Runtime with Bonita Migration Tool"
+            },
+            {
+              "module": "version-update",
+              "path": "update-with-update-tool.adoc",
+              "url": "/bonita/latest/version-update/update-with-update-tool.html",
+              "title": "Updating Bonita Runtime with Bonita Update Tool"
+            },
+            {
+              "module": "version-update",
+              "path": "upgrade-from-community-to-a-subscription-edition.adoc",
+              "url": "/bonita/latest/version-update/upgrade-from-community-to-a-subscription-edition.html",
+              "title": "Upgrading from Community to Enterprise"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
